@@ -1,0 +1,98 @@
+/**
+ * Shared content types.
+ *
+ * Everything the site shows (films, photos, later products) is described by
+ * these types and lives in /src/data. Components only ever read data through
+ * the helpers in /src/lib, so swapping the data files for a CMS later means
+ * changing those helpers, not the components.
+ */
+
+/** Filterable content categories. Add new ones here and in CATEGORY_LABELS. */
+export type Category =
+  | "camping"
+  | "hiking"
+  | "waterfalls"
+  | "motorcycle"
+  | "sacred";
+
+/** Regions used for the region filter and on the map. */
+export type Region =
+  | "hatton-nuwara-eliya"
+  | "kandy"
+  | "badulla-madolsima"
+  | "ginigathena-kegalle"
+  | "galle"
+  | "maskeliya";
+
+
+/** The landmark illustration drawn on the map for a film. Files live in /public/illustrations. */
+export type Landmark = "peak" | "tent" | "waterfall" | "tea" | "lake";
+
+export interface Chapter {
+  /** Timestamp as shown on YouTube, e.g. "12:05" or "1:02:10". */
+  time: string;
+  title: string;
+}
+
+export interface FilmLocation {
+  /** Place name shown on cards and pins, e.g. "Madolsima". */
+  name: string;
+  /** Longer descriptive line, e.g. "Rathkele Pathana, Madolsima, Badulla". */
+  full: string;
+  region: Region;
+  /** Real coordinates. The map projects these, so new films pin themselves. */
+  lat: number;
+  lon: number;
+}
+
+export interface Film {
+  /** URL slug: /films/<slug>. Also the folder name in /public/photos/films. */
+  slug: string;
+  youtubeId: string;
+  titleEn: string;
+  /** Sinhala title (optional). Rendered with Noto Sans Sinhala. */
+  titleSi?: string;
+  /** ISO date, YYYY-MM-DD. */
+  published: string;
+  /** Video length as shown on YouTube, e.g. "38:14". */
+  duration: string;
+  location: FilmLocation;
+  categories: Category[];
+  /** One or two sentences, first person, used on cards and in SEO descriptions. */
+  summary: string;
+  /** Places / moments seen in the film. */
+  highlights: string[];
+  /** Practical notes for visitors (permits, access, season...). */
+  tips: string[];
+  /** Chapter list. Empty until the real timestamps are added. */
+  chapters: Chapter[];
+  /** Short muted hover preview (desktop only), e.g. "/videos/previews/sri-pada.mp4". */
+  previewVideo?: string;
+  /** Extra stills (paths under /public) shown as a stack on hover and in the gallery. */
+  stills: string[];
+  /**
+   * Map illustration. Cards are placed automatically around the pin; set
+   * `offset` (map units, relative to the pin) only to force a position.
+   */
+  map: { landmark: Landmark; offset?: { x: number; y: number } };
+  /** Show this film in the big "featured" slot on the home page. */
+  featured?: boolean;
+}
+
+/** Entry in /src/data/photos.json. See Project.md section 14. */
+export interface Photo {
+  id: string;
+  file: string;
+  film: string | null;
+  location: string;
+  region: Region | null;
+  alt: string;
+  alt_si?: string;
+  orientation: "landscape" | "portrait" | "square";
+  /** Percentages (0–100), used as CSS object-position so crops keep the subject. */
+  focalPoint: { x: number; y: number };
+  featured: boolean;
+  caption?: string;
+  width: number;
+  height: number;
+}

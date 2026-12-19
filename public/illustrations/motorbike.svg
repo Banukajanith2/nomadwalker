@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 48"><!-- Rider on a motorcycle, the walker heading to the trailhead. -->
+<circle cx="16" cy="36" r="9" fill="none" stroke="#1d2b2f" stroke-width="4"/><circle cx="62" cy="36" r="9" fill="none" stroke="#1d2b2f" stroke-width="4"/>
+<path d="M16 36 28 24h20l14 12" stroke="#1d2b2f" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+<path d="M26 22h22c4 0 6 3 6 6H30Z" fill="#1f6f8b"/><path d="M48 20l8-6h5" stroke="#1d2b2f" stroke-width="3" stroke-linecap="round" fill="none"/>
+<path d="M32 22l2-10c1-4 6-5 8-2l4 8" fill="#2c3e40"/><circle cx="38" cy="7" r="5" fill="#f28c28"/>
+<path d="M26 14h-8c-3 0-4 2-4 4v4h12Z" fill="#7a5230"/>
+</svg>

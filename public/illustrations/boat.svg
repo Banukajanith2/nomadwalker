@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 40"><!-- Oruwa (outrigger sail boat). -->
+<path d="M30 4v26" stroke="#6b4423" stroke-width="2"/><path d="M31 5c10 4 16 12 16 22H31Z" fill="#f7efd9"/><path d="M29 8c-7 4-11 10-11 18h11Z" fill="#e4572e"/>
+<path d="M8 30h46l-6 6H14Z" fill="#8d5a2b"/><path d="M14 30v-2M48 30v-2M12 26h40" stroke="#6b4423" stroke-width="1.6"/>
+<path d="M4 38c4-2 8-2 12 0s8 2 12 0 8-2 12 0 8 2 12 0 8-2 8-2" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
+</svg>

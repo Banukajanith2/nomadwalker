@@ -1,0 +1,155 @@
+/**
+ * Home page:
+ * hero → featured film → latest films → journey map → places strip → about → subscribe.
+ *
+ * Everything after the hero sits on the map-paper background with a dotted
+ * route (ScrollRoute) that draws itself as you scroll. Blocks animate in via
+ * data-reveal (see ScrollReveal + globals.css).
+ */
+import Image from "next/image";
+import Link from "next/link";
+import { FilmCard } from "@/components/film/FilmCard";
+import { FeaturedFilm } from "@/components/home/FeaturedFilm";
+import { Hero } from "@/components/home/Hero";
+import { LocationStrip } from "@/components/home/LocationStrip";
+import { SubscribeButton } from "@/components/layout/SiteHeader";
+import { JourneyMap } from "@/components/map/JourneyMap";
+import { ScrollRoute } from "@/components/motion/ScrollRoute";
+import { Doodle } from "@/components/ui/Doodle";
+import { ShoreWaves } from "@/components/home/ShoreWaves";
+import { ArrowIcon } from "@/components/ui/icons";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { site } from "@/config/site";
+import { getAllFilms, getFeaturedFilm, getJourneyOrder } from "@/lib/films";
+
+const TILTS = [-1.5, 1, -0.5];
+const d = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
+
+export default function HomePage() {
+  const all = getAllFilms();
+  const featured = getFeaturedFilm();
+  const latest = all.filter((f) => f.slug !== featured.slug).slice(0, 3);
+
+  return (
+    <>
+      <Hero latest={all[0]} />
+
+      <div className="relative isolate overflow-hidden">
+        <ScrollRoute />
+
+        {/* Featured film */}
+        <section aria-labelledby="featured-heading" className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:py-28">
+          <Doodle name="compass" className="-right-4 top-6 hidden w-20 lg:block" spin />
+          <h2 id="featured-heading" className="sr-only">Featured film</h2>
+          <FeaturedFilm film={featured} />
+        </section>
+
+        {/* Latest films */}
+        <section aria-labelledby="latest-heading" className="relative mx-auto max-w-7xl px-4 pb-12 sm:px-6">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div className="relative">
+              <SectionHeading id="latest-heading" kicker="Fresh from the trail" title="Latest films" titleSi="අලුත්ම ගමන්" />
+              {/* Palm sits to the right of the heading, clear of the text */}
+              <Doodle name="palm" className="left-full top-2 ml-4 hidden w-14 lg:block" />
+            </div>
+            <Link href="/films" data-reveal="left" className="group inline-flex items-center gap-2 font-bold text-ocean-deep hover:text-night">
+              All films <ArrowIcon className="size-5 transition group-hover:translate-x-1.5" />
+            </Link>
+          </div>
+          <ul className="mt-12 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+            {latest.map((film, i) => (
+              <li key={film.slug} data-reveal="pin" style={d(i * 140)}>
+                <FilmCard film={film} tilt={TILTS[i]} />
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {/* Shoreline: the paper meets the sea */}
+        <ShoreWaves />
+
+        {/* Journey map */}
+        <section id="map" aria-label="Journey map" className="relative scroll-mt-16 overflow-hidden bg-ocean pb-72 pt-20 sm:pb-76 lg:pt-24">
+          {/* soft light moving through the water */}
+          <div aria-hidden className="absolute inset-y-0 -left-1/2 w-[200%] animate-[drift_40s_ease-in-out_infinite_alternate] bg-[radial-gradient(closest-side,rgba(255,255,255,.2),transparent)] [mask-image:linear-gradient(to_bottom,transparent,#000_240px)]" />
+          <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
+            <JourneyMap
+              films={getJourneyOrder()}
+              heading={
+                <SectionHeading
+                  light
+                  kicker="Every film is a stop on the route"
+                  title="The Walker's Map of Sri Lanka"
+                  titleSi="ගමන් සිතියම"
+                  className="max-w-2xl"
+                />
+              }
+            />
+          </div>
+        </section>
+
+        {/* Places strip */}
+        <section aria-label="Places">
+          <LocationStrip films={all} />
+        </section>
+
+        {/* About teaser */}
+        <section aria-labelledby="about-heading" className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 py-24 sm:px-6 md:grid-cols-[minmax(0,380px)_1fr] lg:gap-20">
+          <Doodle name="motorbike" className="bottom-6 right-6 hidden w-24 lg:block" />
+          <div data-reveal="pin" className="relative mx-auto w-full max-w-sm">
+            <div className="relative rotate-2 bg-white p-3 pb-12 shadow-[0_20px_45px_-20px_rgba(12,54,70,.5)] transition duration-500 hover:rotate-0 hover:scale-[1.02]">
+              <span aria-hidden className="absolute -top-3 left-8 h-6 w-24 -rotate-6 bg-sand/90 shadow-sm" />
+              <div className="relative aspect-square overflow-hidden">
+                <Image src="/brand/channel-dp.png" alt="Banuka, the creator of Nomad Walker, looking out over the hills" fill sizes="380px" className="object-cover" />
+              </div>
+              <p className="absolute bottom-3 left-0 right-0 text-center font-hand text-2xl text-muted">the wanderer</p>
+            </div>
+          </div>
+          <div>
+            <SectionHeading id="about-heading" kicker="Hi, I'm Banuka" title="One wanderer, one camera, the highlands" />
+            <div className="mt-6 max-w-2xl space-y-4 text-lg leading-relaxed">
+              <p data-reveal style={d(150)}>
+                I ride into Sri Lanka&apos;s hill country, pitch my tent in the fog and film the slow, quiet moments: cold
+                mornings, campfire tea, the mist lifting off the peaks at sunrise.
+              </p>
+              <p data-reveal style={d(250)}>
+                No rush, no shouting. Just long, colour-graded films that make you feel like you were there. Sometimes my
+                wife comes along for the ride.
+              </p>
+            </div>
+            <a
+              href={site.social.youtube}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-reveal
+              style={d(350)}
+              className="group mt-8 inline-flex items-center gap-2 font-bold text-ocean-deep hover:text-night"
+            >
+              Visit the channel <ArrowIcon className="size-5 transition group-hover:translate-x-1.5" />
+            </a>
+          </div>
+        </section>
+
+        {/* Subscribe */}
+        <section aria-labelledby="subscribe-heading" className="px-4 pb-24 sm:px-6">
+          <div data-reveal="zoom" className="relative mx-auto max-w-5xl overflow-hidden rounded-3xl bg-forest px-6 py-14 text-center text-white sm:px-12">
+            {/* faint trails inside the card too */}
+            <div aria-hidden className="absolute inset-0 bg-[url('/textures/trails.svg')] bg-size-[900px_auto] opacity-40 invert" />
+            {/* eslint-disable-next-line @next/next/no-img-element -- decorative */}
+            <img src="/illustrations/tent.svg" alt="" className="flicker absolute -bottom-2 -left-2 w-28 opacity-90 sm:w-36" />
+            {/* eslint-disable-next-line @next/next/no-img-element -- decorative */}
+            <img src="/illustrations/peak.svg" alt="" className="absolute -bottom-2 -right-2 w-28 animate-bob opacity-90 sm:w-36" />
+            <p data-reveal="write" className="relative font-hand text-2xl text-campfire"><span className="write">Join the journey</span></p>
+            <h2 id="subscribe-heading" data-reveal style={d(120)} className="relative mx-auto max-w-2xl font-display text-3xl font-extrabold tracking-tight sm:text-5xl">
+              Never miss a trip into the hills
+            </h2>
+            <p lang="si" data-reveal style={d(220)} className="relative mt-2 text-white/75">ගමනට එක්වන්න</p>
+            <div data-reveal style={d(320)} className="relative mt-8 flex justify-center">
+              <SubscribeButton className="glow-pulse px-7 py-3.5 text-base" />
+            </div>
+          </div>
+        </section>
+      </div>
+    </>
+  );
+}

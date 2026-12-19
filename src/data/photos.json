@@ -1,0 +1,16 @@
+[
+  {
+    "id": "hero-highland-walker",
+    "file": "/photos/hero/highland-walker.png",
+    "film": null,
+    "location": "Highland grasslands",
+    "region": null,
+    "alt": "Nomad Walker standing in golden highland grass under a stormy sky",
+    "orientation": "landscape",
+    "focalPoint": { "x": 66, "y": 60 },
+    "featured": true,
+    "caption": "Channel banner photo without text.",
+    "width": 1672,
+    "height": 941
+  }
+]
