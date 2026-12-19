@@ -26,6 +26,8 @@ export const site = {
     markTight: "/brand/logo-mark-tight.png",
     /** Full logo with wordmark. */
     full: "/brand/logo-full.png",
+    /** The full logo trimmed to the artwork, so it lines up with text. Built by scripts/build-logo-tight.mjs. */
+    fullTight: "/brand/logo-full-tight.png",
   },
 
   social: {

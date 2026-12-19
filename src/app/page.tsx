@@ -38,14 +38,14 @@ export default function HomePage() {
         <ScrollRoute />
 
         {/* Featured film */}
-        <section aria-labelledby="featured-heading" className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:py-28">
+        <section aria-labelledby="featured-heading" className="relative mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-28">
           <Doodle name="compass" className="-right-4 top-6 hidden w-20 lg:block" spin />
           <h2 id="featured-heading" className="sr-only">Featured film</h2>
           <FeaturedFilm film={featured} />
         </section>
 
         {/* Latest films */}
-        <section aria-labelledby="latest-heading" className="relative mx-auto max-w-7xl px-4 pb-12 sm:px-6">
+        <section aria-labelledby="latest-heading" className="relative mx-auto max-w-6xl px-4 pb-12 sm:px-6">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="relative">
               <SectionHeading id="latest-heading" kicker="Fresh from the trail" title="Latest films" titleSi="අලුත්ම ගමන්" />
@@ -72,7 +72,7 @@ export default function HomePage() {
         <section id="map" aria-label="Journey map" className="relative scroll-mt-16 overflow-hidden bg-ocean pb-72 pt-20 sm:pb-76 lg:pt-24">
           {/* soft light moving through the water */}
           <div aria-hidden className="absolute inset-y-0 -left-1/2 w-[200%] animate-[drift_40s_ease-in-out_infinite_alternate] bg-[radial-gradient(closest-side,rgba(255,255,255,.2),transparent)] [mask-image:linear-gradient(to_bottom,transparent,#000_240px)]" />
-          <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
+          <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
             <JourneyMap
               films={getJourneyOrder()}
               heading={
@@ -94,7 +94,7 @@ export default function HomePage() {
         </section>
 
         {/* About teaser */}
-        <section aria-labelledby="about-heading" className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 py-24 sm:px-6 md:grid-cols-[minmax(0,380px)_1fr] lg:gap-20">
+        <section aria-labelledby="about-heading" className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 py-24 sm:px-6 md:grid-cols-[minmax(0,380px)_1fr] lg:gap-20">
           <Doodle name="motorbike" className="bottom-6 right-6 hidden w-24 lg:block" />
           <div data-reveal="pin" className="relative mx-auto w-full max-w-sm">
             <div className="relative rotate-2 bg-white p-3 pb-12 shadow-[0_20px_45px_-20px_rgba(12,54,70,.5)] transition duration-500 hover:rotate-0 hover:scale-[1.02]">

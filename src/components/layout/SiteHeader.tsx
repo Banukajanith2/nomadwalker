@@ -69,7 +69,7 @@ export function SiteHeader() {
 
   return (
     <header
-      className={`sticky top-0 z-50 px-3 pt-3 transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] sm:px-5 ${
+      className={`sticky top-0 z-50 overflow-x-clip px-3 pt-3 transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] sm:px-5 ${
         hidden && !open ? "-translate-y-[130%]" : ""
       }`}
     >

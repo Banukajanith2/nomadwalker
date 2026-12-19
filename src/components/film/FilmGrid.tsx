@@ -36,23 +36,29 @@ export function FilmGrid({ films, categories, regions }: Props) {
 
   return (
     <div>
-      <div className="flex flex-col gap-4 rounded-2xl bg-white/70 p-4 shadow-sm ring-1 ring-ink/5 sm:p-5">
+      {/* Filters on a taped strip of journal paper */}
+      <div className="paper stitched relative flex flex-col gap-4 rounded-2xl p-5 sm:p-6">
+        <span aria-hidden className="tape -left-4 -top-3 -rotate-[24deg]" />
+        <span aria-hidden className="tape tape-ocean -right-4 -top-3 rotate-[20deg]" />
         <FilterRow
           label="Type"
+          note="What kind of trip?"
           value={category}
           options={categories.map((c) => ({ value: c, label: CATEGORY_LABELS[c] }))}
           onChange={setCategory}
         />
         <FilterRow
           label="Region"
+          note="Where to?"
           value={region}
           options={regions.map((r) => ({ value: r, label: REGION_LABELS[r] }))}
           onChange={setRegion}
         />
       </div>
 
-      <p className="mt-6 text-sm font-semibold text-muted" aria-live="polite">
-        {visible.length} {visible.length === 1 ? "film" : "films"}
+      <p className="mt-8 font-hand text-2xl text-campfire-deep" aria-live="polite">
+        {visible.length} {visible.length === 1 ? "film" : "films"} in the journal
+        {visible.length !== films.length && <span className="text-muted"> (of {films.length})</span>}
       </p>
 
       {visible.length > 0 ? (
@@ -64,9 +70,10 @@ export function FilmGrid({ films, categories, regions }: Props) {
           ))}
         </ul>
       ) : (
-        <div className="mt-10 rounded-2xl border-2 border-dashed border-ink/15 p-10 text-center">
-          <p className="font-display text-xl font-bold">No films here yet</p>
-          <p className="mt-1 text-muted">Try another filter. New trips are on the way.</p>
+        <div className="sticky-note relative mx-auto mt-12 max-w-md -rotate-1 p-8 text-center">
+          <span aria-hidden className="tape tape-leaf -top-3 left-1/2 -translate-x-1/2 -rotate-3" />
+          <p className="font-hand text-3xl font-bold text-forest">No films here yet</p>
+          <p className="mt-1 text-ink/75">Try another filter. New trips are on the way.</p>
           <button
             type="button"
             onClick={() => {
@@ -85,22 +92,26 @@ export function FilmGrid({ films, categories, regions }: Props) {
 
 function FilterRow<T extends string>({
   label,
+  note,
   value,
   options,
   onChange,
 }: {
   label: string;
+  /** Handwritten prompt shown beside the chips. */
+  note: string;
   value: T | "all";
   options: { value: T; label: string }[];
   onChange: (v: T | "all") => void;
 }) {
   const all = [{ value: "all" as const, label: "All" }, ...options];
   return (
-    <fieldset className="flex flex-wrap items-center gap-2">
+    <fieldset className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
       <legend className="sr-only">{label}</legend>
-      <span aria-hidden className="w-16 text-xs font-bold uppercase tracking-wider text-muted">
-        {label}
+      <span aria-hidden className="w-44 shrink-0 font-hand text-2xl leading-none text-campfire-deep">
+        {note}
       </span>
+      <div className="flex flex-wrap gap-2">
       {all.map((o) => {
         const active = value === o.value;
         return (
@@ -109,14 +120,17 @@ function FilterRow<T extends string>({
             type="button"
             aria-pressed={active}
             onClick={() => onChange(o.value)}
-            className={`rounded-full px-3.5 py-1.5 text-sm font-semibold transition ${
-              active ? "bg-night text-white" : "bg-mist text-ocean-deep hover:bg-[#d6ebf1]"
+            className={`rounded-full border-2 px-3.5 py-1 text-sm font-semibold transition duration-300 ${
+              active
+                ? "-rotate-2 border-night bg-night text-white shadow-[0_4px_10px_-4px_rgba(12,54,70,.6)]"
+                : "border-dashed border-ink/20 bg-white/60 text-ink hover:-rotate-1 hover:border-campfire hover:text-campfire-deep"
             }`}
           >
             {o.label}
           </button>
         );
       })}
+      </div>
     </fieldset>
   );
 }

@@ -113,10 +113,18 @@ body {
   transition-timing-function: ease-out, var(--ease-spring);
   transition-duration: 0.6s, 0.9s;
 }
-/* The footer motorbike rides in from the left. */
+/* The footer motorbike rides in from the left. The observed wrapper stays in place
+   (an element moved fully off-screen never counts as intersecting); only its child moves. */
 [data-reveal="ride"] {
+  opacity: 1;
+  transform: none;
+}
+[data-reveal="ride"] > * {
   transform: translate3d(-60vw, 0, 0);
-  transition-duration: 0.6s, 2.2s;
+  transition: transform 2.2s var(--ease-out);
+}
+[data-reveal="ride"][data-shown="true"] > * {
+  transform: none;
 }
 [data-reveal][data-shown="true"] {
   opacity: 1;
@@ -577,4 +585,41 @@ path.draw-in {
 /* Shoreline waves (ShoreWaves.tsx): slide by half the 200%-wide SVG for a seamless loop. */
 @keyframes shore {
   to { transform: translate3d(-50%, 0, 0); }
+}
+
+/* Lined notebook paper: blue rules every --line, a campfire margin line at --margin.
+   Rows inside should be exactly --line tall so text sits on the rules. */
+.lined {
+  --line: 2.25rem;
+  --margin: 2.6rem;
+  background-image:
+    linear-gradient(to right, transparent var(--margin), rgba(242, 140, 40, 0.45) var(--margin), rgba(242, 140, 40, 0.45) calc(var(--margin) + 1.5px), transparent calc(var(--margin) + 1.5px)),
+    repeating-linear-gradient(to bottom, transparent 0 calc(var(--line) - 1px), rgba(47, 159, 204, 0.22) calc(var(--line) - 1px) var(--line));
+  background-attachment: local; /* the rules scroll with the rows in a scrolling list */
+}
+
+/* Thin campfire scrollbar for scrolling lists on paper. */
+.diary-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(201, 101, 15, 0.45) transparent;
+}
+
+/* A sticky note: warm yellow with a slightly lifted bottom corner. */
+.sticky-note {
+  background: linear-gradient(170deg, #fff6c9 0%, #ffefaa 100%);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.7) inset,
+    0 14px 22px -16px rgba(12, 54, 70, 0.55),
+    0 3px 6px -3px rgba(12, 54, 70, 0.2);
+  border-bottom-right-radius: 28px 6px;
+}
+
+/* Postage stamp: perforated edges (half-circle holes centred on every edge).
+   The padding must equal --r; the second layer keeps the inside solid. */
+.postage {
+  --r: 5px;
+  padding: var(--r);
+  mask:
+    radial-gradient(var(--r) at var(--r) var(--r), #0000 97%, #000) calc(-1 * var(--r)) calc(-1 * var(--r)) / calc(var(--r) * 2.5) calc(var(--r) * 2.5) round,
+    linear-gradient(#000 0 0) content-box;
 }

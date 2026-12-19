@@ -1,6 +1,8 @@
 /**
  * Film detail page: /films/<slug>
- * Cinematic still → player + chapters → location, highlights, tips → related films.
+ * Styled as a journal entry: a stamped photo header, the film as a taped print with
+ * lined-paper chapters, the story with a big sticky note of field notes under it,
+ * a luggage tag for the location, then related films.
  * Every film is prerendered at build time from src/data/films.ts.
  */
 import type { Metadata } from "next";
@@ -13,6 +15,8 @@ import { FilmWatch } from "@/components/film/FilmWatch";
 import { ClockIcon, PinIcon } from "@/components/ui/icons";
 import { ShareButton } from "@/components/ui/ShareButton";
 import { BackLink } from "@/components/ui/BackLink";
+import { PassportStamp } from "@/components/ui/PassportStamp";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import { site } from "@/config/site";
 import { CATEGORY_LABELS, REGION_LABELS, formatDate, getAllFilms, getFilm, getRelatedFilms } from "@/lib/films";
 import { thumbnailUrl, toIsoDuration, watchUrl } from "@/lib/youtube";
@@ -45,6 +49,9 @@ export default async function FilmPage({ params }: PageProps<"/films/[slug]">) {
   if (!film) notFound();
 
   const related = getRelatedFilms(film);
+  // Journal entry number: the oldest film is entry 01 (same numbering as the home page stamp).
+  const all = getAllFilms();
+  const entry = all.length - all.findIndex((f) => f.slug === film.slug);
 
   // VideoObject structured data, which helps the film show up in Google video results.
   const jsonLd = {
@@ -86,7 +93,8 @@ export default async function FilmPage({ params }: PageProps<"/films/[slug]">) {
           </div>
         </ViewTransition>
         <div aria-hidden className="absolute inset-0 bg-linear-to-t from-night via-night/55 to-night/10" />
-        <div className="relative mx-auto w-full max-w-6xl px-4 py-10 sm:px-6">
+        <div className="relative mx-auto flex w-full max-w-6xl items-center gap-10 px-4 py-10 sm:px-6">
+          <div className="min-w-0 flex-1">
           <div className="mb-5 flex flex-wrap items-center gap-x-4 gap-y-3">
             <BackLink fallbackHref="/films" label="Back" />
             <nav aria-label="Breadcrumb" className="text-sm text-white/70">
@@ -105,90 +113,107 @@ export default async function FilmPage({ params }: PageProps<"/films/[slug]">) {
             <li>{formatDate(film.published)}</li>
           </ul>
           <ShareButton title={film.titleEn} text={`${film.titleEn} by ${site.name}`} className="mt-6" />
+          </div>
+          {/* Passport stamp for the day this entry was filmed */}
+          <PassportStamp
+            id="film"
+            ring={`${film.location.name.toUpperCase()} · ${formatDate(film.published).toUpperCase()} ·`}
+            label={`ENTRY ${String(entry).padStart(2, "0")}`}
+            rough={0.6}
+            className="stamp-thump hidden w-40 shrink-0 rotate-12 text-[#fff4dc] drop-shadow-[0_1px_2px_rgba(12,54,70,.55)] md:block lg:w-48"
+          />
         </div>
       </header>
 
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
         <FilmWatch film={film} />
 
-        <div className="mt-14 grid gap-12 lg:grid-cols-[1fr_320px]">
+        <div className="mt-16 grid gap-14 lg:grid-cols-[1fr_320px]">
           <div>
-            <h2 data-reveal className="font-display text-3xl font-extrabold tracking-tight">About this trip</h2>
-            <p data-reveal className="mt-4 text-lg leading-relaxed">{film.summary}</p>
+            <SectionHeading kicker="The story" title="About this trip" />
+            <div data-reveal className="mt-5 max-w-2xl space-y-4 text-lg leading-relaxed">
+              {film.story.map((para) => (
+                <p key={para}>{para}</p>
+              ))}
+              {film.storySi && (
+                <p lang="si" className="border-l-2 border-campfire/50 pl-4 text-base text-muted">
+                  {film.storySi}
+                </p>
+              )}
+            </div>
 
-            {film.highlights.length > 0 && (
-              <section className="mt-10">
-                <h3 className="font-display text-xl font-bold">Along the way</h3>
-                <ol className="mt-4 flex flex-wrap gap-2">
-                  {film.highlights.map((h, i) => (
-                    <li key={h} data-reveal="zoom" style={{ "--d": `${i * 70}ms` } as React.CSSProperties} className="flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-sm font-semibold shadow-sm ring-1 ring-ink/5">
-                      <span className="grid size-5 place-items-center rounded-full bg-campfire text-[10px] font-extrabold text-night">{i + 1}</span>
-                      {h}
-                    </li>
-                  ))}
-                </ol>
-              </section>
-            )}
-
-            <section data-reveal className="mt-10 rounded-2xl border-2 border-dashed border-forest/30 bg-[#eef6e8] p-6">
-              <h3 className="flex items-center gap-2 font-display text-xl font-bold text-forest">
+            {/* Field notes on a taped sticky note */}
+            <section data-reveal className="sticky-note relative mt-12 -rotate-[0.6deg] p-7 pt-9 sm:p-10 sm:pt-11">
+              <span aria-hidden className="tape tape-leaf -top-3 left-1/2 -translate-x-1/2 -rotate-3" />
+              <h3 className="flex items-center gap-3 font-hand text-4xl font-bold text-forest sm:text-5xl">
                 {/* eslint-disable-next-line @next/next/no-img-element -- decorative */}
-                <img src="/illustrations/compass.svg" alt="" className="size-7" />
+                <img src="/illustrations/compass.svg" alt="" className="size-10 sm:size-12" />
                 Field notes
               </h3>
               {film.tips.length > 0 ? (
-                <ul className="mt-3 list-disc space-y-2 pl-5 leading-relaxed">
+                <ul className="mt-5 list-disc space-y-3 pl-6 text-lg leading-relaxed marker:text-forest">
                   {film.tips.map((t) => <li key={t}>{t}</li>)}
                 </ul>
               ) : (
-                <p className="mt-3 text-muted">Practical tips for this trip (access, permits, best season) are coming soon.</p>
+                <p className="mt-4 text-lg leading-relaxed text-ink/75">Practical tips for this trip (access, permits, best season) are coming soon.</p>
               )}
             </section>
           </div>
 
-          {/* Location card */}
-          <aside data-reveal="right" className="h-fit rounded-2xl bg-white p-6 shadow-sm ring-1 ring-ink/5">
-            {/* eslint-disable-next-line @next/next/no-img-element -- decorative */}
-            <img src={`/illustrations/${film.map.landmark}.svg`} alt="" className="mx-auto h-24 w-auto" />
-            <dl className="mt-4 space-y-3 text-sm">
-              <div>
-                <dt className="font-bold uppercase tracking-wider text-muted">Location</dt>
-                <dd className="mt-0.5 text-base font-semibold">{film.location.full}</dd>
-              </div>
-              <div>
-                <dt className="font-bold uppercase tracking-wider text-muted">Region</dt>
-                <dd className="mt-0.5 text-base font-semibold">{REGION_LABELS[film.location.region]}</dd>
-              </div>
-              <div>
-                <dt className="font-bold uppercase tracking-wider text-muted">Type</dt>
-                <dd className="mt-0.5 text-base font-semibold">{film.categories.map((c) => CATEGORY_LABELS[c]).join(", ")}</dd>
-              </div>
-            </dl>
-            <a
-              href={`https://www.google.com/maps/search/?api=1&query=${film.location.lat},${film.location.lon}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-5 block rounded-full border-2 border-night py-2.5 text-center text-sm font-bold hover:bg-night hover:text-white"
-            >
-              Open in Google Maps
-            </a>
-            <a
-              href={watchUrl(film.youtubeId)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-3 block rounded-full bg-campfire py-2.5 text-center text-sm font-bold text-night hover:bg-[#ff9d3d]"
-            >
-              Watch on YouTube
-            </a>
+          {/* Location as a luggage tag tied on with twine */}
+          <aside data-reveal="right" aria-label="Trip details" className="relative h-fit pt-10 lg:mt-2">
+            {/* Twine: two strands come up out of the punched hole and meet in a knot */}
+            <svg aria-hidden viewBox="0 0 60 64" className="absolute left-1/2 top-0 z-10 h-16 w-15 -translate-x-1/2 text-[#b98a4e]">
+              <g fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+                <path d="M27 62C25 46 24 28 29 15" />
+                <path d="M33 62C35 46 35 28 31 15" />
+                <path d="M29 14c-5 1-9 6-10 14" />
+                <path d="M31 14c5 0 9 5 11 12" />
+              </g>
+              <circle cx="30" cy="14" r="3.2" fill="currentColor" />
+            </svg>
+            <div className="paper stitched rotate-1 rounded-2xl px-6 pb-6 pt-9">
+              <span aria-hidden className="absolute left-1/2 top-3.5 size-4 -translate-x-1/2 rounded-full bg-paper shadow-[inset_0_1px_2px_rgba(12,54,70,.35)] ring-2 ring-[#b98a4e]/60" />
+              {/* eslint-disable-next-line @next/next/no-img-element -- decorative */}
+              <img src={`/illustrations/${film.map.landmark}.svg`} alt="" className="mx-auto h-24 w-auto" />
+              <dl className="mt-5 text-sm">
+                {[
+                  ["Where", film.location.full],
+                  ["Region", REGION_LABELS[film.location.region]],
+                  ["Trip type", film.categories.map((c) => CATEGORY_LABELS[c]).join(", ")],
+                ].map(([k, v]) => (
+                  <div key={k} className="flex items-baseline justify-between gap-4 border-b border-dashed border-ink/15 py-2.5 last:border-0">
+                    <dt className="shrink-0 font-hand text-xl text-campfire-deep">{k}</dt>
+                    <dd className="text-right font-semibold">{v}</dd>
+                  </div>
+                ))}
+              </dl>
+              <a
+                href={`https://www.google.com/maps/search/?api=1&query=${film.location.lat},${film.location.lon}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-5 block rounded-full border-2 border-night py-2.5 text-center text-sm font-bold transition hover:bg-night hover:text-white"
+              >
+                Open in Google Maps
+              </a>
+              <a
+                href={watchUrl(film.youtubeId)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-3 block rounded-full bg-campfire py-2.5 text-center text-sm font-bold text-night transition hover:bg-[#ff9d3d]"
+              >
+                Watch on YouTube
+              </a>
+            </div>
           </aside>
         </div>
       </div>
 
       {related.length > 0 && (
-        <section aria-labelledby="related-heading" className="bg-mist py-16">
+        <section aria-labelledby="related-heading" className="pb-20 pt-8">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <h2 id="related-heading" className="font-display text-3xl font-extrabold tracking-tight">More trips like this</h2>
-            <ul className="mt-10 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+            <SectionHeading id="related-heading" kicker="Keep wandering" title="More trips like this" />
+            <ul className="mt-12 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
               {related.map((f, i) => (
                 <li key={f.slug} data-reveal="pin" style={{ "--d": `${i * 130}ms` } as React.CSSProperties}>
                   <FilmCard film={f} tilt={[-1, 1, -0.5][i]} />

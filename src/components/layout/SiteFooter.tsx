@@ -1,19 +1,11 @@
 /**
- * Site footer: the walker on his motorbike, boxed links and socials.
- * Shop / FAQ / Returns links can be added to `links` later.
+ * Site footer, styled as the back cover of the journal: the brand and the walker on
+ * his motorbike, socials as dashed tags with the email, and a stitched line above
+ * the credits. (Page links live in the header.)
  */
 import Image from "next/image";
-import Link from "next/link";
 import { ShoreWaves } from "@/components/home/ShoreWaves";
-import { features, site } from "@/config/site";
-
-const links = [
-  { label: "Films", href: "/films" },
-  { label: "Journey map", href: "/#map" },
-  ...(features.about ? [{ label: "About", href: "/about" }] : []),
-  ...(features.shop ? [{ label: "Shop", href: "/shop" }] : []),
-  { label: "Contact", href: "/contact" },
-];
+import { site } from "@/config/site";
 
 const socials = [
   { label: "YouTube", href: site.social.youtube },
@@ -25,66 +17,62 @@ const socials = [
 export function SiteFooter() {
   return (
     <>
-    {/* The night sea rolling in at the bottom of every page */}
-    <ShoreWaves sand={false} className="h-16 sm:h-20" tones={{ back: "#5d9bb0", mid: "#24607a", front: "var(--color-night)" }} />
-    <footer className="relative overflow-hidden bg-night text-white">
+      {/* The night sea rolling in at the bottom of every page */}
+      <ShoreWaves sand={false} className="h-16 sm:h-20" tones={{ back: "#5d9bb0", mid: "#24607a", front: "var(--color-night)" }} />
+      <footer className="relative overflow-hidden bg-night text-white">
+        <div className="mx-auto max-w-6xl px-4 pb-10 pt-12 sm:px-6">
+          <div className="grid gap-12 md:grid-cols-2 md:gap-16">
+            {/* Brand */}
+            <div>
+              <Image src={site.logo.fullTight} alt={`${site.name} logo`} width={120} height={116} className="h-16 w-auto" />
+              <p className="mt-5 max-w-sm leading-relaxed text-white/75">{site.description}</p>
+              <p lang="si" className="mt-2 text-white/60">{site.taglineSi}</p>
+              <div data-reveal="ride" className="mt-6">
+                {/* The span rides in; the image bobs (both use transform, so they need separate elements). */}
+                <span className="inline-block">
+                  {/* eslint-disable-next-line @next/next/no-img-element -- decorative SVG */}
+                  <img src="/illustrations/motorbike.svg" alt="" className="h-12 w-auto animate-bob opacity-80 brightness-0 invert" />
+                </span>
+              </div>
+            </div>
 
-      <div className="mx-auto grid max-w-7xl gap-12 px-4 py-14 sm:px-6 md:grid-cols-2 md:items-end">
-        <div>
-          <Image src={site.logo.full} alt={`${site.name} logo`} width={120} height={122} className="h-28 w-auto" />
-          <p className="mt-5 max-w-sm text-white/75">
-            {site.description}
-          </p>
-          <p lang="si" className="mt-2 text-white/60">{site.taglineSi}</p>
-          <div data-reveal="ride" className="mt-8">
-            {/* eslint-disable-next-line @next/next/no-img-element -- decorative SVG */}
-            <img src="/illustrations/motorbike.svg" alt="" className="h-14 w-auto animate-bob opacity-80 brightness-0 invert" />
+            {/* Socials + email */}
+            <div className="md:justify-self-end">
+              <p className="font-hand text-3xl text-campfire">Find me out here</p>
+              <ul className="mt-4 flex flex-wrap gap-2.5">
+                {socials.map((s, i) => (
+                  <li key={s.label} style={{ rotate: `${[-2, 1.5, -1, 2][i]}deg` }}>
+                    <a
+                      href={s.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block rounded-full border-2 border-dashed border-white/25 px-4 py-1.5 text-sm font-semibold transition duration-300 hover:-translate-y-0.5 hover:border-campfire hover:text-campfire"
+                    >
+                      {s.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-7 font-hand text-2xl text-white/70">Collabs &amp; enquiries</p>
+              <a href={`mailto:${site.email}`} className="mt-1 inline-block break-all font-semibold underline decoration-campfire decoration-2 underline-offset-4 transition hover:text-campfire">
+                {site.email}
+              </a>
+            </div>
+          </div>
+
+          {/* Stitched line, then the credits */}
+          <div className="mt-12 flex flex-col gap-2 border-t-2 border-dashed border-white/15 pt-6 text-xs text-white/45 sm:flex-row sm:items-center sm:justify-between">
+            <p>
+              © {site.name} · {site.handle} · <span className="font-hand text-base text-white/60">{site.tagline}</span>
+            </p>
+            <p>
+              Map data: <a href="https://www.naturalearthdata.com" className="underline hover:text-white/70">Natural Earth</a>
+              {" · "}
+              <a href="https://www.geonames.org" className="underline hover:text-white/70">GeoNames</a> (CC BY 4.0)
+            </p>
           </div>
         </div>
-
-        <div className="md:justify-self-end md:w-96">
-          <nav aria-label="Footer">
-            <ul className="divide-y divide-white/20 border border-white/20">
-              {links.map((l) => (
-                <li key={l.href}>
-                  <Link href={l.href} className="block px-4 py-3 text-center font-display font-bold uppercase tracking-wide transition-[background-color,letter-spacing] duration-300 hover:bg-white/10 hover:tracking-[0.12em]">
-                    {l.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-          <ul className="mt-4 grid grid-cols-2 gap-2">
-            {socials.map((s) => (
-              <li key={s.label}>
-                <a
-                  href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block rounded-full border border-white/20 px-4 py-2 text-center text-sm font-semibold transition duration-300 hover:-translate-y-0.5 hover:border-campfire hover:text-campfire"
-                >
-                  {s.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-6 text-center text-sm text-white/60">
-            Collabs &amp; enquiries:{" "}
-            <a href={`mailto:${site.email}`} className="underline underline-offset-4 hover:text-campfire">
-              {site.email}
-            </a>
-          </p>
-          <p className="mt-2 text-center text-xs text-white/40">
-            © {site.name} · {site.handle}
-          </p>
-          <p className="mt-1 text-center text-[11px] text-white/30">
-            Map data: <a href="https://www.naturalearthdata.com" className="underline hover:text-white/60">Natural Earth</a>
-            {" · "}
-            <a href="https://www.geonames.org" className="underline hover:text-white/60">GeoNames</a> (CC BY 4.0)
-          </p>
-        </div>
-      </div>
-    </footer>
+      </footer>
     </>
   );
 }

@@ -43,7 +43,7 @@ export function LocationStrip({ films }: { films: Film[] }) {
     // Pulled up over the bottom of the map section, so the prints cover its edge.
     <div className="relative z-10 -mt-36 pb-10 sm:-mt-40">
       {/* Sits on the open sea at the bottom of the map section */}
-      <p className="mx-auto max-w-7xl px-4 font-hand text-3xl text-[#fff4dc] drop-shadow-[0_1px_2px_rgba(12,54,70,.4)] sm:px-6">Places I&apos;ve filmed, so far</p>
+      <p className="mx-auto max-w-6xl px-4 font-hand text-3xl text-[#fff4dc] drop-shadow-[0_1px_2px_rgba(12,54,70,.4)] sm:px-6">Places I&apos;ve filmed, so far</p>
       {/* Room below the prints so their soft shadows aren't clipped by the scroll container */}
       <div className="no-scrollbar -mb-10 mt-5 overflow-x-auto pb-14">
         {/* Two copies side by side; the track slides by exactly one copy, then loops. */}

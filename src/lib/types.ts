@@ -60,6 +60,10 @@ export interface Film {
   categories: Category[];
   /** One or two sentences, first person, used on cards and in SEO descriptions. */
   summary: string;
+  /** "About this trip" on the film page: a few short first-person paragraphs. */
+  story: string[];
+  /** The owner's own Sinhala intro to the trip (from the video description). */
+  storySi?: string;
   /** Places / moments seen in the film. */
   highlights: string[];
   /** Practical notes for visitors (permits, access, season...). */

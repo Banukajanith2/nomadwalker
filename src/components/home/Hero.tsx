@@ -20,6 +20,7 @@ import { getAllFilms } from "@/lib/films";
 import type { Film, Photo } from "@/lib/types";
 import { thumbnailUrl } from "@/lib/youtube";
 import { PhotoPile, type PileItem } from "./PhotoPile";
+import { PassportStamp } from "@/components/ui/PassportStamp";
 
 const heroPhotos = (photos as Photo[]).filter((p) => p.featured && p.file.startsWith("/photos/hero/"));
 
@@ -59,7 +60,7 @@ export function Hero({ latest }: { latest: Film }) {
             overlay: (
               <div aria-hidden className="pointer-events-none absolute left-[7%] top-[10%] w-[22%]">
                 <div className="stamp-thump" style={style({ "--d": "1.6s" })}>
-                  <PassportStamp id="photo" entry={films.length} rough={0.6} className="w-full -rotate-12 text-[#fff4dc] drop-shadow-[0_1px_2px_rgba(12,54,70,.55)]" />
+                  <PassportStamp id="photo" label={`ENTRY ${String(films.length).padStart(2, "0")}`} rough={0.6} className="w-full -rotate-12 text-[#fff4dc] drop-shadow-[0_1px_2px_rgba(12,54,70,.55)]" />
                 </div>
               </div>
             ),
@@ -76,7 +77,7 @@ export function Hero({ latest }: { latest: Film }) {
   ];
 
   return (
-    <section className="relative isolate overflow-x-clip pb-16 pt-6 md:pb-20 md:pt-6">
+    <section className="relative isolate overflow-x-clip pb-16 pt-10 md:pb-20 md:pt-11">
       {/* Soft sunlight on the paper */}
       <div aria-hidden className="absolute -top-40 right-[-10%] -z-10 size-[42rem] rounded-full bg-[radial-gradient(circle,rgba(242,140,40,.16),transparent_65%)]" />
 
@@ -134,33 +135,5 @@ export function Hero({ latest }: { latest: Film }) {
         </div>
       </div>
     </section>
-  );
-}
-
-/** Round "Sri Lanka" passport stamp with a rough inked edge. `id` keeps SVG ids unique per copy. */
-/** rough: 0 = clean ink, 1 = heavily worn. */
-function PassportStamp({ id, entry, rough = 1, className = "" }: { id: string; entry: number; rough?: number; className?: string }) {
-  return (
-    <svg viewBox="0 0 160 160" className={className}>
-      <defs>
-        <path id={`stamp-ring-${id}`} d="M80 80m-58 0a58 58 0 1 1 116 0a58 58 0 1 1-116 0" />
-        <filter id={`stamp-rough-${id}`}>
-          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" />
-          <feColorMatrix values={`0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 ${-2.2 * rough} ${1 + 0.6 * rough + (1 - rough) * 0.6}`} />
-          <feComposite in="SourceGraphic" operator="in" />
-        </filter>
-      </defs>
-      <g filter={`url(#stamp-rough-${id})`} fill="none" stroke="currentColor">
-        <circle cx="80" cy="80" r="74" strokeWidth="4" />
-        <circle cx="80" cy="80" r="44" strokeWidth="2" />
-        <text fontSize="15" fontWeight="800" letterSpacing="3" fill="currentColor" stroke="none" style={{ fontFamily: "var(--font-display)" }}>
-          <textPath href={`#stamp-ring-${id}`}>SRI LANKA · HILL COUNTRY · ON FOOT ·</textPath>
-        </text>
-        <path d="M56 92l16-26 9 13 6-8 17 21z" fill="currentColor" stroke="none" />
-        <text x="80" y="108" textAnchor="middle" fontSize="11" fontWeight="800" letterSpacing="2" fill="currentColor" stroke="none" style={{ fontFamily: "var(--font-display)" }}>
-          ENTRY {String(entry).padStart(2, "0")}
-        </text>
-      </g>
-    </svg>
   );
 }
