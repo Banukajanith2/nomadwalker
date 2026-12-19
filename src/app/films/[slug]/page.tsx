@@ -6,10 +6,8 @@
  * Every film is prerendered at build time from src/data/films.ts.
  */
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ViewTransition } from "react";
 import { FilmCard } from "@/components/film/FilmCard";
 import { FilmWatch } from "@/components/film/FilmWatch";
 import { ClockIcon, PinIcon } from "@/components/ui/icons";
@@ -77,39 +75,25 @@ export default async function FilmPage({ params }: PageProps<"/films/[slug]">) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
 
-      {/* Cinematic header still */}
-      <header className="grain relative isolate flex min-h-[48svh] items-center overflow-hidden bg-night text-white w-full md:aspect-[2.39/1] md:min-h-0 md:max-h-[70vh]">
-        {/* Same name as the FilmCard thumbnail, so the card morphs into this header. */}
-        <ViewTransition name={`film-${film.slug}`} share="morph" default="none">
-          <div className="absolute inset-0">
-            <Image
-              src={thumbnailUrl(film.youtubeId)}
-              alt=""
-              fill
-              sizes="100vw"
-              preload
-              className="animate-kenburns object-cover blur-[2px]"
-            />
-          </div>
-        </ViewTransition>
-        <div aria-hidden className="absolute inset-0 bg-linear-to-t from-night via-night/55 to-night/10" />
-        <div className="relative mx-auto flex w-full max-w-6xl items-center gap-10 px-4 py-10 sm:px-6">
+      {/* Header: the title written straight onto the paper */}
+      <header className="relative">
+        <div className="mx-auto flex w-full max-w-6xl items-center gap-10 px-4 pb-2 pt-10 sm:px-6 lg:pt-14">
           <div className="min-w-0 flex-1">
           <div className="mb-5 flex flex-wrap items-center gap-x-4 gap-y-3">
             <BackLink fallbackHref="/films" label="Back" />
-            <nav aria-label="Breadcrumb" className="text-sm text-white/70">
-              <Link href="/films" className="hover:text-white">Films</Link> <span aria-hidden>/</span> {film.location.name}
+            <nav aria-label="Breadcrumb" className="text-sm text-muted">
+              <Link href="/films" className="hover:text-ink">Films</Link> <span aria-hidden>/</span> {film.location.name}
             </nav>
           </div>
-          <h1 className="hero-fade max-w-4xl font-display text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl">{film.titleEn}</h1>
+          <h1 className="hero-fade max-w-4xl font-display text-4xl font-extrabold leading-[1.05] tracking-tight text-ink sm:text-6xl">{film.titleEn}</h1>
           {film.titleSi && (
-            <p lang="si" className="mt-2 text-lg text-white/80 sm:text-xl">
+            <p lang="si" className="mt-2 text-lg text-muted sm:text-xl">
               {film.titleSi}
             </p>
           )}
-          <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-white/80">
-            <li className="flex items-center gap-1.5"><PinIcon className="size-4 text-campfire" />{film.location.full}</li>
-            <li className="flex items-center gap-1.5"><ClockIcon className="size-4 text-campfire" />{film.duration}</li>
+          <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-ink/75">
+            <li className="flex items-center gap-1.5"><PinIcon className="size-4 text-campfire-deep" />{film.location.full}</li>
+            <li className="flex items-center gap-1.5"><ClockIcon className="size-4 text-campfire-deep" />{film.duration}</li>
             <li>{formatDate(film.published)}</li>
           </ul>
           <ShareButton title={film.titleEn} text={`${film.titleEn} by ${site.name}`} className="mt-6" />
@@ -120,7 +104,7 @@ export default async function FilmPage({ params }: PageProps<"/films/[slug]">) {
             ring={`${film.location.name.toUpperCase()} · ${formatDate(film.published).toUpperCase()} ·`}
             label={`ENTRY ${String(entry).padStart(2, "0")}`}
             rough={0.6}
-            className="stamp-thump hidden w-40 shrink-0 rotate-12 text-[#fff4dc] drop-shadow-[0_1px_2px_rgba(12,54,70,.55)] md:block lg:w-48"
+            className="stamp-thump hidden w-40 shrink-0 rotate-12 text-campfire-deep/80 md:block lg:w-48"
           />
         </div>
       </header>

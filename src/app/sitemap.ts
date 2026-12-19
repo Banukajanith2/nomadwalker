@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: site.url, lastModified: films[0]?.published, priority: 1 },
     { url: `${site.url}/films`, lastModified: films[0]?.published, priority: 0.9 },
+    { url: `${site.url}/about`, priority: 0.6 },
     { url: `${site.url}/contact`, priority: 0.4 },
     ...films.map((f) => ({
       url: `${site.url}/films/${f.slug}`,

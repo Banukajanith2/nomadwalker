@@ -8,7 +8,7 @@
  *   playing (via the YouTube iframe postMessage API, no extra script).
  */
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useRef, useState, ViewTransition } from "react";
 import { PlayIcon } from "@/components/ui/icons";
 import type { Film } from "@/lib/types";
 import { embedUrl, thumbnailUrl, toSeconds } from "@/lib/youtube";
@@ -45,13 +45,17 @@ export function FilmWatch({ film }: { film: Film }) {
             className="group absolute inset-0 size-full"
             aria-label={`Play ${film.titleEn}`}
           >
-            <Image
-              src={thumbnailUrl(film.youtubeId)}
-              alt=""
-              fill
-              sizes="(min-width: 1024px) 900px, 100vw"
-              className="object-cover"
-            />
+            {/* Same name as the FilmCard thumbnail, so the card morphs into this poster. */}
+            <ViewTransition name={`film-${film.slug}`} share="morph" default="none">
+              <Image
+                src={thumbnailUrl(film.youtubeId)}
+                alt=""
+                fill
+                preload
+                sizes="(min-width: 1024px) 900px, 100vw"
+                className="object-cover"
+              />
+            </ViewTransition>
             <span className="absolute inset-0 grid place-items-center bg-night/20 transition group-hover:bg-night/35">
               <span className="grid size-20 place-items-center rounded-full bg-campfire text-night shadow-xl transition group-hover:scale-110 sm:size-24">
                 <PlayIcon className="ml-1 size-10" />

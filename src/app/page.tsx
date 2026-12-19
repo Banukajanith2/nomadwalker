@@ -106,15 +106,15 @@ export default function HomePage() {
             </div>
           </div>
           <div>
-            <SectionHeading id="about-heading" kicker="Hi, I'm Banuka" title="One wanderer, one camera, the highlands" />
+            <SectionHeading id="about-heading" kicker="Hi, I'm Banuka" title="Slow trips through the highlands" />
             <div className="mt-6 max-w-2xl space-y-4 text-lg leading-relaxed">
               <p data-reveal style={d(150)}>
                 I ride into Sri Lanka&apos;s hill country, pitch my tent in the fog and film the slow, quiet moments: cold
                 mornings, campfire tea, the mist lifting off the peaks at sunrise.
               </p>
               <p data-reveal style={d(250)}>
-                No rush, no shouting. Just long, colour-graded films that make you feel like you were there. Sometimes my
-                wife comes along for the ride.
+                No rush, no shouting. Just long, colour-graded films that make you feel like you were there. Most trips my
+                girlfriend comes along and helps me film, and sometimes friends join too.
               </p>
             </div>
             <a

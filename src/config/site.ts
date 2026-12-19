@@ -44,7 +44,7 @@ export const site = {
  */
 export const features = {
   shop: false,
-  about: false, // turned on when the About page is built
+  about: true,
 } as const;
 
 export interface NavItem {

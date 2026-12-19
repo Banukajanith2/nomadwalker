@@ -32,7 +32,7 @@ export function ShareButton({ title, text, className = "" }: { title: string; te
     <button
       type="button"
       onClick={share}
-      className={`inline-flex items-center gap-2 rounded-full border-2 border-white/40 px-4 py-2 text-sm font-bold text-white backdrop-blur-sm transition hover:border-white hover:bg-white/10 ${className}`}
+      className={`inline-flex items-center gap-2 rounded-full border-2 border-ink/20 px-4 py-2 text-sm font-bold text-ink transition hover:border-campfire hover:text-campfire-deep ${className}`}
     >
       <svg aria-hidden viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
         <circle cx="18" cy="5" r="3" />
