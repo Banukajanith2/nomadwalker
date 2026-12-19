@@ -7,8 +7,8 @@
  *    tucked under the pile. Arrows (and ← → keys) do the same.
  *  - Flips on its own every few seconds; pauses on hover, focus or drag.
  *  - The caption and the "Now showing" ticket follow whichever print is on top.
- *  - Also drives the hero's subtle motion through CSS variables on the <section>:
- *    --hero-p (0 → 1 as the hero scrolls away) and --mx / --my (mouse, -1 → 1).
+ *  - Also drives the hero's scroll tilt through a CSS variable on the <section>:
+ *    --hero-p (0 → 1 as the hero scrolls away). No mouse-follow motion (owner request).
  *  - Reduced motion: no auto-flip, no parallax; buttons still work.
  */
 import Image from "next/image";
@@ -75,33 +75,21 @@ export function PhotoPile({ items }: { items: PileItem[] }) {
     return () => clearTimeout(t);
   }, [order, paused, drag, flip]);
 
-  // Hero motion variables (scroll + mouse) on the enclosing <section>.
+  // Hero scroll variable on the enclosing <section>.
   useEffect(() => {
     const section = root.current?.closest("section");
     if (!section || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let raf = 0;
-    let mx = 0;
-    let my = 0;
     const update = () => {
       raf = 0;
       const p = Math.min(1, Math.max(0, window.scrollY / section.offsetHeight));
       section.style.setProperty("--hero-p", p.toFixed(3));
-      section.style.setProperty("--mx", mx.toFixed(3));
-      section.style.setProperty("--my", my.toFixed(3));
     };
     const schedule = () => (raf ||= requestAnimationFrame(update));
-    const onMove = (e: PointerEvent) => {
-      mx = (e.clientX / window.innerWidth) * 2 - 1;
-      my = (e.clientY / window.innerHeight) * 2 - 1;
-      schedule();
-    };
     update();
     addEventListener("scroll", schedule, { passive: true });
-    const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    if (fine) section.addEventListener("pointermove", onMove);
     return () => {
       removeEventListener("scroll", schedule);
-      section.removeEventListener("pointermove", onMove);
       cancelAnimationFrame(raf);
     };
   }, []);
@@ -222,7 +210,7 @@ export function PhotoPile({ items }: { items: PileItem[] }) {
       </div>
 
       {/* "Now showing" ticket for the print on top */}
-      <Link href={`/films/${top.film.slug}`} className="group absolute -bottom-9 right-0 z-30 w-52 sm:-right-4 sm:w-72" style={{ transform: "translate3d(calc(var(--mx, 0) * 14px), calc(var(--my, 0) * 14px), 0)" }}>
+      <Link href={`/films/${top.film.slug}`} className="group absolute -bottom-9 right-0 z-30 w-52 sm:-right-4 sm:w-72">
         <div key={`ticket-${top.id}`} className="pile-swap rotate-2">
           <div className="ticket flex bg-paper shadow-[0_14px_30px_-12px_rgba(12,54,70,.6)] transition-transform duration-300 group-hover:-translate-y-1 group-hover:-rotate-2">
             <div className="min-w-0 flex-1 py-3 pl-5 pr-3">

@@ -1,28 +1,22 @@
 /**
  * Home hero, laid out like an open travel journal:
  *  - Left page: the title written on paper, the tagline in handwriting and the two actions.
- *  - Right page: a pile of travel prints (PhotoPile): the hero photo with a
- *    passport stamp on top, then every film's still. Drag or use the arrows to
- *    flip; the caption and "Now showing" ticket follow the top print.
+ *  - Right page: a pile of travel prints (PhotoPile), one still per film, newest
+ *    on top. Drag or use the arrows to flip; the caption and "Now showing" ticket
+ *    follow the top print. (The banner photo was removed from the pile so the
+ *    ticket always matches the photo.)
  *
- * Motion: the pile drops onto the page and tilts as you scroll (--hero-p); on
- * desktop it shifts slightly with the mouse (--mx / --my). Both set by PhotoPile.
- *
- * Photos: entries in /src/data/photos.json under /photos/hero/ with "featured": true
- * (the first one is the cover print).
+ * Motion: the pile drops onto the page and tilts as you scroll (--hero-p, set by
+ * PhotoPile). It does not follow the mouse.
  */
 import Link from "next/link";
 import { SubscribeButton } from "@/components/layout/SiteHeader";
 import { PlayIcon } from "@/components/ui/icons";
 import { site } from "@/config/site";
-import photos from "@/data/photos.json";
 import { getAllFilms } from "@/lib/films";
-import type { Film, Photo } from "@/lib/types";
+import type { Film } from "@/lib/types";
 import { thumbnailUrl } from "@/lib/youtube";
 import { PhotoPile, type PileItem } from "./PhotoPile";
-import { PassportStamp } from "@/components/ui/PassportStamp";
-
-const heroPhotos = (photos as Photo[]).filter((p) => p.featured && p.file.startsWith("/photos/hero/"));
 
 /** Splits a word into letter spans for the staggered title animation. */
 function Letters({ text, offset = 0 }: { text: string; offset?: number }) {
@@ -45,39 +39,18 @@ export function Hero({ latest }: { latest: Film }) {
 
   const films = getAllFilms();
   const ticket = (f: Film) => ({ slug: f.slug, title: f.titleEn, place: f.location.name, duration: f.duration });
-  const cover = heroPhotos[0];
-  const pile: PileItem[] = [
-    ...(cover
-      ? [
-          {
-            id: cover.id,
-            src: cover.file,
-            alt: cover.alt,
-            caption: "above the clouds…",
-            objectPosition: `${cover.focalPoint.x}% ${cover.focalPoint.y}%`,
-            preload: true,
-            film: ticket(latest),
-            overlay: (
-              <div aria-hidden className="pointer-events-none absolute left-[7%] top-[10%] w-[22%]">
-                <div className="stamp-thump" style={style({ "--d": "1.6s" })}>
-                  <PassportStamp id="photo" label={`ENTRY ${String(films.length).padStart(2, "0")}`} rough={0.6} className="w-full -rotate-12 text-[#fff4dc] drop-shadow-[0_1px_2px_rgba(12,54,70,.55)]" />
-                </div>
-              </div>
-            ),
-          },
-        ]
-      : []),
-    ...films.map((f) => ({
-      id: f.slug,
-      src: thumbnailUrl(f.youtubeId),
-      alt: `${f.titleEn}, ${f.location.name}`,
-      caption: `${f.location.name.toLowerCase()}…`,
-      film: ticket(f),
-    })),
-  ];
+  // Film stills only, so the "Now showing" ticket always matches the photo on top.
+  const pile: PileItem[] = films.map((f, i) => ({
+    id: f.slug,
+    src: thumbnailUrl(f.youtubeId),
+    alt: `${f.titleEn}, ${f.location.name}`,
+    caption: `${f.location.name.toLowerCase()}…`,
+    preload: i === 0,
+    film: ticket(f),
+  }));
 
   return (
-    <section className="relative isolate overflow-x-clip pb-16 pt-10 md:pb-20 md:pt-11">
+    <section className="relative isolate overflow-x-clip pb-16 pt-10 md:pb-20 md:pt-[50px]">
       {/* Soft sunlight on the paper */}
       <div aria-hidden className="absolute -top-40 right-[-10%] -z-10 size-[42rem] rounded-full bg-[radial-gradient(circle,rgba(242,140,40,.16),transparent_65%)]" />
 
@@ -121,13 +94,13 @@ export function Hero({ latest }: { latest: Film }) {
         </div>
 
         {/* ---------- Right page: a pile of prints to flip through ---------- */}
-        <div className="relative order-first mx-auto mb-20 w-full max-w-xl px-2 lg:order-none lg:mb-14 lg:max-w-none lg:px-0">
+        <div className="relative mx-auto mb-20 w-full max-w-xl px-2 lg:mb-14 lg:max-w-none lg:px-0">
           <div
             className="diary-drop"
             style={{
               ...style({ "--r": "0deg", "--d": "0.2s" }),
               transform:
-                "translate3d(calc(var(--mx, 0) * 8px), calc(var(--my, 0) * 8px + var(--hero-p, 0) * 60px), 0) rotate(calc(var(--hero-p, 0) * -4deg))",
+                "translate3d(0, calc(var(--hero-p, 0) * 60px), 0) rotate(calc(var(--hero-p, 0) * -4deg))",
             }}
           >
             <PhotoPile items={pile} />
