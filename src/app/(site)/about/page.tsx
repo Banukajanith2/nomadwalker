@@ -20,7 +20,7 @@ import { toSeconds } from "@/lib/youtube";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "The story behind Nomad Walker: slow, cinematic camping, hiking and travel films from all over Sri Lanka, most often its hill country.",
+    "The story behind Nomad Walker, by Banuka Janith: slow, cinematic camping, hiking and travel films from all over Sri Lanka, most often its hill country.",
   alternates: { canonical: "/about" },
 };
 
@@ -71,7 +71,7 @@ export default function AboutPage() {
         </div>
 
         <div className="calm">
-          <p className="hero-write font-hand text-3xl text-campfire-deep">Hello, I&apos;m the walker</p>
+          <p className="hero-write font-hand text-3xl text-campfire-deep">Hello, I&apos;m Banuka</p>
           <h1 className="hero-fade mt-1 font-display text-5xl font-extrabold leading-[0.95] tracking-tight sm:text-6xl">
             The one behind the lens
           </h1>

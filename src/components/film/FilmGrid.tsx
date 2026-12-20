@@ -64,7 +64,14 @@ export function FilmGrid({ films, categories, regions }: Props) {
       {visible.length > 0 ? (
         <ul className="mt-6 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
           {visible.map((film, i) => (
-            <li key={`${category}-${region}-${film.slug}`} data-reveal="pin" style={{ "--d": `${(i % 3) * 120}ms` } as React.CSSProperties}>
+            // suppressHydrationWarning: ScrollReveal (in the layout) can mark this item
+            // data-shown="true" before this client component hydrates; that's expected.
+            <li
+              key={`${category}-${region}-${film.slug}`}
+              data-reveal="pin"
+              suppressHydrationWarning
+              style={{ "--d": `${(i % 3) * 120}ms` } as React.CSSProperties}
+            >
               <FilmCard film={film} tilt={TILTS[i % TILTS.length]} eager={i < 3} as="h2" />
             </li>
           ))}

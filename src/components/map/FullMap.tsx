@@ -263,9 +263,14 @@ export function FullMap({ trips }: { trips: FullMapTrip[] }) {
           regroup();
           setReady(true);
           // A shared /map?trip=<slug> link opens that trip; a refresh starts from the overview.
+          // "Refresh" only counts when this page itself was reloaded: the navigation entry
+          // describes the first document of the tab, so after refreshing the home page and
+          // then clicking a home-map pin, it would still say "reload".
           const nav = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
           const slug = new URLSearchParams(window.location.search).get("trip");
-          if (nav?.type === "reload") {
+          const reloadedHere = !mapMountedBefore && nav?.type === "reload" && new URL(nav.name).pathname === "/map";
+          mapMountedBefore = true;
+          if (reloadedHere) {
             if (slug) window.history.replaceState(null, "", "/map");
           } else if (slug && trips.some((t) => t.slug === slug)) setTimeout(() => select(slug), 400);
         });
@@ -445,6 +450,9 @@ const ROUTE_BOUNDS: [[number, number], [number, number]] = [
   [79.2, 2.5],
   [82.6, 10],
 ];
+
+/** Set once the map has mounted in this tab, so later visits are never treated as a refresh. */
+let mapMountedBefore = false;
 
 const TABS = [
   { id: "trip", label: "The trip" },

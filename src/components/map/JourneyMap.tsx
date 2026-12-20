@@ -148,8 +148,8 @@ export function JourneyMap({ films, heading }: { films: Film[]; heading?: React.
         {stops.map((s) => (
           <Link
             key={`pin-${s.film.slug}`}
-            href={`/films/${s.film.slug}`}
-            aria-label={`${s.n}. ${s.film.titleEn}, ${s.film.location.name}`}
+            href={`/map?trip=${s.film.slug}`}
+            aria-label={`${s.n}. ${s.film.titleEn}, ${s.film.location.name}: show on the full map`}
             title={s.film.location.name}
             className="map-pop absolute z-10 grid size-6 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 border-white bg-campfire text-[11px] font-extrabold text-night shadow-md hover:scale-125! md:size-5 md:text-[10px]"
             style={{ ...pct(s.pin.x, s.pin.y), transitionDelay: `${s.delay}s` }}
@@ -168,7 +168,7 @@ export function JourneyMap({ films, heading }: { films: Film[]; heading?: React.
           {latest.map((s, i) => (
             <li key={s.film.slug} data-reveal="right" style={{ "--d": `${i * 90}ms` } as React.CSSProperties}>
               <Link
-                href={`/films/${s.film.slug}`}
+                href={`/map?trip=${s.film.slug}`}
                 className="group flex items-center gap-4 rounded-2xl bg-white/10 p-3 pr-5 ring-1 ring-white/15 transition duration-300 hover:translate-x-1.5 hover:bg-white/20"
               >
                 <span className="grid size-9 shrink-0 place-items-center rounded-full bg-campfire font-extrabold text-night transition group-hover:rotate-12">{s.n}</span>

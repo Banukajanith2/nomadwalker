@@ -4,15 +4,18 @@
  */
 
 export const about = {
+  /** My real name (the channel is Nomad Walker). */
+  name: "Banuka Janith",
+
   portrait: {
     src: "/photos/about/walker-portrait.jpg",
-    alt: "Nomad Walker looking out over green hills and the sea of clouds",
+    alt: "Banuka Janith, the Nomad Walker, looking out over green hills and the sea of clouds",
     caption: "up in the hills",
   },
 
   /** The intro, first person. */
   story: [
-    "I'm from Sri Lanka, and Nomad Walker is my travel journal on YouTube.",
+    "I'm Banuka Janith, from Sri Lanka, and Nomad Walker is my travel journal on YouTube.",
     "Most travel videos here are quick and loud. Mine are slow. Most often I film long walks into the hill country, nights in a tent wrapped in fog, tea on a campfire and the sunrise over the peaks. But the hills are home base, not the whole map: I also head down to Galle, over to Trinco and anywhere else in Sri Lanka worth a slow film. Then I grade every frame so it feels like you were there with me.",
     "There's no crew and no agency behind it. Most trips it's me and my girlfriend: she often helps me film, and now and then a few friends come along too.",
   ],
