@@ -733,3 +733,33 @@ path.draw-in {
   to { opacity: 0; scale: 3; }
 }
 @media (prefers-reduced-motion: reduce) { .mini-ping { animation: none; opacity: 0; } }
+
+/* The map section's sea: the owner's wave-pattern drawing as a seamless tile, matched to
+   --color-ocean and faded (scripts/build-ocean-texture.mjs). */
+.ocean-bg {
+  background-image: url("/textures/ocean-waves.webp");
+  background-size: 1050px auto;
+  background-position: center top;
+  background-repeat: repeat;
+}
+@media (max-width: 639px) {
+  .ocean-bg { background-size: 700px auto; }
+}
+
+/* Loading placeholders (film page loading.tsx): soft ink-on-paper bars with a slow
+   sheen passing over them; skel-dark is the video print's night-blue screen. */
+.skel {
+  border-radius: 0.375rem;
+  background: linear-gradient(100deg, rgb(12 54 70 / 0.07) 30%, rgb(12 54 70 / 0.14) 50%, rgb(12 54 70 / 0.07) 70%) 0 0 / 300% 100%;
+  animation: skel-sheen 1.8s ease-in-out infinite;
+}
+.skel-dark {
+  border-radius: 0;
+  background-image: linear-gradient(100deg, var(--color-night) 30%, #15495d 50%, var(--color-night) 70%);
+}
+@keyframes skel-sheen { from { background-position: 100% 0; } to { background-position: 0 0; } }
+.reel-spin { animation: reel-spin 2.4s linear infinite; }
+@keyframes reel-spin { to { rotate: 360deg; } }
+@media (prefers-reduced-motion: reduce) {
+  .skel, .reel-spin { animation: none; }
+}

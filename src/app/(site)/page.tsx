@@ -69,7 +69,7 @@ export default function HomePage() {
         <ShoreWaves />
 
         {/* Journey map */}
-        <section id="map" aria-label="Journey map" className="relative scroll-mt-16 overflow-hidden bg-ocean pb-72 pt-20 sm:pb-76 lg:pt-24">
+        <section id="map" aria-label="Journey map" className="relative scroll-mt-16 overflow-hidden bg-ocean ocean-bg pb-72 pt-20 sm:pb-76 lg:pt-24">
           {/* soft light moving through the water */}
           <div aria-hidden className="absolute inset-y-0 -left-1/2 w-[200%] animate-[drift_40s_ease-in-out_infinite_alternate] bg-[radial-gradient(closest-side,rgba(255,255,255,.2),transparent)] [mask-image:linear-gradient(to_bottom,transparent,#000_240px)]" />
           <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
