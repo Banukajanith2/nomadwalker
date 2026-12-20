@@ -22,7 +22,8 @@ export async function GET(request: NextRequest) {
   const to = parse(request.nextUrl.searchParams.get("to"));
   if (!from || !to) return Response.json({ error: "bad-points" }, { status: 400 });
 
-  const key = process.env.ORS_API_KEY;
+  // trimmed: a key pasted into Vercel with a stray space, newline or quotes fails silently
+  const key = process.env.ORS_API_KEY?.trim().replace(/^["']|["']$/g, "");
   if (!key) return Response.json({ error: "not-set-up" }, { status: 503 });
 
   try {
@@ -41,7 +42,9 @@ export async function GET(request: NextRequest) {
     });
     if (!res.ok) {
       const status = res.status === 404 ? 404 : res.status === 429 ? 429 : 502;
-      return Response.json({ error: status === 404 ? "no-route" : status === 429 ? "busy" : "failed" }, { status });
+      // log the upstream answer (never the key) so a failure can be read in the Vercel logs
+      console.error(`[route] OpenRouteService ${res.status}: ${(await res.text()).slice(0, 300)}`);
+      return Response.json({ error: status === 404 ? "no-route" : status === 429 ? "busy" : "failed", upstream: res.status }, { status });
     }
     const data = (await res.json()) as {
       features: { geometry: { coordinates: [number, number][] }; properties: { summary: { distance?: number; duration?: number } } }[];
@@ -57,7 +60,8 @@ export async function GET(request: NextRequest) {
       },
       { headers: { "cache-control": "private, max-age=600" } },
     );
-  } catch {
-    return Response.json({ error: "failed" }, { status: 502 });
+  } catch (e) {
+    console.error(`[route] request failed: ${e instanceof Error ? e.message : String(e)}`);
+    return Response.json({ error: "failed", upstream: "unreachable" }, { status: 502 });
   }
 }
