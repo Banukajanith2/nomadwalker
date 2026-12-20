@@ -43,3 +43,7 @@ next-env.d.ts
 # Claude project notes (kept local, never committed)
 CLAUDE.md
 
+
+# Source art and design references (kept local)
+/assets/
+/references/
