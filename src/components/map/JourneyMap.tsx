@@ -5,20 +5,20 @@
  *
  * How it is built:
  *  - Island, decorations and route: one SVG (see lib/geo.ts for the projection).
- *  - Pins and cards: HTML on top (positioned in %), so they are real links.
- *  - Cards are placed automatically (lib/geo.ts → placeCards). Adding a film
- *    only needs its lat/lon.
+ *  - Pins: numbered HTML dots on top (positioned in %), so they are real links.
+ *    Only pins on the map (no cards), so it stays calm however many trips there are.
+ *  - The list beside it shows the latest 5 trips, newest first, with the same
+ *    numbers as their pins, then a "View the full map" button (/map, to be built).
  *  - Animation: when the map scrolls into view, the island fades in, the route
- *    draws itself and each pin + card pops up as the route reaches it.
+ *    draws itself and each pin pops up as the route reaches it.
  *    Pure CSS (see "Map" in globals.css); respects reduced motion.
- *  - On small screens the cards hide and the numbered list does the work.
  *
  * Illustrations come from /public/illustrations and can be swapped for final art.
  */
 import Link from "next/link";
 import { RevealOnView } from "@/components/ui/RevealOnView";
 import { formatDate } from "@/lib/films";
-import { MAP_H, MAP_W, TOWNS, hillsPath, islandPath, placeCards, project, smoothOpenPath } from "@/lib/geo";
+import { MAP_H, MAP_W, TOWNS, hillsPath, islandPath, project, smoothOpenPath } from "@/lib/geo";
 import type { Film } from "@/lib/types";
 
 /** Decorative pieces in map units: [file, x, y, width, animation class]. */
@@ -39,8 +39,8 @@ const DECOR: [string, number, number, number, string][] = [
   ["palm", 430, 820, 32, ""],
 ];
 
-/** Card size in map units (used for automatic placement). */
-const CARD = { w: 112, h: 112 };
+/** How many trips the list beside the map shows. */
+const LIST_COUNT = 5;
 const ROUTE_START = 0.4; // s: when the route starts drawing
 const PER_STOP = 0.6; // s: time between pins popping up
 
@@ -50,18 +50,8 @@ const pct = (x: number, y: number) => ({ left: `${(x / MAP_W) * 100}%`, top: `${
 export function JourneyMap({ films, heading }: { films: Film[]; heading?: React.ReactNode }) {
   // films arrive in journey order (oldest first)
   const pins = films.map((f) => project(f.location.lat, f.location.lon));
-  // Keep cards off the compass and the town labels.
-  const obstacles = [
-    { x: 71, y: 806, w: 92, h: 92 }, // compass
-    { x: 395, y: 548, w: 120, h: 30 }, // "Hill Country" note
-    ...TOWNS.map((t) => {
-      const p = project(t.lat, t.lon);
-      const w = t.name.length * 8 + 14;
-      return { x: t.anchor === "end" ? p.x - w / 2 + 6 : p.x + w / 2 - 6, y: p.y, w, h: 20 };
-    }),
-  ];
-  const cards = placeCards(pins, CARD, films.map((f) => f.map.offset), obstacles);
-  const stops = films.map((film, i) => ({ film, n: i + 1, pin: pins[i], card: cards[i], delay: ROUTE_START + 0.3 + i * PER_STOP }));
+  const stops = films.map((film, i) => ({ film, n: i + 1, pin: pins[i], delay: ROUTE_START + 0.3 + i * PER_STOP }));
+  const latest = [...stops].reverse().slice(0, LIST_COUNT);
   const route = smoothOpenPath(pins);
   const ratio = MAP_W / MAP_H;
 
@@ -115,7 +105,7 @@ export function JourneyMap({ films, heading }: { films: Film[]; heading?: React.
           ))}
 
           {/* Compass: the needle swings into place when the map appears */}
-          <g transform="translate(25 760)">
+          <g transform="translate(496 12)">
             <image href="/illustrations/compass.svg" width="92" height="92" className="map-compass" />
           </g>
 
@@ -152,12 +142,6 @@ export function JourneyMap({ films, heading }: { films: Film[]; heading?: React.
           {/* Journey route: dotted line, revealed by the mask */}
           <path d={route} mask="url(#route-mask)" fill="none" stroke="var(--color-campfire)" strokeWidth="4.5" strokeDasharray="0.1 10" strokeLinecap="round" />
 
-          {/* Leader lines from pins to cards (tablet/desktop) */}
-          <g className="hidden md:inline" stroke="#17302f" strokeWidth="1.5" strokeDasharray="3 4">
-            {stops.map((s) => (
-              <line key={s.film.slug} x1={s.pin.x} y1={s.pin.y} x2={s.card.x} y2={s.card.y} className="map-fade" style={{ transitionDelay: `${s.delay + 0.2}s` }} />
-            ))}
-          </g>
         </svg>
 
         {/* Pins: numbered waypoint dots at the real location */}
@@ -166,6 +150,7 @@ export function JourneyMap({ films, heading }: { films: Film[]; heading?: React.
             key={`pin-${s.film.slug}`}
             href={`/films/${s.film.slug}`}
             aria-label={`${s.n}. ${s.film.titleEn}, ${s.film.location.name}`}
+            title={s.film.location.name}
             className="map-pop absolute z-10 grid size-6 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 border-white bg-campfire text-[11px] font-extrabold text-night shadow-md hover:scale-125! md:size-5 md:text-[10px]"
             style={{ ...pct(s.pin.x, s.pin.y), transitionDelay: `${s.delay}s` }}
           >
@@ -174,33 +159,13 @@ export function JourneyMap({ films, heading }: { films: Film[]; heading?: React.
           </Link>
         ))}
 
-        {/* Landmark cards (tablet/desktop) */}
-        {stops.map((s, i) => (
-          <Link
-            key={`card-${s.film.slug}`}
-            href={`/films/${s.film.slug}`}
-            tabIndex={-1}
-            aria-hidden
-            className="map-pop group absolute z-20 hidden w-[18%] min-w-20 -translate-x-1/2 -translate-y-1/2 md:block"
-            style={{ ...pct(s.card.x, s.card.y), transitionDelay: `${s.delay + 0.15}s` }}
-          >
-            <span
-              className="map-float flex flex-col items-center rounded-xl bg-white/95 px-1.5 pb-1.5 pt-1 text-center shadow-lg ring-1 ring-ink/10 transition-shadow group-hover:shadow-2xl"
-              style={{ animationDelay: `${-i * 0.9}s` }}
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element -- small decorative SVG */}
-              <img src={`/illustrations/${s.film.map.landmark}.svg`} alt="" className="h-auto w-3/5 transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-110" />
-              <span className="w-full truncate font-display text-[clamp(9px,0.95vw,12px)] font-bold leading-tight text-ink">{s.film.location.name}</span>
-            </span>
-          </Link>
-        ))}
       </RevealOnView>
 
       {/* The route as a list: readable on every screen, and the accessible version of the map */}
       <div>
         <div className="mb-8 hidden lg:block">{heading}</div>
         <ol className="space-y-3">
-          {stops.map((s, i) => (
+          {latest.map((s, i) => (
             <li key={s.film.slug} data-reveal="right" style={{ "--d": `${i * 90}ms` } as React.CSSProperties}>
               <Link
                 href={`/films/${s.film.slug}`}
@@ -219,6 +184,13 @@ export function JourneyMap({ films, heading }: { films: Film[]; heading?: React.
             </li>
           ))}
         </ol>
+        {/* /map (every trip on one big map) is still to be built */}
+        <Link
+          href="/map"
+          className="mt-6 inline-flex items-center gap-2 rounded-full bg-campfire px-5 py-2.5 font-extrabold text-night shadow-lg transition hover:-translate-y-0.5 hover:shadow-xl"
+        >
+          View the full map <span aria-hidden>→</span>
+        </Link>
       </div>
     </div>
   );

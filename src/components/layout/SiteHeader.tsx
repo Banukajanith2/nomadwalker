@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Top navigation, styled as a strip of journal paper held on by washi tape.
+ * Top navigation, styled as a strip of journal paper.
  *  - Logo on a round night-blue badge (the mark is white, so it needs a dark background) + the name.
  *  - Links get a hand-drawn squiggle underline (drawn on hover, kept on the current page).
  *  - Subscribe is a little orange ticket.
@@ -78,10 +78,6 @@ export function SiteHeader() {
           scrolled ? "h-16" : "h-[4.5rem]"
         }`}
       >
-        {/* Washi tape holding the strip on the page */}
-        <span aria-hidden className="tape -left-5 -top-2 -rotate-[24deg]" style={{ width: 70 }} />
-        <span aria-hidden className="tape tape-ocean -right-4 -top-2 rotate-[20deg]" style={{ width: 64 }} />
-
         <Link href="/" className="group relative z-10 flex items-center gap-3" aria-label={`${site.name}, home`}>
           <span className="grid size-11 shrink-0 place-items-center overflow-hidden rounded-full bg-night shadow-[0_4px_10px_-4px_rgba(12,54,70,.6)] ring-2 ring-white transition-transform duration-500 group-hover:-rotate-12">
             <Image src={site.logo.markTight} alt="" width={32} height={32} className="size-[56%]" />
