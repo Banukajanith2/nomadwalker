@@ -1,0 +1,46 @@
+{
+  "title": "Title (English)",
+  "show": true,
+  "featured": false,
+  "titleSi": "ටෙස්ටින් Title (Sinhala)",
+  "youtube": "https://www.youtube.com/watch?v=g0zmXbVXIwU&list=PLLGT0cEMIAzeq_YFR_iHm831-GuOWlwUJ&index=5",
+  "published": "2027-01-06",
+  "duration": "30:00",
+  "location": {
+    "name": "Place name",
+    "full": "Full location",
+    "region": "colombo",
+    "lat": 6.959,
+    "lon": 80.5
+  },
+  "categories": [
+    "camping",
+    "hiking",
+    "waterfalls",
+    "motorcycle",
+    "sacred",
+    "heritage",
+    "beach",
+    "wildlife"
+  ],
+  "landmark": "tent",
+  "summary": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras porta mauris risus, vel interdum augue imperdiet ac. Morbi lectus sapien, consequat at ultricies luctus, placerat eu ipsum. Vivamus semper vel quam quis lobortis. Aenean eu justo congue, accumsan nisl ornare, eleifend ipsum. Praesent quis arcu magna. Nam vel orci lacus. Ut semper ligula a justo pretium, quis semper est pellentesque. Praesent non dolor dapibus, luctus est et, ullamcorper elit. Donec scelerisque eu augue et malesuada. Maecenas convallis a arcu vitae aliquam. Lorem ipsum dolor sit amet, consectetur adipiscing elit. ",
+  "story": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras porta mauris risus, vel interdum augue imperdiet ac. Morbi lectus sapien, consequat at ultricies luctus, placerat eu ipsum. Vivamus semper vel quam quis lobortis. Aenean eu justo congue, accumsan nisl ornare, eleifend ipsum. Praesent quis arcu magna. Nam vel orci lacus. Ut semper ligula a justo pretium, quis semper est pellentesque. Praesent non dolor dapibus, luctus est et, ullamcorper elit. Donec scelerisque eu augue et malesuada. Maecenas convallis a arcu vitae aliquam. Lorem ipsum dolor sit amet, consectetur adipiscing elit. ",
+  "storySi": "කොහොමද ඉතින් හැමෝටම",
+  "highlights": [
+    "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras porta mauris risus, vel interdum augue imperdiet ac. Morbi lectus sapien, consequat at ultricies luctus, placerat eu ipsum. Vivamus semper vel quam quis lobortis. Aenean eu justo congue, accumsan nisl ornare, eleifend ipsum. Praesent quis arcu magna. Nam vel orci lacus. Ut semper ligula a justo pretium, quis semper est pellentesque. Praesent non dolor dapibus, luctus est et, ullamcorper elit. Donec scelerisque eu augue et malesuada. Maecenas convallis a arcu vitae aliquam. Lorem ipsum dolor sit amet, consectetur adipiscing elit. "
+  ],
+  "tips": [
+    "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras porta mauris risus, vel interdum augue imperdiet ac. Morbi lectus sapien, consequat at ultricies luctus, placerat eu ipsum. Vivamus semper vel quam quis lobortis. Aenean eu justo congue, accumsan nisl ornare, eleifend ipsum. Praesent quis arcu magna. Nam vel orci lacus. Ut semper ligula a justo pretium, quis semper est pellentesque. Praesent non dolor dapibus, luctus est et, ullamcorper elit. Donec scelerisque eu augue et malesuada. Maecenas convallis a arcu vitae aliquam. Lorem ipsum dolor sit amet, consectetur adipiscing elit. ",
+    "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras porta mauris risus, vel interdum augue imperdiet ac. Morbi lectus sapien, consequat at ultricies luctus, placerat eu ipsum. Vivamus semper vel quam quis lobortis. Aenean eu justo congue, accumsan nisl ornare, eleifend ipsum. Praesent quis arcu magna. Nam vel orci lacus. Ut semper ligula a justo pretium, quis semper est pellentesque. Praesent non dolor dapibus, luctus est et, ullamcorper elit. Donec scelerisque eu augue et malesuada. Maecenas convallis a arcu vitae aliquam. Lorem ipsum dolor sit amet, consectetur adipiscing elit. "
+  ],
+  "chapters": [],
+  "photos": [
+    "/photos/films/title-english/photos/0.jpg",
+    "/photos/films/title-english/photos/1.jpg",
+    "/photos/films/title-english/photos/2.jpg",
+    "/photos/films/title-english/photos/3.jpg",
+    "/photos/films/title-english/photos/4.jpg"
+  ],
+  "previewVideo": "/videos/previews/title-english/previewVideo.mp4"
+}
