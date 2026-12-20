@@ -668,3 +668,68 @@ path.draw-in {
     radial-gradient(var(--r) at var(--r) var(--r), #0000 97%, #000) calc(-1 * var(--r)) calc(-1 * var(--r)) / calc(var(--r) * 2.5) calc(var(--r) * 2.5) round,
     linear-gradient(#000 0 0) content-box;
 }
+
+/* ------------------------------------------------------------------ */
+/* Trip photos (TripPhotos.tsx, PhotoLightbox.tsx)                    */
+/* ------------------------------------------------------------------ */
+
+/* A print that sits at a slight angle (--tilt) and straightens up when hovered. */
+.print-tilt {
+  rotate: var(--tilt, 0deg);
+  transition: rotate 0.45s var(--ease-out), translate 0.45s var(--ease-out), box-shadow 0.45s var(--ease-out);
+}
+.print-tilt:hover,
+.print-tilt:focus-within {
+  rotate: 0deg;
+  translate: 0 -6px;
+  box-shadow: 0 26px 40px -18px rgba(12, 54, 70, 0.55);
+  z-index: 2;
+}
+
+/* Viewer: the dark layer fades in, each photo drops in like a print on a table. */
+.lb-fade { animation: lb-fade 0.25s ease-out; }
+.lb-print { animation: lb-print 0.45s var(--ease-out); }
+@keyframes lb-fade { from { opacity: 0; } }
+@keyframes lb-print { from { opacity: 0; transform: translateY(14px) rotate(-1.5deg) scale(0.97); } }
+
+.lb-arrow {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 0.12);
+  font-size: 1.4rem;
+  transition: background 0.2s;
+}
+.lb-arrow:hover { background: rgb(255 255 255 / 0.24); }
+.lb-arrow:focus-visible { outline: 2px solid var(--color-campfire); }
+
+/* Film strip: a dark negative band with sprocket holes along both edges. */
+.film-strip {
+  background:
+    radial-gradient(circle, rgb(255 255 255 / 0.22) 2px, transparent 2.6px) 0 4px / 14px 8px repeat-x,
+    radial-gradient(circle, rgb(255 255 255 / 0.22) 2px, transparent 2.6px) 0 calc(100% - 4px) / 14px 8px repeat-x,
+    #071f29;
+  scrollbar-width: none;
+}
+.film-strip::-webkit-scrollbar { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .print-tilt, .lb-fade, .lb-print { transition: none; animation: none; }
+}
+
+/* Mini map: the current trip's pin sends out a slow ping. */
+.mini-ping {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mini-ping 2.4s ease-out infinite;
+}
+@keyframes mini-ping {
+  from { opacity: 0.55; scale: 1; }
+  to { opacity: 0; scale: 3; }
+}
+@media (prefers-reduced-motion: reduce) { .mini-ping { animation: none; opacity: 0; } }

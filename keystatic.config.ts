@@ -17,6 +17,21 @@ import { CATEGORY_LABELS, LANDMARK_LABELS, REGION_LABELS } from "./src/lib/label
 const options = (labels: Record<string, string>) =>
   Object.entries(labels).map(([value, label]) => ({ value, label }));
 
+/** One of the two big photos beside the story. Shown 16:9 on the site. */
+const mainPhoto = (label: string, where: string) =>
+  fields.object(
+    {
+      image: fields.image({
+        label: "Photo (16:9)",
+        description: "Must be 16:9 landscape, e.g. 1920×1080 or 1280×720. Other shapes get cropped from the centre.",
+        directory: "public/photos/films",
+        publicPath: "/photos/films/",
+      }),
+      caption: fields.text({ label: "Caption", description: "A few words, written by hand under the print." }),
+    },
+    { label, description: where },
+  );
+
 export default config({
   // GitHub mode once the Keystatic GitHub App exists (its env vars are set on
   // Vercel); until then, and always on this computer, edit the files directly.
@@ -151,16 +166,25 @@ export default config({
               `${props.fields.time.value || "--:--"}  ${props.fields.title.value || "New chapter"}`,
           },
         ),
+        mainPhoto1: mainPhoto("Main photo 1", "Beside the first part of the story, on the right."),
+        mainPhoto2: mainPhoto("Main photo 2", "Beside the second part of the story, on the left."),
         photos: fields.array(
-          fields.image({
-            label: "Photo",
-            directory: "public/photos/films",
-            publicPath: "/photos/films/",
+          fields.object({
+            image: fields.image({
+              label: "Photo",
+              directory: "public/photos/films",
+              publicPath: "/photos/films/",
+              validation: { isRequired: true },
+            }),
+            caption: fields.text({
+              label: "Caption",
+              description: "A few words, written by hand under the print, e.g. 'tea break at the top'. Also used for screen readers.",
+            }),
           }),
           {
-            label: "Photos",
-            description: "Stills from the trip (landscape works best). Shown as a photo stack on the film card.",
-            itemLabel: (props) => props.value?.filename ?? "Photo",
+            label: "Photo diary",
+            description: "Every other photo from the trip, shown as a scrapbook wall after the field notes. Drag to reorder. JPG, PNG or WebP; any shape works.",
+            itemLabel: (props) => props.fields.caption.value || props.fields.image.value?.filename || "Photo",
           },
         ),
         previewVideo: fields.file({

@@ -42,6 +42,16 @@ export interface Chapter {
   title: string;
 }
 
+/** A photo from a trip (uploaded in the admin). Size is read from the file at build time. */
+export interface TripPhoto {
+  /** Public path, e.g. "/photos/films/<slug>/photos/0/image.jpg". */
+  src: string;
+  /** Short handwritten caption; also used as the alt text. */
+  caption?: string;
+  width: number;
+  height: number;
+}
+
 export interface FilmLocation {
   /** Place name shown on cards and pins, e.g. "Madolsima". */
   name: string;
@@ -80,8 +90,12 @@ export interface Film {
   chapters: Chapter[];
   /** Short muted hover preview (desktop only), e.g. "/videos/previews/sri-pada.mp4". */
   previewVideo?: string;
-  /** Extra stills (paths under /public) shown as a stack on hover and in the gallery. */
+  /** Extra stills (paths under /public) shown as a stack on hover on the film card. */
   stills: string[];
+  /** The two big 16:9 photos beside the story (either can be missing). */
+  mainPhotos: [TripPhoto | null, TripPhoto | null];
+  /** Every other trip photo: the photo diary. */
+  photos: TripPhoto[];
   /**
    * Map illustration. Cards are placed automatically around the pin; set
    * `offset` (map units, relative to the pin) only to force a position.

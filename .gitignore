@@ -47,3 +47,6 @@ CLAUDE.md
 # Source art and design references (kept local)
 /assets/
 /references/
+
+# Local preview photos (never commit)
+/public/photos/films/_examples/

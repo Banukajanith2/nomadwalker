@@ -1,8 +1,8 @@
 /**
  * Film detail page: /films/<slug>
  * Styled as a journal entry: a stamped photo header, the film as a taped print with
- * lined-paper chapters, the story with a big sticky note of field notes under it,
- * a luggage tag for the location, then related films.
+ * lined-paper chapters, the story zig-zagging with two big photos, field notes on a
+ * sticky note beside the location's luggage tag, the photo diary, then related films.
  * Every film is prerendered at build time from src/data/films.ts.
  */
 import type { Metadata } from "next";
@@ -10,6 +10,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FilmCard } from "@/components/film/FilmCard";
 import { FilmWatch } from "@/components/film/FilmWatch";
+import { PhotoLightbox } from "@/components/film/PhotoLightbox";
+import { TripMiniMap } from "@/components/film/TripMiniMap";
+import { PhotoDiary, TripPrint, viewerPhotos } from "@/components/film/TripPhotos";
 import { ClockIcon, PinIcon } from "@/components/ui/icons";
 import { ShareButton } from "@/components/ui/ShareButton";
 import { BackLink } from "@/components/ui/BackLink";
@@ -47,6 +50,10 @@ export default async function FilmPage({ params }: PageProps<"/films/[slug]">) {
   if (!film) notFound();
 
   const related = getRelatedFilms(film);
+  // The story is split in two blocks that sit beside the two main photos.
+  const half = Math.ceil(film.story.length / 2);
+  const storyA = film.story.slice(0, half);
+  const storyB = film.story.slice(half);
   // Journal entry number: the oldest film is entry 01 (same numbering as the home page stamp).
   const all = getAllFilms();
   const entry = all.length - all.findIndex((f) => f.slug === film.slug);
@@ -109,14 +116,28 @@ export default async function FilmPage({ params }: PageProps<"/films/[slug]">) {
         </div>
       </header>
 
+      <PhotoLightbox photos={viewerPhotos(film)} title={film.titleEn}>
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
         <FilmWatch film={film} />
 
-        <div className="mt-16 grid gap-14 lg:grid-cols-[1fr_320px]">
+        {/* The story zig-zags with the two main photos:
+            text | photo 1, then photo 2 | more text (on phones: text, photo, text, photo). */}
+        <div className="mt-[100px] grid items-start gap-x-14 gap-y-10 lg:grid-cols-[1fr_440px] xl:grid-cols-[1fr_480px]">
           <div>
             <SectionHeading kicker="The story" title="About this trip" />
             <div data-reveal className="calm mt-5 max-w-2xl space-y-4 text-lg leading-relaxed">
-              {film.story.map((para) => (
+              {storyA.map((para) => (
+                <p key={para}>{para}</p>
+              ))}
+            </div>
+          </div>
+          <TripPrint film={film} index={0} tilt="2.5deg" tapeSide="right" className="mx-auto w-full max-w-xl lg:mt-6" />
+        </div>
+
+        <div className="mt-14 grid items-start gap-x-14 gap-y-10 lg:mt-16 lg:grid-cols-[440px_1fr] xl:grid-cols-[480px_1fr]">
+          {(storyB.length > 0 || film.storySi) && (
+            <div data-reveal className="calm max-w-2xl space-y-4 text-lg leading-relaxed lg:order-last lg:pt-6">
+              {storyB.map((para) => (
                 <p key={para}>{para}</p>
               ))}
               {film.storySi && (
@@ -125,23 +146,32 @@ export default async function FilmPage({ params }: PageProps<"/films/[slug]">) {
                 </p>
               )}
             </div>
+          )}
+          <TripPrint film={film} index={1} tilt="-2.5deg" tapeSide="left" className="mx-auto w-full max-w-xl lg:mt-6" />
+        </div>
 
-            {/* Field notes on a taped sticky note */}
-            <section data-reveal className="sticky-note relative mt-12 -rotate-[0.6deg] p-7 pt-9 sm:p-10 sm:pt-11">
-              <span aria-hidden className="tape tape-leaf -top-3 left-1/2 -translate-x-1/2 -rotate-3" />
-              <h3 className="flex items-center gap-3 font-hand text-4xl font-bold text-forest sm:text-5xl">
-                {/* eslint-disable-next-line @next/next/no-img-element -- decorative */}
-                <img src="/illustrations/compass.svg" alt="" className="size-10 sm:size-12" />
-                Field notes
-              </h3>
-              {film.tips.length > 0 ? (
-                <ul className="mt-5 list-disc space-y-3 pl-6 text-lg leading-relaxed marker:text-forest">
-                  {film.tips.map((t) => <li key={t}>{t}</li>)}
-                </ul>
-              ) : (
-                <p className="mt-4 text-lg leading-relaxed text-ink/75">Practical tips for this trip (access, permits, best season) are coming soon.</p>
-              )}
-            </section>
+        {/* Field notes, with the trip's luggage tag beside them */}
+        <div className="mt-20 grid items-start gap-14 lg:grid-cols-[1fr_320px]">
+          <div>
+          {/* Field notes on a taped sticky note */}
+          <section data-reveal className="sticky-note relative -rotate-[0.6deg] p-7 pt-9 sm:p-10 sm:pt-11">
+            <span aria-hidden className="tape tape-leaf -top-3 left-1/2 -translate-x-1/2 -rotate-3" />
+            <h3 className="flex items-center gap-3 font-hand text-4xl font-bold text-forest sm:text-5xl">
+              {/* eslint-disable-next-line @next/next/no-img-element -- decorative */}
+              <img src="/illustrations/compass.svg" alt="" className="size-10 sm:size-12" />
+              Field notes
+            </h3>
+            {film.tips.length > 0 ? (
+              <ul className="mt-5 list-disc space-y-3 pl-6 text-lg leading-relaxed marker:text-forest">
+                {film.tips.map((t) => <li key={t}>{t}</li>)}
+              </ul>
+            ) : (
+              <p className="mt-4 text-lg leading-relaxed text-ink/75">Practical tips for this trip (access, permits, best season) are coming soon.</p>
+            )}
+          </section>
+
+          {/* "You are here": where this trip is on the island */}
+          <TripMiniMap film={film} others={all.filter((f) => f.slug !== film.slug)} />
           </div>
 
           {/* Location as a luggage tag tied on with twine */}
@@ -192,6 +222,10 @@ export default async function FilmPage({ params }: PageProps<"/films/[slug]">) {
           </aside>
         </div>
       </div>
+
+      {/* Every other photo: the scrapbook wall */}
+      <PhotoDiary film={film} />
+      </PhotoLightbox>
 
       {related.length > 0 && (
         <section aria-labelledby="related-heading" className="pb-20 pt-8">
