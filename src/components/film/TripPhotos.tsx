@@ -20,7 +20,8 @@ export function viewerPhotos(film: Film): TripPhoto[] {
 const mainCount = (film: Film) => film.mainPhotos.filter(Boolean).length;
 
 const DIARY_TILTS = [-1.6, 1.2, -0.7, 1.7, -1.2, 0.8, -0.4, 1.4];
-const TAPES = ["", "tape-ocean", "tape-leaf"];
+// straight tapes only: the dotted ones are drawn tilted
+const TAPES = ["tape-kraft", "tape-leaf", "tape-yellow"];
 /** Shapes for the empty frames, so the placeholder wall still looks like a scrapbook. */
 const PLACEHOLDER_SHAPES = ["aspect-[4/3]", "aspect-[3/4]", "aspect-square", "aspect-[3/2]", "aspect-[4/5]", "aspect-[16/10]"];
 
@@ -57,7 +58,7 @@ export function TripPrint({
       <figure className={`print-tilt relative bg-white p-2.5 sm:p-3 ${printShadow}`}>
         <span
           aria-hidden
-          className={`tape ${tapeSide === "left" ? "-left-4 -top-2.5 -rotate-[24deg]" : "tape-ocean -right-4 -top-2.5 rotate-[22deg]"}`}
+          className={`tape z-10 ${tapeSide === "left" ? "-left-5 top-1 -rotate-[35deg]" : "tape-ocean -right-5 -top-2 rotate-[45deg]"}`}
         />
         {photo ? (
           <PhotoTrigger index={viewerIndex} label={altFor(photo, index, film)}>
@@ -123,7 +124,7 @@ export function PhotoDiary({ film }: { film: Film }) {
             <li key={item.kind === "photo" ? item.photo.src : `empty-${k}`} data-reveal="pin" style={style} className="mb-3 inline-block w-full break-inside-avoid pt-4 sm:mb-5">
               <figure className={`print-tilt relative bg-white p-1.5 pb-0 sm:p-2.5 sm:pb-0 ${printShadow}`}>
                 {tape !== null && (
-                  <span aria-hidden className={`tape ${tape} left-1/2 -top-3 w-20 -translate-x-1/2 ${k % 2 ? "rotate-3" : "-rotate-2"}`} />
+                  <span aria-hidden className={`tape ${tape} left-1/2 -top-3 w-24 -translate-x-1/2 ${k % 2 ? "rotate-3" : "-rotate-2"}`} />
                 )}
                 {item.kind === "photo" ? (
                   <PhotoTrigger index={item.index} label={altFor(item.photo, item.index, film)}>

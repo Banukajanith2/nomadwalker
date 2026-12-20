@@ -12,7 +12,8 @@ import type { Film } from "@/lib/types";
 import { thumbnailUrl } from "@/lib/youtube";
 
 const TILTS = ["-rotate-2", "rotate-1", "-rotate-1", "rotate-2"];
-const TAPES = ["", "tape-ocean", "tape-leaf"];
+// straight tapes only: the dotted ones (ocean, dots) are drawn tilted and look too slanted here
+const TAPES = ["tape-plain", "tape-yellow", "tape-leaf", "tape-kraft"];
 
 function Print({ film, i, hidden }: { film: Film; i: number; hidden?: boolean }) {
   return (
@@ -22,7 +23,7 @@ function Print({ film, i, hidden }: { film: Film; i: number; hidden?: boolean })
         tabIndex={hidden ? -1 : undefined}
         className={`group relative block bg-white p-3 pb-3.5 shadow-[0_14px_30px_-14px_rgba(12,54,70,.6)] transition duration-500 hover:-translate-y-1.5 hover:rotate-0 hover:shadow-[0_18px_30px_-16px_rgba(12,54,70,.6)] ${TILTS[i % TILTS.length]}`}
       >
-        <span aria-hidden className={`tape ${TAPES[i % TAPES.length]} -top-3 left-1/2 w-16 -translate-x-1/2 ${i % 2 ? "rotate-3" : "-rotate-2"}`} />
+        <span aria-hidden className={`tape ${TAPES[i % TAPES.length]} -top-3 left-1/2 w-20 -translate-x-1/2 ${i % 2 ? "rotate-3" : "-rotate-2"}`} />
         <div className="relative aspect-4/3 overflow-hidden bg-mist">
           <Image
             src={film.stills[0] ?? thumbnailUrl(film.youtubeId)}

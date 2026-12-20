@@ -56,7 +56,7 @@ export interface NavItem {
 
 export const nav: NavItem[] = [
   { label: "Films", href: "/films" },
-  { label: "Map", href: "/#map" },
+  { label: "Map", href: "/map" },
   { label: "About", href: "/about", enabled: features.about },
   { label: "Shop", href: "/shop", enabled: features.shop },
   { label: "Contact", href: "/contact" },

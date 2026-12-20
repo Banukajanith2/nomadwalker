@@ -31,7 +31,7 @@ export default function ContactPage() {
 
       {/* The postcard */}
       <div className="diary-drop relative mx-auto mt-12 max-w-4xl [--r:-1deg]">
-        <span aria-hidden className="tape -top-3 left-10 z-10 -rotate-6" />
+        <span aria-hidden className="tape tape-kraft -top-3 left-10 z-10 -rotate-6" />
         <span aria-hidden className="tape tape-ocean -top-3 right-10 z-10 rotate-6" />
         <div className="paper grid rounded-md p-6 sm:p-10 md:grid-cols-2 md:gap-0">
           {/* Left: the message */}

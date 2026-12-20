@@ -176,18 +176,19 @@ export default async function FilmPage({ params }: PageProps<"/films/[slug]">) {
 
           {/* Location as a luggage tag tied on with twine */}
           <aside data-reveal="right" aria-label="Trip details" className="relative h-fit pt-10 lg:mt-2">
-            {/* Twine: two strands come up out of the punched hole and meet in a knot */}
-            <svg aria-hidden viewBox="0 0 60 64" className="absolute left-1/2 top-0 z-10 h-16 w-15 -translate-x-1/2 text-[#b98a4e]">
-              <g fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
-                <path d="M27 62C25 46 24 28 29 15" />
-                <path d="M33 62C35 46 35 28 31 15" />
-                <path d="M29 14c-5 1-9 6-10 14" />
-                <path d="M31 14c5 0 9 5 11 12" />
-              </g>
-              <circle cx="30" cy="14" r="3.2" fill="currentColor" />
-            </svg>
             <div className="paper stitched rotate-1 rounded-2xl px-6 pb-6 pt-9">
               <span aria-hidden className="absolute left-1/2 top-3.5 size-4 -translate-x-1/2 rounded-full bg-paper shadow-[inset_0_1px_2px_rgba(12,54,70,.35)] ring-2 ring-[#b98a4e]/60" />
+              {/* Twine: two strands come up out of the punched hole and meet in a knot. Inside the
+                  tag so it tilts with it; the strands end at the hole's centre (top-3.5 + 8px). */}
+              <svg aria-hidden viewBox="0 0 60 64" className="absolute left-1/2 -top-10 z-10 h-16 w-15 -translate-x-1/2 text-[#b98a4e]">
+                <g fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+                  <path d="M27 62C25 46 24 28 29 15" />
+                  <path d="M33 62C35 46 35 28 31 15" />
+                  <path d="M29 14c-5 1-9 6-10 14" />
+                  <path d="M31 14c5 0 9 5 11 12" />
+                </g>
+                <circle cx="30" cy="14" r="3.2" fill="currentColor" />
+              </svg>
               {/* eslint-disable-next-line @next/next/no-img-element -- decorative */}
               <img src={`/illustrations/${film.map.landmark}.svg`} alt="" className="mx-auto h-24 w-auto" />
               <dl className="mt-5 text-sm">

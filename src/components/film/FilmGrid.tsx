@@ -38,8 +38,8 @@ export function FilmGrid({ films, categories, regions }: Props) {
     <div>
       {/* Filters on a taped strip of journal paper */}
       <div className="paper stitched relative flex flex-col gap-4 rounded-2xl p-5 sm:p-6">
-        <span aria-hidden className="tape -left-4 -top-3 -rotate-[24deg]" />
-        <span aria-hidden className="tape tape-ocean -right-4 -top-3 rotate-[20deg]" />
+        <span aria-hidden className="tape tape-leaf -left-8 top-1 w-24 -rotate-[35deg]" />
+        <span aria-hidden className="tape tape-ocean -right-8 top-0 rotate-[45deg]" />
         <FilterRow
           label="Type"
           note="What kind of trip?"

@@ -29,7 +29,7 @@ export function TripMiniMap({ film, others }: { film: Film; others: Film[] }) {
   return (
     <div data-reveal="pin" style={{ "--d": "150ms", "--tilt": "-1.2deg" } as React.CSSProperties} className="mt-12 pt-3">
       <div className="print-tilt paper stitched relative flex items-center gap-5 rounded-2xl p-4 sm:gap-8 sm:p-6">
-        <span aria-hidden className="tape tape-ocean -top-3 left-10 -rotate-6" />
+        <span aria-hidden className="tape tape-ocean -top-4 left-1/2 -translate-x-1/2 rotate-[8deg]" />
 
         <svg
           viewBox={`-30 -30 ${MAP_W + 60} ${MAP_H + 60}`}

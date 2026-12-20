@@ -519,22 +519,28 @@ html.lenis body {
   pointer-events: none;
 }
 
-/* Washi tape: translucent striped strip with torn (zig-zag) ends. */
-.tape {
-  position: absolute;
-  height: 26px;
-  width: 92px;
-  background:
-    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.35) 0 6px, transparent 6px 12px),
-    var(--tape, rgba(242, 140, 40, 0.55));
-  mask: conic-gradient(from -45deg at left, #0000 25%, #000 0) 0 50% / 51% 8px repeat-y,
-    conic-gradient(from 135deg at right, #0000 25%, #000 0) 100% 50% / 51% 8px repeat-y;
-  mix-blend-mode: multiply;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
-  pointer-events: none;
+/* Washi tape: the owner's scanned tape PNGs (public/items, built by scripts/build-items.mjs).
+   Height follows each picture's shape (--tape-ar = width / height), so w-16 etc. still work.
+   In a layer so Tailwind width utilities (w-16 …) can resize them.
+   Colours: default tan, -kraft, -plain (tan), -ocean (blue dots), -dots (green dots),
+   -leaf (green), -yellow. Mix them so neighbouring tapes differ. */
+@layer components {
+  .tape {
+    position: absolute;
+    z-index: 10; /* always on top of what it holds down */
+    width: 120px;
+    aspect-ratio: var(--tape-ar, 3.16);
+    background: var(--tape-img, url(/items/tape4.webp)) center / 100% 100% no-repeat;
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.12));
+    pointer-events: none;
+  }
+  .tape-kraft { --tape-img: url(/items/tape5.webp); --tape-ar: 3.36; }
+  .tape-plain { --tape-img: url(/items/tape2.webp); --tape-ar: 3.72; }
+  .tape-ocean { --tape-img: url(/items/tape14.webp); --tape-ar: 2.33; }
+  .tape-dots { --tape-img: url(/items/tape13.webp); --tape-ar: 1.96; }
+  .tape-leaf { --tape-img: url(/items/tape9.webp); --tape-ar: 3.78; }
+  .tape-yellow { --tape-img: url(/items/tape10.webp); --tape-ar: 4.07; }
 }
-.tape-ocean { --tape: rgba(47, 159, 204, 0.45); }
-.tape-leaf { --tape: rgba(124, 182, 90, 0.55); }
 
 /* A ticket: two half-circle notches cut from the sides. */
 .ticket {
@@ -762,4 +768,43 @@ path.draw-in {
 @keyframes reel-spin { to { rotate: 360deg; } }
 @media (prefers-reduced-motion: reduce) {
   .skel, .reel-spin { animation: none; }
+}
+
+/* ---- Full map (/map) ---- */
+/* Photo pin: a rounded card whose bottom narrows into an arrow (76 x 92). */
+.photo-pin {
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 76 92'%3E%3Cpath d='M8 0h60a8 8 0 0 1 8 8v48a8 8 0 0 1-8 8h-2L40.5 90a3.5 3.5 0 0 1-5 0L10 64H8a8 8 0 0 1-8-8V8a8 8 0 0 1 8-8Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 76 92'%3E%3Cpath d='M8 0h60a8 8 0 0 1 8 8v48a8 8 0 0 1-8 8h-2L40.5 90a3.5 3.5 0 0 1-5 0L10 64H8a8 8 0 0 1-8-8V8a8 8 0 0 1 8-8Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+/* The mask cuts off box-shadows, so the shadow is a filter on the wrapper. */
+.pin-shadow,
+.pin-drop {
+  filter: drop-shadow(0 8px 10px rgb(12 54 70 / 0.4));
+}
+.pin-drop {
+  animation: pin-drop 0.7s var(--ease-spring, cubic-bezier(0.34, 1.56, 0.64, 1)) both;
+}
+@keyframes pin-drop {
+  from { opacity: 0; translate: 0 -28px; }
+}
+.panel-in {
+  animation: panel-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes panel-in {
+  from { opacity: 0; translate: 0 24px; }
+}
+@media (min-width: 1024px) {
+  @keyframes panel-in {
+    from { opacity: 0; translate: 32px 0; }
+  }
+}
+/* MapLibre controls in the site's colours */
+.maplibregl-ctrl-group { border-radius: 12px !important; box-shadow: 0 6px 16px -6px rgb(12 54 70 / 0.5) !important; }
+.maplibregl-ctrl-attrib { font-size: 11px; }
+/* "Use Ctrl + scroll to zoom" note (cooperative gestures) in the site's look */
+.maplibregl-cooperative-gesture-screen { background: rgb(12 54 70 / 0.55) !important; font-family: var(--font-sans); font-weight: 800; font-size: 1.1rem !important; }
+/* keep the controls above the footer waves that overlap the map (/map) */
+.maplibregl-map .maplibregl-ctrl-bottom-left { bottom: var(--map-foot, 0px); }
+@media (prefers-reduced-motion: reduce) {
+  .pin-drop, .panel-in { animation: none; }
 }

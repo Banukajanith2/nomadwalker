@@ -50,3 +50,6 @@ CLAUDE.md
 
 # Local preview photos (never commit)
 /public/photos/films/_examples/
+
+# MapLibre worker, copied from node_modules by scripts/copy-maplibre-worker.mjs
+/public/vendor/

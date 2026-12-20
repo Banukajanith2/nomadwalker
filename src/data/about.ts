@@ -38,6 +38,7 @@ export const about = {
   gear: [
     { name: "DJI Mini 5 Pro", kind: "Drone", note: "the wide shots from above" },
     { name: "DJI Action 5 Pro", kind: "Action camera", note: "rain, mud and the ride" },
+    { name: "iPhone 15", kind: "Phone camera", note: "the slow cinematic shots" },
     { name: "DaVinci Resolve Studio", kind: "Edit & colour grade", note: "where the cinematic look happens" },
   ],
 } as const;

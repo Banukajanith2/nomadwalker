@@ -187,8 +187,8 @@ export function PhotoPile({ items }: { items: PileItem[] }) {
             <p className={`absolute bottom-3 left-4 right-[45%] truncate font-hand text-xl text-ink/70 transition-opacity duration-300 sm:bottom-4 sm:text-2xl ${isTop ? "opacity-100" : "opacity-0"}`}>{item.caption}</p>
             {isTop && (
               <>
-                <span aria-hidden className="tape -left-5 top-2 -rotate-[35deg]" />
-                <span aria-hidden className="tape tape-ocean -right-5 top-2 rotate-[35deg]" />
+                <span aria-hidden className="tape tape-kraft -left-9 top-1 w-40 -rotate-[35deg]" />
+                <span aria-hidden className="tape tape-ocean -right-6 top-1 rotate-[45deg]" />
               </>
             )}
           </div>

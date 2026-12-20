@@ -34,8 +34,8 @@ export default function FilmLoading() {
         <div className="grid gap-8 lg:grid-cols-[1fr_320px]">
           {/* The video print */}
           <div className="relative self-start -rotate-[0.4deg] bg-white p-2 shadow-[0_18px_40px_-18px_rgba(12,54,70,.6),0_2px_6px_rgba(12,54,70,.12)] sm:p-3">
-            <span className="tape -left-3 -top-2 z-10 -rotate-[32deg] sm:-left-5" />
-            <span className="tape tape-ocean -right-3 -top-2 z-10 rotate-[32deg] sm:-right-5" />
+            <span className="tape tape-yellow -left-5 top-3 z-10 -rotate-[35deg] sm:-left-7" />
+            <span className="tape tape-dots -right-5 -top-3 z-10 rotate-[45deg] sm:-right-7" />
             <div className="skel skel-dark relative grid aspect-video place-items-center overflow-hidden">
               <div className="relative grid place-items-center gap-3 text-center">
                 <FilmReel className="reel-spin size-16 text-paper/80 sm:size-20" />

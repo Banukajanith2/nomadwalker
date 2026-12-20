@@ -11,7 +11,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { SubscribeButton } from "@/components/layout/SiteHeader";
 import { Doodle } from "@/components/ui/Doodle";
-import { PassportStamp } from "@/components/ui/PassportStamp";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { site } from "@/config/site";
 import { about } from "@/data/about";
@@ -41,11 +40,11 @@ export default function AboutPage() {
       {/* Intro: portrait print + the story                                */}
       {/* ---------------------------------------------------------------- */}
       <section className="mx-auto grid max-w-6xl items-center gap-14 px-4 pb-16 pt-12 sm:px-6 md:grid-cols-[5fr_6fr] md:gap-16 lg:pt-16">
-        {/* Taped polaroid portrait */}
+        {/* Portrait in the owner's kraft photo frame (items/frame4, with its own tape).
+            The photo sits behind the frame's see-through window: insets measured from the PNG. */}
         <div className="relative mx-auto w-full max-w-xs sm:max-w-sm">
-          <figure className="diary-drop relative bg-white p-3 pb-16 shadow-[0_18px_40px_-18px_rgba(12,54,70,.55)] [--r:-2deg] sm:p-4 sm:pb-20">
-            <span aria-hidden className="tape tape-stick -top-3 left-1/2 z-10 -translate-x-1/2 -rotate-3 [--d:1s]" />
-            <div className="relative aspect-[3/4] overflow-hidden bg-ocean/30">
+          <figure className="diary-drop relative aspect-[666/1100] drop-shadow-[0_18px_22px_rgba(12,54,70,.35)] [--r:-2deg]">
+            <div className="absolute bottom-[17.6%] left-[7.4%] right-[7.3%] top-[12.8%] overflow-hidden bg-ocean/30">
               <Image
                 src={about.portrait.src}
                 alt={about.portrait.alt}
@@ -55,17 +54,19 @@ export default function AboutPage() {
                 className="object-cover"
               />
             </div>
-            <figcaption className="absolute inset-x-0 bottom-4 text-center font-hand text-3xl text-ink/75 sm:bottom-6">
+            {/* eslint-disable-next-line @next/next/no-img-element -- decorative frame over the photo */}
+            <img src="/items/frame4-lg.webp" alt="" aria-hidden className="pointer-events-none absolute inset-0 size-full" />
+            <figcaption className="absolute inset-x-0 bottom-[5%] text-center font-hand text-3xl text-[#fdf6e6] [text-shadow:0_1px_2px_rgba(0,0,0,.35)]">
               {about.portrait.caption}
             </figcaption>
           </figure>
-          {/* Passport stamp inked over the print's corner */}
-          <PassportStamp
-            id="about"
-            ring="NOMAD WALKER · SRI LANKA · ON FOOT ·"
-            label="TRAIL LOG"
-            rough={0.7}
-            className="stamp-thump absolute -bottom-12 -right-3 w-24 rotate-12 text-campfire-deep/80 sm:-bottom-8 sm:-right-8 sm:w-32"
+          {/* A star sticker on the print's corner (owner's scrapbook item) */}
+          {/* eslint-disable-next-line @next/next/no-img-element -- decorative sticker */}
+          <img
+            src="/items/star.webp"
+            alt=""
+            aria-hidden
+            className="stamp-thump pointer-events-none absolute -bottom-8 -right-2 w-20 rotate-12 drop-shadow-md sm:-bottom-6 sm:-right-7 sm:w-28"
           />
         </div>
 
@@ -119,7 +120,7 @@ export default function AboutPage() {
         <SectionHeading id="hills-heading" kicker="Where I end up most" title="Why the hill country" />
         <div className="mt-10 grid items-center gap-12 md:grid-cols-2 md:gap-14">
           <div className="sticky-note relative -rotate-[0.8deg] p-7 pt-9 sm:p-10 sm:pt-11" data-reveal>
-            <span aria-hidden className="tape tape-leaf -top-3 left-8 -rotate-6" />
+            <span aria-hidden className="tape tape-leaf -top-3 left-1/2 -translate-x-1/2 -rotate-3" />
             <p className="font-hand text-3xl text-forest sm:text-4xl">What keeps me going back</p>
             <ul className="mt-5 list-disc space-y-3 pl-6 text-lg marker:text-forest">
               {about.whyHills.map((line) => (
@@ -128,7 +129,7 @@ export default function AboutPage() {
             </ul>
           </div>
           <figure data-reveal="right" className="relative rotate-[1.5deg] bg-white p-2.5 pb-12 shadow-[0_18px_40px_-18px_rgba(12,54,70,.55)] sm:p-3 sm:pb-14">
-            <span aria-hidden className="tape tape-ocean -top-3 right-8 z-10 rotate-6" />
+            <span aria-hidden className="tape tape-ocean -top-4 left-1/2 -translate-x-1/2 rotate-[8deg]" />
             <div className="relative aspect-[4/3] overflow-hidden bg-ocean/30">
               <Image
                 src="/photos/hero/highland-walker.png"
@@ -189,7 +190,7 @@ export default function AboutPage() {
             </p>
           </div>
           <div data-reveal="right" className="paper stitched relative min-w-0 rotate-[0.6deg] rounded-xl px-5 pb-6 pt-5">
-            <span aria-hidden className="tape -top-3 left-1/2 z-10 -translate-x-1/2 rotate-2" />
+            <span aria-hidden className="tape tape-yellow -top-3 left-1/2 z-10 -translate-x-1/2 rotate-2" />
             <p className="pl-[2.6rem] font-hand text-2xl text-campfire-deep">packing list</p>
             <ul className="lined -mx-3 mt-2" style={{ "--line": "3.5rem" } as React.CSSProperties}>
               {about.gear.map((g) => (

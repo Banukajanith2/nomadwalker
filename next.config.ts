@@ -7,7 +7,11 @@ const nextConfig: NextConfig = {
   // for sign-in), so let that address load dev scripts too.
   allowedDevOrigins: ["127.0.0.1"],
   // Trips are read from content/trips at runtime too (new slugs), so ship them.
-  outputFileTracingIncludes: { "/films/**": ["./content/trips/**"] },
+  outputFileTracingIncludes: {
+    "/films/**": ["./content/trips/**"],
+    // place search for directions on /map
+    "/api/places": ["./data/geo/gazetteer-lk.json", "./data/geo/major-towns.json"],
+  },
   images: {
     // AVIF first (smallest), WebP fallback.
     formats: ["image/avif", "image/webp"],
