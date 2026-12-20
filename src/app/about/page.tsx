@@ -69,7 +69,7 @@ export default function AboutPage() {
           />
         </div>
 
-        <div>
+        <div className="calm">
           <p className="hero-write font-hand text-3xl text-campfire-deep">Hello, I&apos;m the walker</p>
           <h1 className="hero-fade mt-1 font-display text-5xl font-extrabold leading-[0.95] tracking-tight sm:text-6xl">
             The one behind the lens
@@ -184,7 +184,7 @@ export default function AboutPage() {
         <div className="grid items-start gap-10 md:grid-cols-[2fr_3fr] md:gap-14">
           <div>
             <SectionHeading id="gear-heading" kicker="In my pack" title="What I film with" />
-            <p data-reveal className="mt-4 max-w-sm text-lg leading-relaxed text-muted">
+            <p data-reveal className="calm mt-4 max-w-sm text-lg leading-relaxed text-muted">
               Everything is shot in 4K and colour graded by me. A full list of my camping gear is coming soon.
             </p>
           </div>

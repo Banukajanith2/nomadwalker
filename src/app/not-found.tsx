@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <div className="mx-auto max-w-xl px-4 py-24 text-center">
+    <div className="calm mx-auto max-w-xl px-4 py-24 text-center">
       {/* eslint-disable-next-line @next/next/no-img-element -- decorative */}
       <img src="/illustrations/compass.svg" alt="" className="mx-auto h-24 w-auto" />
       <p className="mt-6 font-hand text-2xl text-campfire-deep">Lost in the mist?</p>

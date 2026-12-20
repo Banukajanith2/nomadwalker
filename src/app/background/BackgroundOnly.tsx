@@ -18,7 +18,7 @@ export function BackgroundOnly() {
   // sheet inside is several screens tall so there's plenty of trail to scroll.
   return createPortal(
     <div data-lenis-prevent className="fixed inset-0 z-[1000] overflow-y-auto overscroll-contain">
-      <div aria-hidden className="trails-bg min-h-[400svh]" />
+      <div aria-hidden className="map-bg min-h-[400svh]" />
     </div>,
     document.body,
   );

@@ -24,7 +24,7 @@ const socials = [
 export default function ContactPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-20">
-      <header className="text-center">
+      <header className="calm text-center">
         <p className="hero-write font-hand text-2xl text-campfire-deep">Say hello</p>
         <h1 className="hero-fade font-display text-5xl font-extrabold tracking-tight sm:text-6xl">Contact &amp; collabs</h1>
       </header>

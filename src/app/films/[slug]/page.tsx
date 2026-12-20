@@ -78,7 +78,7 @@ export default async function FilmPage({ params }: PageProps<"/films/[slug]">) {
       {/* Header: the title written straight onto the paper */}
       <header className="relative">
         <div className="mx-auto flex w-full max-w-6xl items-center gap-10 px-4 pb-2 pt-10 sm:px-6 lg:pt-14">
-          <div className="min-w-0 flex-1">
+          <div className="calm min-w-0 flex-1">
           <div className="mb-5 flex flex-wrap items-center gap-x-4 gap-y-3">
             <BackLink fallbackHref="/films" label="Back" />
             <nav aria-label="Breadcrumb" className="text-sm text-muted">
@@ -115,7 +115,7 @@ export default async function FilmPage({ params }: PageProps<"/films/[slug]">) {
         <div className="mt-16 grid gap-14 lg:grid-cols-[1fr_320px]">
           <div>
             <SectionHeading kicker="The story" title="About this trip" />
-            <div data-reveal className="mt-5 max-w-2xl space-y-4 text-lg leading-relaxed">
+            <div data-reveal className="calm mt-5 max-w-2xl space-y-4 text-lg leading-relaxed">
               {film.story.map((para) => (
                 <p key={para}>{para}</p>
               ))}

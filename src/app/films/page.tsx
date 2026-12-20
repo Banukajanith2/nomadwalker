@@ -15,7 +15,7 @@ export default function FilmsPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-20">
       <header className="mb-12 flex items-center justify-between gap-10">
-        <div className="max-w-3xl">
+        <div className="calm max-w-3xl">
           <p className="hero-write font-hand text-2xl text-campfire-deep">Pull up a camp chair</p>
           <h1 className="hero-fade font-display text-5xl font-extrabold tracking-tight sm:text-6xl">Films</h1>
           <p lang="si" className="mt-1 text-lg text-muted">චිත්‍රපට</p>

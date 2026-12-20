@@ -33,7 +33,7 @@ export function FeaturedFilm({ film }: { film: Film }) {
         </div>
       </Link>
 
-      <div data-reveal="right" style={{ "--d": "150ms" } as React.CSSProperties}>
+      <div data-reveal="right" className="calm" style={{ "--d": "150ms" } as React.CSSProperties}>
         <p data-reveal="write" style={{ "--d": "350ms" } as React.CSSProperties} className="font-hand text-2xl text-campfire-deep"><span className="write">Featured film</span></p>
         <h3 className="font-display text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">{film.titleEn}</h3>
         {film.titleSi && (

@@ -14,7 +14,7 @@ interface Props {
 
 export function SectionHeading({ kicker, title, titleSi, light, id, className = "" }: Props) {
   return (
-    <div className={className}>
+    <div className={`${light ? "" : "calm "}${className}`}>
       {kicker && (
         <p data-reveal="write" className={`font-hand text-2xl ${light ? "text-campfire" : "text-campfire-deep"}`}>
           <span className="write">{kicker}</span>

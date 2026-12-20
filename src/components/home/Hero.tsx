@@ -56,7 +56,7 @@ export function Hero({ latest }: { latest: Film }) {
 
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1fr_1fr] lg:gap-14">
         {/* ---------- Left page: words ---------- */}
-        <div className="relative">
+        <div className="calm">
           <p className="hero-fade inline-flex -rotate-2 items-center gap-2 rounded-md border-2 border-dashed border-campfire-deep/50 px-3 py-1 text-xs font-extrabold uppercase tracking-[0.2em] text-campfire-deep" style={style({ "--d": "0.1s" })}>
             Field journal · Sri Lanka
           </p>
