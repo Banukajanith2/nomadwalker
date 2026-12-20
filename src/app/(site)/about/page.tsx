@@ -21,7 +21,7 @@ import { toSeconds } from "@/lib/youtube";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "The story behind Nomad Walker: slow, cinematic camping and hiking films from Sri Lanka's hill country.",
+    "The story behind Nomad Walker: slow, cinematic camping, hiking and travel films from all over Sri Lanka, most often its hill country.",
   alternates: { canonical: "/about" },
 };
 
@@ -116,7 +116,7 @@ export default function AboutPage() {
       {/* ---------------------------------------------------------------- */}
       <section aria-labelledby="hills-heading" className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6">
         <Doodle name="compass" className="-right-2 top-10 hidden w-20 lg:block" spin />
-        <SectionHeading id="hills-heading" kicker="Why the highlands" title="Why the hill country" />
+        <SectionHeading id="hills-heading" kicker="Where I end up most" title="Why the hill country" />
         <div className="mt-10 grid items-center gap-12 md:grid-cols-2 md:gap-14">
           <div className="sticky-note relative -rotate-[0.8deg] p-7 pt-9 sm:p-10 sm:pt-11" data-reveal>
             <span aria-hidden className="tape tape-leaf -top-3 left-8 -rotate-6" />

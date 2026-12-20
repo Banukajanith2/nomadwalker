@@ -13,7 +13,7 @@ interface Props {
   className?: string;
 }
 
-export function PassportStamp({ id, label, ring = "SRI LANKA · HILL COUNTRY · ON FOOT ·", rough = 1, className = "" }: Props) {
+export function PassportStamp({ id, label, ring = "SRI LANKA · ON THE ROAD · ON FOOT ·", rough = 1, className = "" }: Props) {
   return (
     <svg viewBox="0 0 160 160" aria-hidden className={className}>
       <defs>

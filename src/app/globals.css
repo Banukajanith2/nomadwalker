@@ -88,6 +88,10 @@ body,
     background-size: 1152px auto;
   }
 }
+/* The Keystatic admin (/keystatic) brings its own light/dark theme. */
+body:has([data-admin]) {
+  background: none;
+}
 /* Calm the map behind words only: a soft paper glow that hugs each glyph
    (stacked blurred text-shadows), so empty space keeps the full map. Set on
    every element (not inherited) so the em sizes follow each one's font. */

@@ -1,10 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Caveat, Noto_Sans_Sinhala, Nunito_Sans } from "next/font/google";
-import { SiteFooter } from "@/components/layout/SiteFooter";
-import { SiteHeader } from "@/components/layout/SiteHeader";
-import { ScrollReveal } from "@/components/motion/ScrollReveal";
-import { SmoothScroll } from "@/components/motion/SmoothScroll";
-import { BackToTop } from "@/components/motion/BackToTop";
 import { site } from "@/config/site";
 import "./globals.css";
 
@@ -52,20 +47,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <noscript>
           <style>{`[data-reveal],.hero-letter,.hero-fade,.map-pop,.map-island{opacity:1!important;transform:none!important;scale:1!important;filter:none!important;clip-path:none!important}[data-reveal]>.write{mask:none!important;-webkit-mask:none!important}`}</style>
         </noscript>
-        <ScrollReveal />
-        <SmoothScroll />
-        <a
-          href="#main"
-          className="sr-only z-60 rounded bg-campfire px-4 py-2 font-bold text-night focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
-        >
-          Skip to content
-        </a>
-        <SiteHeader />
-        <main id="main" tabIndex={-1} className="flex-1 overflow-x-clip outline-none">
-          {children}
-        </main>
-        <SiteFooter />
-        <BackToTop />
+        {children}
       </body>
     </html>
   );

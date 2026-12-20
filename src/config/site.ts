@@ -10,7 +10,7 @@ export const site = {
   /** Sinhala tagline: "quiet journeys through the hill country". */
   taglineSi: "කඳුකරයේ නිහඬ ගමන්",
   description:
-    "Cinematic camping, hiking and travel films from Sri Lanka's misty highlands, by one wanderer.",
+    "Cinematic camping, hiking and travel films from all over Sri Lanka, most often its misty hill country, by one wanderer.",
   /**
    * Public URL of the site, used for SEO (sitemap, Open Graph, structured data).
    * Set NEXT_PUBLIC_SITE_URL on Vercel once the domain is known.

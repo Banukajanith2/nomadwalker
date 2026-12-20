@@ -1,0 +1,73 @@
+{
+  "title": "Aberdeen Falls Adventure, Kayaking & Hiking",
+  "show": true,
+  "featured": false,
+  "titleSi": "ඇබර්ඩීන් ඇල්ල",
+  "youtube": "https://www.youtube.com/watch?v=ydimp-NMpeU",
+  "published": "2026-04-12",
+  "duration": "17:12",
+  "location": {
+    "name": "Ginigathena",
+    "full": "Aberdeen Falls (98 m), Ginigathena",
+    "region": "ginigathena-kegalle",
+    "lat": 6.9478,
+    "lon": 80.5004
+  },
+  "categories": [
+    "waterfalls",
+    "hiking"
+  ],
+  "landmark": "waterfall",
+  "summary": "A one-day trip to Aberdeen Falls in Ginigathena: a 98 m waterfall, 300+ steps down to its base, a swim and a kayak ride.",
+  "story": "Aberdeen Falls in Ginigathena is a 98-metre waterfall, a true hidden paradise in the central highlands.\n\nOn this one-day trip I followed the lush trails and went down more than 300 steps to the base of the falls, stood right under the waterfall and finished with a kayak ride.",
+  "storySi": "අබර්ඩීන් ඇල්ල කියන්නේ ගිනිගත්හේන ප්‍රදේශයේ පිහිටා තිබෙන, සොබාදහමේ අපූර්වත්වය මැනවින් විදහාපාන සැබෑම සැඟවුණු පාරාදීසයක්.",
+  "highlights": [
+    "300+ steps down to the pool",
+    "Swim under the falls",
+    "Kayak ride"
+  ],
+  "tips": [
+    "It works as a one-day trip. On the way you cross the Ihala Pelellegama bridge.",
+    "Wear shoes with good grip for the 300+ steps, and save energy for the climb back up.",
+    "I go through the routes and directions to the falls in the film, at 03:09."
+  ],
+  "chapters": [
+    {
+      "time": "00:00",
+      "title": "Intro"
+    },
+    {
+      "time": "01:22",
+      "title": "Ihala Pelellegama Bridge"
+    },
+    {
+      "time": "01:52",
+      "title": "On the Way"
+    },
+    {
+      "time": "03:09",
+      "title": "Aberdeen Falls Routes & Directions"
+    },
+    {
+      "time": "06:25",
+      "title": "The Hike: Entrance to the Waterfall"
+    },
+    {
+      "time": "10:03",
+      "title": "At Aberdeen Falls"
+    },
+    {
+      "time": "13:25",
+      "title": "Under the Waterfall"
+    },
+    {
+      "time": "15:20",
+      "title": "Kayak Ride Adventure"
+    },
+    {
+      "time": "16:19",
+      "title": "Final Thoughts & Outro"
+    }
+  ],
+  "photos": []
+}

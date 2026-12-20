@@ -1,0 +1,84 @@
+{
+  "title": "Wewathenna Camping",
+  "show": true,
+  "featured": false,
+  "titleSi": "වැවතැන්න සොඳුරු පාරාදීසයේ ගෙවුනු රාත්‍රියක්",
+  "youtube": "https://www.youtube.com/watch?v=wMIFXAm_hPk",
+  "published": "2026-10-10",
+  "duration": "30:00",
+  "location": {
+    "name": "Wewathenna",
+    "full": "Wewathenna, Medamahanuwara, Kandy",
+    "region": "kandy",
+    "lat": 7.19,
+    "lon": 80.86
+  },
+  "categories": [
+    "camping"
+  ],
+  "landmark": "lake",
+  "summary": "A cold, misty night camping at Wewathenna, Kandy's 'mini Horton Plains', above the reservoir in Medamahanuwara.",
+  "story": "Wewathenna, in Medamahanuwara in the Kandy district, is a misty grassland that looks a lot like Horton Plains, and it's a favourite campsite with people who love the outdoors.\n\nI set up camp on the cold, misty plains, watched the evening over the mountains and the reservoir, and woke up to crisp morning air and the sunrise. This film is all about the freezing wind and the rugged beauty of the highlands.",
+  "storySi": "මහනුවර දිස්ත්‍රික්කයේ මැදමහනුවර පිහිටි වැවතැන්න කියන්නේ හෝර්ටන් තැන්නට සමාන මීදුමෙන් වැසුණු, ස්වභාවධර්මයට ආදරය කරන අය අතර ඉතා ජනප්‍රිය මනරම් කඳවුරු බිමක්.",
+  "highlights": [
+    "Misty grasslands beside the reservoir",
+    "Cabana stay",
+    "Cold morning fog"
+  ],
+  "tips": [
+    "Wewathenna is in Medamahanuwara, in the Kandy district.",
+    "Nights on the plains are cold and the wind is freezing. Bring warm layers and a tent that can handle wind.",
+    "If you'd rather not pitch a tent, there's a cabana at Wewathenna too."
+  ],
+  "chapters": [
+    {
+      "time": "00:00",
+      "title": "Intro"
+    },
+    {
+      "time": "02:04",
+      "title": "Journey to Campgrounds"
+    },
+    {
+      "time": "03:46",
+      "title": "Reaching Wewathenna"
+    },
+    {
+      "time": "05:13",
+      "title": "Setting Up Camp"
+    },
+    {
+      "time": "10:14",
+      "title": "Evening Tea & Scenery"
+    },
+    {
+      "time": "13:20",
+      "title": "Dinner & Night Vibes"
+    },
+    {
+      "time": "17:27",
+      "title": "Morning Sunrise"
+    },
+    {
+      "time": "20:38",
+      "title": "Scenic Views & Around the Lake"
+    },
+    {
+      "time": "22:24",
+      "title": "Morning Tea & Breakfast"
+    },
+    {
+      "time": "26:02",
+      "title": "Wewathenna Cabana"
+    },
+    {
+      "time": "28:07",
+      "title": "Packing Up"
+    },
+    {
+      "time": "28:47",
+      "title": "Outro"
+    }
+  ],
+  "photos": []
+}

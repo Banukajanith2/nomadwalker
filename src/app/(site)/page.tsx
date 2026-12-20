@@ -106,11 +106,12 @@ export default function HomePage() {
             </div>
           </div>
           <div>
-            <SectionHeading id="about-heading" kicker="Hi, I'm Banuka" title="Slow trips through the highlands" />
+            <SectionHeading id="about-heading" kicker="Hi, I'm Banuka" title="Slow trips around Sri Lanka" />
             <div className="calm mt-6 max-w-2xl space-y-4 text-lg leading-relaxed">
               <p data-reveal style={d(150)}>
-                I ride into Sri Lanka&apos;s hill country, pitch my tent in the fog and film the slow, quiet moments: cold
-                mornings, campfire tea, the mist lifting off the peaks at sunrise.
+                Most of my trips head into Sri Lanka&apos;s hill country, where I pitch my tent in the fog and film the slow, quiet
+                moments: cold mornings, campfire tea, the mist lifting off the peaks at sunrise. Other times it&apos;s down to Galle,
+                over to Trinco or wherever else the road goes.
               </p>
               <p data-reveal style={d(250)}>
                 No rush, no shouting. Just long, colour-graded films that make you feel like you were there. Most trips my
@@ -141,7 +142,7 @@ export default function HomePage() {
             <img src="/illustrations/peak.svg" alt="" className="absolute -bottom-2 -right-2 w-28 animate-bob opacity-90 sm:w-36" />
             <p data-reveal="write" className="relative font-hand text-2xl text-campfire"><span className="write">Join the journey</span></p>
             <h2 id="subscribe-heading" data-reveal style={d(120)} className="relative mx-auto max-w-2xl font-display text-3xl font-extrabold tracking-tight sm:text-5xl">
-              Never miss a trip into the hills
+              Never miss the next trip
             </h2>
             <p lang="si" data-reveal style={d(220)} className="relative mt-2 text-white/75">ගමනට එක්වන්න</p>
             <div data-reveal style={d(320)} className="relative mt-8 flex justify-center">

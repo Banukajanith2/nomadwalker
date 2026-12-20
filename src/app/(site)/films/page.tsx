@@ -6,7 +6,7 @@ import { getAllFilms, getUsedCategories, getUsedRegions } from "@/lib/films";
 export const metadata: Metadata = {
   title: "Films",
   description:
-    "Every long-form Nomad Walker film: camping, hiking, waterfalls and pilgrimages across Sri Lanka's hill country.",
+    "Every long-form Nomad Walker film: camping, hiking, waterfalls and pilgrimages from all over Sri Lanka, from the misty hill country to the coast.",
   alternates: { canonical: "/films" },
 };
 

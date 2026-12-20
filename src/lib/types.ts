@@ -13,7 +13,10 @@ export type Category =
   | "hiking"
   | "waterfalls"
   | "motorcycle"
-  | "sacred";
+  | "sacred"
+  | "beach"
+  | "heritage"
+  | "wildlife";
 
 /** Regions used for the region filter and on the map. */
 export type Region =
@@ -22,11 +25,16 @@ export type Region =
   | "badulla-madolsima"
   | "ginigathena-kegalle"
   | "galle"
-  | "maskeliya";
+  | "maskeliya"
+  | "colombo"
+  | "east-coast"
+  | "cultural-triangle"
+  | "north"
+  | "ratnapura";
 
 
 /** The landmark illustration drawn on the map for a film. Files live in /public/illustrations. */
-export type Landmark = "peak" | "tent" | "waterfall" | "tea" | "lake";
+export type Landmark = "peak" | "tent" | "waterfall" | "tea" | "lake" | "palm" | "wave" | "boat";
 
 export interface Chapter {
   /** Timestamp as shown on YouTube, e.g. "12:05" or "1:02:10". */

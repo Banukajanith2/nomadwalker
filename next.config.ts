@@ -3,6 +3,11 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  // Keystatic's GitHub mode moves the admin to 127.0.0.1 in dev (GitHub needs it
+  // for sign-in), so let that address load dev scripts too.
+  allowedDevOrigins: ["127.0.0.1"],
+  // Trips are read from content/trips at runtime too (new slugs), so ship them.
+  outputFileTracingIncludes: { "/films/**": ["./content/trips/**"] },
   images: {
     // AVIF first (smallest), WebP fallback.
     formats: ["image/avif", "image/webp"],

@@ -72,7 +72,7 @@ export function Hero({ latest }: { latest: Film }) {
             {site.tagline}
           </p>
           <p className="hero-fade mt-3 max-w-md text-lg leading-relaxed text-ink/80" style={style({ "--d": "1.3s" })}>
-            Misty highlands, tents in the fog and slow sunrises. Sri Lanka, filmed on foot by one wanderer.
+            Misty hill country, tents in the fog, quiet coasts and slow sunrises. All over Sri Lanka, filmed by one wanderer.
           </p>
           <p lang="si" className="hero-fade mt-1 text-base text-muted" style={style({ "--d": "1.4s" })}>
             {site.taglineSi}

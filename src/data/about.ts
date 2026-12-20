@@ -13,11 +13,11 @@ export const about = {
   /** The intro, first person. */
   story: [
     "I'm from Sri Lanka, and Nomad Walker is my travel journal on YouTube.",
-    "Most travel videos here are quick and loud. Mine are slow. I film long walks into the hill country, nights in a tent wrapped in fog, tea on a campfire and the sunrise over the peaks, then grade every frame so it feels like you were there with me.",
+    "Most travel videos here are quick and loud. Mine are slow. Most often I film long walks into the hill country, nights in a tent wrapped in fog, tea on a campfire and the sunrise over the peaks. But the hills are home base, not the whole map: I also head down to Galle, over to Trinco and anywhere else in Sri Lanka worth a slow film. Then I grade every frame so it feels like you were there with me.",
     "There's no crew and no agency behind it. Most trips it's me and my girlfriend: she often helps me film, and now and then a few friends come along too.",
   ],
 
-  /** Why the highlands: shown as a sticky note. */
+  /** Why the hill country is where I end up most: shown as a sticky note. */
   whyHills: [
     "Cold mornings, and mist that turns a familiar trail into somewhere new",
     "Tea country that climbs all the way into the clouds",

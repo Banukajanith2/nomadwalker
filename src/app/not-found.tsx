@@ -1,7 +1,10 @@
 import Link from "next/link";
+import { SiteChrome } from "@/components/layout/SiteChrome";
 
+/** Sits above the (site) layout, so it brings its own header and footer. */
 export default function NotFound() {
   return (
+    <SiteChrome>
     <div className="calm mx-auto max-w-xl px-4 py-24 text-center">
       {/* eslint-disable-next-line @next/next/no-img-element -- decorative */}
       <img src="/illustrations/compass.svg" alt="" className="mx-auto h-24 w-auto" />
@@ -13,5 +16,6 @@ export default function NotFound() {
         <Link href="/films" className="rounded-full border-2 border-night px-6 py-3 font-bold">All films</Link>
       </div>
     </div>
+    </SiteChrome>
   );
 }

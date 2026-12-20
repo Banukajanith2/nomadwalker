@@ -9,7 +9,7 @@
  */
 import { useMemo, useState } from "react";
 import { FilmCard } from "@/components/film/FilmCard";
-import { CATEGORY_LABELS, REGION_LABELS } from "@/lib/films";
+import { CATEGORY_LABELS, REGION_LABELS } from "@/lib/labels";
 import type { Category, Film, Region } from "@/lib/types";
 
 interface Props {

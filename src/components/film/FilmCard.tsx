@@ -13,7 +13,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, ViewTransition } from "react";
-import { CATEGORY_LABELS } from "@/lib/films";
+import { CATEGORY_LABELS } from "@/lib/labels";
 import type { Film } from "@/lib/types";
 import { thumbnailUrl } from "@/lib/youtube";
 import { PinIcon } from "@/components/ui/icons";
