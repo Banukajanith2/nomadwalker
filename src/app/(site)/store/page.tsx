@@ -1,7 +1,6 @@
 /**
- * The Trail Shop (/store). Not linked anywhere yet: it's hidden from the nav
- * (features.shop in config/site.ts), left out of the sitemap and noindex until
- * the shop opens.
+ * The Trail Shop (/store). Until "Open the shop" is switched on in the admin
+ * (Site settings), it's hidden from the nav, left out of the sitemap and noindex.
  *
  * - Hero: the merch pegged on a swinging washing line, an "opening soon" stamp.
  *   (The only waitlist button is at the bottom, owner.)
@@ -17,8 +16,8 @@ import { ProductCard } from "@/components/store/ProductCard";
 import { WaitlistForm } from "@/components/store/WaitlistForm";
 import { PassportStamp } from "@/components/ui/PassportStamp";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { features } from "@/config/site";
 import { products, store } from "@/data/products";
+import { getSettings } from "@/data/settings";
 import { getAllFilms } from "@/lib/films";
 import { GEO_BOX, MAP_H, MAP_W, hillsPath, islandPath } from "@/lib/geo";
 import { storeStills } from "@/lib/store";
@@ -27,7 +26,7 @@ export const metadata: Metadata = {
   title: "Store",
   description: "The Nomad Walker Trail Shop: tees, hoodies, caps and custom Sri Lanka wall maps, drawn from the trips. Opening soon.",
   alternates: { canonical: "/store" },
-  robots: features.shop ? undefined : { index: false, follow: false },
+  robots: getSettings().shopOpen ? undefined : { index: false, follow: false },
 };
 
 const TINTS = ["#e6f1f4", "#f5e8cc", "#e2eed6"];

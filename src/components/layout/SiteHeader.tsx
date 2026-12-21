@@ -7,7 +7,8 @@
  *  - Subscribe is a little orange ticket.
  *  - The bar floats; it slides away when scrolling down and comes back when scrolling up.
  *  - Phones: a full journal page drops down with numbered entries.
- * Nav items come from /src/config/site.ts. Items with `enabled: false` are hidden.
+ * Nav items come from /src/config/site.ts. Items with `enabled: false` are hidden;
+ * "Store" shows only when the shop is open (admin switch, passed in by SiteChrome).
  */
 import Image from "next/image";
 import Link from "next/link";
@@ -15,12 +16,12 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { nav, site } from "@/config/site";
 
-export function SiteHeader() {
+export function SiteHeader({ shopOpen = false }: { shopOpen?: boolean }) {
   const [open, setOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
-  const items = nav.filter((item) => item.enabled !== false);
+  const items = nav.filter((item) => item.enabled !== false && (item.setting !== "shopOpen" || shopOpen));
 
   // Close the phone menu whenever the page changes.
   const [lastPath, setLastPath] = useState(pathname);
@@ -99,7 +100,7 @@ export function SiteHeader() {
                 key={item.href}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`group relative px-3.5 py-2 font-display text-[15px] font-bold transition-colors ${
+                className={`group relative px-2.5 py-2 font-display text-[15px] font-bold transition-colors lg:px-3.5 ${
                   active ? "text-campfire-deep" : "text-ink/80 hover:text-ink"
                 }`}
               >
@@ -108,7 +109,7 @@ export function SiteHeader() {
               </Link>
             );
           })}
-          <SubscribeButton className="ml-3" variant="ticket" />
+          <SubscribeButton className="ml-1.5 lg:ml-3" variant="ticket" />
         </nav>
 
         {/* Phone menu button */}

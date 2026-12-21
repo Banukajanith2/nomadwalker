@@ -8,6 +8,7 @@ import { SiteHeader } from "@/components/layout/SiteHeader";
 import { BackToTop } from "@/components/motion/BackToTop";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
+import { getSettings } from "@/data/settings";
 
 export function SiteChrome({ children }: { children: React.ReactNode }) {
   return (
@@ -20,7 +21,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
       >
         Skip to content
       </a>
-      <SiteHeader />
+      <SiteHeader shopOpen={getSettings().shopOpen} />
       <main id="main" tabIndex={-1} className="flex-1 overflow-x-clip outline-none">
         {children}
       </main>

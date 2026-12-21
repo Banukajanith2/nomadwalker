@@ -40,10 +40,10 @@ export const site = {
 } as const;
 
 /**
- * Feature flags. Flip `shop` to true to show /store in the nav and let search engines index it.
+ * Feature flags. Opening the shop is NOT here: it's the "Open the shop" switch
+ * in the Keystatic admin (Site settings → content/settings.json, src/data/settings.ts).
  */
 export const features = {
-  shop: false,
   about: true,
 } as const;
 
@@ -52,12 +52,15 @@ export interface NavItem {
   href: string;
   /** Hidden from the nav unless this returns true. */
   enabled?: boolean;
+  /** Only shown when this admin switch is on (Site settings). */
+  setting?: "shopOpen";
 }
 
 export const nav: NavItem[] = [
+  // Store comes first when the shop is open (owner)
+  { label: "Store", href: "/store", setting: "shopOpen" },
   { label: "Films", href: "/films" },
   { label: "Map", href: "/map" },
   { label: "About", href: "/about", enabled: features.about },
-  { label: "Store", href: "/store", enabled: features.shop },
   { label: "Contact", href: "/contact" },
 ];

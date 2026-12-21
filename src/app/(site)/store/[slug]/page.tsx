@@ -1,14 +1,14 @@
 /**
  * One product (/store/<slug>): breadcrumb, preview + buy box, the small print
- * (on lined paper) and other things from the shop. noindex while the shop is hidden.
+ * (on lined paper) and other things from the shop. noindex until the shop is open (admin switch).
  */
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ProductCard } from "@/components/store/ProductCard";
 import { ProductDetail } from "@/components/store/ProductDetail";
-import { features } from "@/config/site";
 import { getProduct, products, store } from "@/data/products";
+import { getSettings } from "@/data/settings";
 import { STORE_SCENE, storeStills } from "@/lib/store";
 
 export function generateStaticParams() {
@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: `${p.name} · ${store.title}`,
     description: p.blurb,
     alternates: { canonical: `/store/${p.slug}` },
-    robots: features.shop ? undefined : { index: false, follow: false },
+    robots: getSettings().shopOpen ? undefined : { index: false, follow: false },
   };
 }
 

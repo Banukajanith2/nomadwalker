@@ -1,7 +1,8 @@
 /**
  * Keystatic admin: /keystatic
  *
- * Each trip is one JSON file in content/trips/<url-name>.json. The site reads
+ * Each trip is one JSON file in content/trips/<url-name>.json. "Site settings"
+ * (content/settings.json) holds site-wide switches, e.g. opening the shop. The site reads
  * them at build time (src/data/films.ts), so saving a trip in the admin and
  * letting Vercel rebuild is all it takes to update every page.
  *
@@ -11,7 +12,7 @@
  *    KEYSTATIC_GITHUB_CLIENT_ID, KEYSTATIC_GITHUB_CLIENT_SECRET,
  *    KEYSTATIC_SECRET and NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG.
  */
-import { collection, config, fields } from "@keystatic/core";
+import { collection, config, fields, singleton } from "@keystatic/core";
 import { CATEGORY_LABELS, LANDMARK_LABELS, REGION_LABELS } from "./src/lib/labels";
 
 const options = (labels: Record<string, string>) =>
@@ -44,6 +45,22 @@ export default config({
       : { kind: "local" },
   ui: {
     brand: { name: "Nomad Walker" },
+  },
+  singletons: {
+    // Site-wide switches, saved to content/settings.json (read by src/data/settings.ts).
+    settings: singleton({
+      label: "Site settings",
+      path: "content/settings",
+      format: { data: "json" },
+      schema: {
+        shopOpen: fields.checkbox({
+          label: "Open the shop",
+          description:
+            "On: \"Store\" appears in the menu, the store pages go in the sitemap and Google may show them. Off: the store still works at /store, but it's hidden. Goes live about 1–2 minutes after saving.",
+          defaultValue: false,
+        }),
+      },
+    }),
   },
   collections: {
     trips: collection({

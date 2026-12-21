@@ -9,6 +9,8 @@ const nextConfig: NextConfig = {
   // Trips are read from content/trips at runtime too (new slugs), so ship them.
   outputFileTracingIncludes: {
     "/films/**": ["./content/trips/**"],
+    // admin "Site settings" (shop open etc.), read by every page's header
+    "/**": ["./content/settings.json"],
     // place search for directions on /map
     "/api/places": ["./data/geo/gazetteer-lk.json", "./data/geo/major-towns.json"],
   },
