@@ -24,6 +24,9 @@ export const MAP_W = 600;
 const SCALE = MAP_W / ((LON_MAX - LON_MIN) * COS_LAT); // units per degree of latitude
 export const MAP_H = Math.round((LAT_MAX - LAT_MIN) * SCALE);
 
+/** The projection's numbers, for client code that can't import this file (it pulls in the coastline). */
+export const GEO_BOX = { lonMin: LON_MIN, latMax: LAT_MAX, cosLat: COS_LAT, scale: SCALE };
+
 export function project(lat: number, lon: number): { x: number; y: number } {
   return {
     x: (lon - LON_MIN) * COS_LAT * SCALE,

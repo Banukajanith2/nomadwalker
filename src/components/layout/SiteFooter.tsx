@@ -54,7 +54,7 @@ export function SiteFooter() {
                 ))}
               </ul>
               <p className="mt-7 font-hand text-2xl text-white/70">Collabs &amp; enquiries</p>
-              <a href={`mailto:${site.email}`} className="mt-1 inline-block break-all font-semibold underline decoration-campfire decoration-2 underline-offset-4 transition hover:text-campfire">
+              <a href={`mailto:${site.email}`} className="selectable mt-1 inline-block break-all font-semibold underline decoration-campfire decoration-2 underline-offset-4 transition hover:text-campfire">
                 {site.email}
               </a>
             </div>

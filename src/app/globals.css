@@ -397,6 +397,11 @@ body:has([data-admin]) {
   outline-offset: 3px;
   border-radius: 4px;
 }
+/* <main> is focusable (tabindex=-1) only so the skip link can land on it. Clicking empty page
+   space focuses it too, and the next key press made Chrome draw the ring around the whole page. */
+main#main:focus-visible {
+  outline: none;
+}
 
 /* Hide scrollbars on horizontal strips but keep them scrollable. */
 .no-scrollbar {
@@ -444,6 +449,20 @@ html.lenis body {
 ::selection {
   background: var(--color-campfire);
   color: var(--color-night);
+}
+
+/* No text selection on the site (owner). Form fields and .selectable (the email address)
+   still select, and the Keystatic admin is left alone. */
+body:not(:has([data-admin])) {
+  -webkit-user-select: none;
+  user-select: none;
+}
+input,
+textarea,
+[contenteditable="true"],
+.selectable {
+  -webkit-user-select: text;
+  user-select: text;
 }
 
 /* ---------- Scroll progress ring on the back-to-top button ----------
@@ -807,4 +826,175 @@ path.draw-in {
 .maplibregl-map .maplibregl-ctrl-bottom-left { bottom: var(--map-foot, 0px); }
 @media (prefers-reduced-motion: reduce) {
   .pin-drop, .panel-in { animation: none; }
+}
+
+/* ------------------------------------------------------------------ */
+/* Store (/store)                                                     */
+/* ------------------------------------------------------------------ */
+
+/* Merch on the washing line: swings from its peg (--a = how far, --dur = how slow). */
+.line-swing {
+  transform-origin: 50% 0;
+  animation: line-swing var(--dur, 5s) ease-in-out infinite alternate;
+}
+.line-swing.diary-drop {
+  animation:
+    diary-drop 1.2s var(--ease-out) var(--d, 0.2s) forwards,
+    line-swing var(--dur, 5s) ease-in-out calc(var(--d, 0.2s) + 1.2s) infinite alternate;
+}
+@keyframes line-swing {
+  from { transform: rotate(calc(var(--a, 3deg) * -1)); }
+  to { transform: rotate(var(--a, 3deg)); }
+}
+
+/* Kraft hang tag: a pointed top with a punched hole. */
+.hang-tag {
+  background: linear-gradient(175deg, #e2c48f, #cfa86c);
+  clip-path: polygon(50% 0, 100% 16%, 100% 100%, 0 100%, 0 16%);
+  mask: radial-gradient(circle 4.5px at 50% 13px, #0000 96%, #000);
+}
+.hang-swing {
+  rotate: 8deg;
+  transform-origin: 50% -2rem;
+  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.2)); /* on the parent: clip-path would cut it off the tag */
+  transition: rotate 0.6s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+.group:hover .hang-swing {
+  rotate: -4deg;
+}
+
+/* The product drawing lifts a little on hover. */
+.merch-float {
+  transition: translate 0.5s var(--ease-out), scale 0.5s var(--ease-out);
+}
+.group:hover .merch-float {
+  translate: 0 -6px;
+  scale: 1.04;
+}
+
+/* Wall map frame: a wooden (or painted) moulding with a mat inside. */
+.poster-frame {
+  padding: clamp(10px, 2.2vw, 18px);
+  background: var(--frame, #b98a55);
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.18),
+    inset 0 2px 0 rgba(255, 255, 255, 0.25),
+    0 30px 50px -24px rgba(12, 54, 70, 0.6),
+    0 8px 14px -8px rgba(12, 54, 70, 0.35);
+  transition: background 0.4s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .line-swing,
+  .line-swing.diary-drop {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+/* Store dialogs (Modal.tsx): native <dialog>, our own look. */
+.store-dialog {
+  margin: auto; /* Tailwind's reset zeroes it, which un-centres a dialog */
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+  max-width: none;
+  max-height: none;
+  color: inherit;
+}
+.store-dialog[open] {
+  animation: dialog-in 0.35s var(--ease-out);
+}
+.store-dialog::backdrop {
+  background: rgba(12, 54, 70, 0.55);
+  backdrop-filter: blur(3px);
+  animation: backdrop-in 0.35s ease-out;
+}
+.store-dialog.closing {
+  animation: dialog-out 0.25s ease-in forwards;
+}
+.store-dialog.closing::backdrop {
+  animation: backdrop-out 0.3s ease-in forwards;
+}
+@keyframes dialog-out {
+  to { opacity: 0; translate: 0 14px; scale: 0.98; }
+}
+@keyframes backdrop-in {
+  from { opacity: 0; }
+}
+@keyframes backdrop-out {
+  to { opacity: 0; }
+}
+@keyframes dialog-in {
+  from { opacity: 0; translate: 0 14px; scale: 0.98; }
+}
+/* The bag slides in from the right, full height. */
+.store-dialog.store-drawer {
+  margin: 0 0 0 auto;
+  width: min(100vw, 27rem);
+  height: 100dvh;
+}
+.store-dialog.store-drawer[open] {
+  animation: drawer-in 0.4s var(--ease-out);
+}
+@keyframes drawer-in {
+  from { translate: 100% 0; }
+}
+.store-dialog.store-drawer.closing {
+  animation: drawer-out 0.32s cubic-bezier(0.5, 0, 0.75, 0) forwards;
+}
+@keyframes drawer-out {
+  to { translate: 100% 0; }
+}
+
+.shake { animation: shake 0.4s; }
+@keyframes shake {
+  20%, 60% { translate: -6px 0; }
+  40%, 80% { translate: 6px 0; }
+}
+.bag-bump { animation: bag-bump 0.45s cubic-bezier(0.3, 1.8, 0.5, 1); }
+@keyframes bag-bump { from { scale: 1.5; } }
+.toast-in { animation: toast-in 0.4s var(--ease-out); }
+@keyframes toast-in { from { opacity: 0; translate: 0 20px; } }
+.view-in { animation: view-in 0.35s var(--ease-out); }
+@keyframes view-in { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .store-dialog[open],
+  .store-dialog.closing,
+  .store-dialog::backdrop,
+  .shake,
+  .bag-bump,
+  .toast-in,
+  .view-in { animation: none; }
+}
+
+/* The bag tag under the header (store pages): hangs from its twine and sways. */
+.bag-tag {
+  transform-origin: 50% 0;
+  animation: tag-sway 4.5s ease-in-out infinite alternate;
+}
+.bag-tag:hover { animation-play-state: paused; }
+@keyframes tag-sway {
+  from { rotate: -4deg; }
+  to { rotate: 4deg; }
+}
+/* The bag tag is night blue so it stands apart from the kraft price tags. */
+.hang-tag.hang-tag-night {
+  background:
+    radial-gradient(120% 80% at 30% 10%, rgba(255, 255, 255, 0.12), transparent 60%),
+    linear-gradient(175deg, #134a5e, var(--color-night));
+}
+/* Narrow screens: the bag tag rises with the header when it hides (SiteHeader sets
+   html[data-header]), leaving a short twine; same timing as the header's slide. */
+.bag-narrow {
+  transition: translate 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+html[data-header="hidden"] .bag-narrow {
+  translate: 0 -62px;
+}
+.hang-tag-shadow { filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.22)); }
+@media (prefers-reduced-motion: reduce) {
+  .bag-tag { animation: none; }
 }

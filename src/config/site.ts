@@ -40,7 +40,7 @@ export const site = {
 } as const;
 
 /**
- * Feature flags. Flip `shop` to true once /shop exists to show it in the nav.
+ * Feature flags. Flip `shop` to true to show /store in the nav and let search engines index it.
  */
 export const features = {
   shop: false,
@@ -58,6 +58,6 @@ export const nav: NavItem[] = [
   { label: "Films", href: "/films" },
   { label: "Map", href: "/map" },
   { label: "About", href: "/about", enabled: features.about },
-  { label: "Shop", href: "/shop", enabled: features.shop },
+  { label: "Store", href: "/store", enabled: features.shop },
   { label: "Contact", href: "/contact" },
 ];

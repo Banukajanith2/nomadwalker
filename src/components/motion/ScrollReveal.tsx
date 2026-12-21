@@ -26,10 +26,22 @@ export function ScrollReveal() {
     );
     const scan = () =>
       document.querySelectorAll("[data-reveal]:not([data-shown])").forEach((el) => io.observe(el));
-    scan();
+    // Wait until the page has loaded and React is idle before marking anything:
+    // parts of the page can hydrate after this component, and React reports any
+    // data-shown it finds there as a hydration mismatch.
     const mo = new MutationObserver(scan);
-    mo.observe(document.body, { childList: true, subtree: true });
+    let idle = 0;
+    const start = () => {
+      idle = window.requestIdleCallback
+        ? window.requestIdleCallback(() => (scan(), mo.observe(document.body, { childList: true, subtree: true })), { timeout: 600 })
+        : window.setTimeout(() => (scan(), mo.observe(document.body, { childList: true, subtree: true })), 200);
+    };
+    if (document.readyState === "complete") start();
+    else window.addEventListener("load", start, { once: true });
     return () => {
+      window.removeEventListener("load", start);
+      if (window.cancelIdleCallback) window.cancelIdleCallback(idle);
+      window.clearTimeout(idle);
       io.disconnect();
       mo.disconnect();
     };

@@ -87,7 +87,7 @@ export default function ContactPage() {
               <div className="flex items-baseline gap-3 border-b-2 border-dotted border-ink/20 pb-2">
                 <dt className="font-hand text-2xl text-campfire-deep">To:</dt>
                 <dd className="min-w-0">
-                  <a href={mailto} className="break-all font-display text-lg font-bold underline decoration-campfire decoration-2 underline-offset-4 transition hover:text-campfire-deep sm:text-xl">
+                  <a href={mailto} className="selectable break-all font-display text-lg font-bold underline decoration-campfire decoration-2 underline-offset-4 transition hover:text-campfire-deep sm:text-xl">
                     {site.email}
                   </a>
                 </dd>

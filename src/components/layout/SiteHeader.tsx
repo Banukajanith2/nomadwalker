@@ -53,6 +53,11 @@ export function SiteHeader() {
     };
   }, []);
 
+  // Let other parts of the page follow the header (the store's bag tag rises when it hides).
+  useEffect(() => {
+    document.documentElement.dataset.header = hidden && !open ? "hidden" : "shown";
+  }, [hidden, open]);
+
   // Lock page scroll and allow Escape while the phone menu is open.
   useEffect(() => {
     if (!open) return;

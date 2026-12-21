@@ -122,3 +122,57 @@ export interface Photo {
   width: number;
   height: number;
 }
+
+/* ------------------------------------------------------------------ */
+/* Store (/store). Nothing is for sale yet: every product is "soon".   */
+/* ------------------------------------------------------------------ */
+
+/** Which drawing the store uses for a product (src/components/store/MerchArt.tsx). */
+export type ProductKind = "tee" | "hoodie" | "cap" | "tote" | "stickers" | "postcards" | "poster";
+
+/** "soon" shows a "Notify me" link, "available" a buy button (needs buyUrl), "sold-out" a note. */
+export type ProductStatus = "soon" | "available" | "sold-out";
+
+export interface ProductColour {
+  name: string;
+  hex: string;
+}
+
+export interface Product {
+  slug: string;
+  name: string;
+  kind: ProductKind;
+  /** One or two sentences, first person. */
+  blurb: string;
+  /** Short facts shown as chips, e.g. "Heavy cotton". */
+  details: string[];
+  /** The first colour is the one shown first. Leave empty for products without colours. */
+  colours: ProductColour[];
+  sizes?: string[];
+  /** Price in Sri Lankan rupees. Leave out until it's decided ("Price soon"). */
+  priceLKR?: number;
+  status: ProductStatus;
+  /** Small handwritten label, e.g. "Drop 01". */
+  drop?: string;
+  /**
+   * Where "Buy" goes once the product is on sale: a checkout link from whatever
+   * shop provider is chosen later (Shopify, Stripe Payment Link, Daraz…). Keeping
+   * it a plain link keeps the provider swappable.
+   */
+  buyUrl?: string;
+}
+
+/** One line in the shopping bag (kept in the visitor's browser, localStorage). */
+export interface CartItem {
+  /** slug + options, so the same tee in two sizes is two lines. */
+  key: string;
+  slug: string;
+  name: string;
+  kind: ProductKind;
+  colour?: ProductColour;
+  size?: string;
+  /** Extra options as text, e.g. the custom wall map's title, style and places. */
+  options?: string[];
+  priceLKR: number;
+  qty: number;
+}
