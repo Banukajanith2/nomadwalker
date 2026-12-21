@@ -1,5 +1,5 @@
 /**
- * While the shop is closed, the whole store is a 404 (except in local dev).
+ * While the shop is closed, the whole store is a 404 (everywhere, local too).
  *
  * Store pages share the bag: the bag drawer (its tag hangs from SiteHeader), the
  * "added" toast and the quick view live here, so they work on /store and on
@@ -14,9 +14,9 @@ import { getSettings } from "@/data/settings";
 import { STORE_SCENE, storeStills } from "@/lib/store";
 
 export default function StoreLayout({ children }: { children: React.ReactNode }) {
-  // Shop closed (admin: Site settings → Open the shop off): every store page is a 404
-  // on the live site. On this computer (npm run dev) it stays visible for previewing.
-  if (!getSettings().shopOpen && process.env.NODE_ENV !== "development") notFound();
+  // Shop closed (admin: Site settings → Open the shop off): every store page is a 404,
+  // on this computer too (owner).
+  if (!getSettings().shopOpen) notFound();
   const stills = storeStills();
   return (
     <>
