@@ -28,7 +28,7 @@ export const about = {
     "The quiet: out there it's only wind, rain and birds",
   ],
 
-  /** How a trip usually goes: the same journey my films follow. Icons are files in /public/illustrations. */
+  /** How a trip usually goes: the same journey my films follow. Icons are flat SVGs in /public/illustrations/icons (not the painted trip landmarks). */
   trip: [
     { icon: "waterfall", title: "The hike", text: "Long walks past waterfalls and tea, up to where I'll camp." },
     { icon: "tent", title: "Pitch camp", text: "Find a flat spot, set up the tent before the fog rolls in." },

@@ -166,7 +166,7 @@ export default function AboutPage() {
             >
               <span className="relative grid size-20 place-items-center rounded-full bg-ocean shadow-[0_10px_20px_-10px_rgba(12,54,70,.6)] ring-4 ring-white">
                 {/* eslint-disable-next-line @next/next/no-img-element -- decorative SVG */}
-                <img src={`/illustrations/${step.icon}.svg`} alt="" className="size-12" />
+                <img src={`/illustrations/icons/${step.icon}.svg`} alt="" className="size-12" />
                 <span className="absolute -right-1 -top-1 grid size-7 place-items-center rounded-full bg-night text-xs font-extrabold text-white">
                   {i + 1}
                 </span>

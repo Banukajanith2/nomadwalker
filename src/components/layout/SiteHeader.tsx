@@ -15,6 +15,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { nav, site } from "@/config/site";
+import { illustration } from "@/lib/illustrations";
 
 export function SiteHeader({ shopOpen = false }: { shopOpen?: boolean }) {
   const [open, setOpen] = useState(false);
@@ -154,7 +155,7 @@ export function SiteHeader({ shopOpen = false }: { shopOpen?: boolean }) {
           </ol>
           <SubscribeButton className="mt-4 w-full justify-center py-3 text-base" variant="ticket" />
           {/* eslint-disable-next-line @next/next/no-img-element -- decorative doodle */}
-          <img src="/illustrations/tent.svg" alt="" className="pointer-events-none absolute -bottom-2 right-3 w-20 opacity-90" />
+          <img src={illustration("tent")} alt="" className="pointer-events-none absolute -bottom-2 right-3 w-20 opacity-90" />
         </nav>
       )}
     </header>

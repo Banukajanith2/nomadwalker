@@ -42,11 +42,11 @@ Shown on the illustrated map (in white cards) and in the route list. Folder: `pu
 
 | ✓ | File | What to draw | Used for |
 |---|---|---|---|
-| [ ] | `peak.svg` | A sacred mountain peak with a small shrine on the summit, a cloud | Sri Pada |
-| [ ] | `tent.svg` | A tent with a small campfire beside it | Haritha Kanda (and camping trips in general) |
-| [ ] | `waterfall.svg` | A tall waterfall between rocks, with a pool | Aberdeen Falls |
-| [ ] | `tea.svg` | Rolling tea-estate hills with a tea-picker's basket | Rathkele / Madolsima |
-| [ ] | `lake.svg` | A misty reservoir in grassy hills with a small cabana | Wewathenna |
+| [x] | `peak.svg` | A sacred mountain peak with a small shrine on the summit, a cloud | Sri Pada |
+| [x] | `tent.svg` | A tent with a small campfire beside it | Haritha Kanda (and camping trips in general) |
+| [x] | `waterfall.svg` | A tall waterfall between rocks, with a pool | Aberdeen Falls |
+| [x] | `tea.svg` | Rolling tea-estate hills with a tea-picker's basket | Rathkele / Madolsima |
+| [x] | `lake.svg` | A misty reservoir in grassy hills with a small cabana | Wewathenna |
 
 **Future trips** (draw when needed, or ahead of time):
 

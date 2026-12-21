@@ -21,6 +21,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { site } from "@/config/site";
 import { CATEGORY_LABELS, REGION_LABELS, formatDate, getAllFilms, getFilm, getRelatedFilms } from "@/lib/films";
 import { thumbnailUrl, toIsoDuration, watchUrl } from "@/lib/youtube";
+import { illustration } from "@/lib/illustrations";
 
 export function generateStaticParams() {
   return getAllFilms().map((f) => ({ slug: f.slug }));
@@ -190,7 +191,7 @@ export default async function FilmPage({ params }: PageProps<"/films/[slug]">) {
                 <circle cx="30" cy="14" r="3.2" fill="currentColor" />
               </svg>
               {/* eslint-disable-next-line @next/next/no-img-element -- decorative */}
-              <img src={`/illustrations/${film.map.landmark}.svg`} alt="" className="mx-auto h-24 w-auto" />
+              <img src={illustration(film.map.landmark)} alt="" className="mx-auto -mt-2 -mb-3 aspect-square w-full max-w-64" />
               <dl className="mt-5 text-sm">
                 {[
                   ["Where", film.location.full],

@@ -21,6 +21,7 @@ import { ArrowIcon } from "@/components/ui/icons";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { site } from "@/config/site";
 import { getAllFilms, getFeaturedFilm, getJourneyOrder } from "@/lib/films";
+import { illustration } from "@/lib/illustrations";
 
 const TILTS = [-1.5, 1, -0.5];
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
@@ -137,9 +138,9 @@ export default function HomePage() {
             {/* faint trails inside the card too */}
             <div aria-hidden className="absolute inset-0 bg-[url('/textures/trails.svg')] bg-size-[900px_auto] opacity-40 invert" />
             {/* eslint-disable-next-line @next/next/no-img-element -- decorative */}
-            <img src="/illustrations/tent.svg" alt="" className="flicker absolute -bottom-2 -left-2 w-28 opacity-90 sm:w-36" />
+            <img src={illustration("tent")} alt="" className="flicker absolute -bottom-2 -left-2 w-28 opacity-90 sm:w-36" />
             {/* eslint-disable-next-line @next/next/no-img-element -- decorative */}
-            <img src="/illustrations/peak.svg" alt="" className="absolute -bottom-2 -right-2 w-28 animate-bob opacity-90 sm:w-36" />
+            <img src={illustration("peak")} alt="" className="absolute -bottom-2 -right-2 w-28 animate-bob opacity-90 sm:w-36" />
             <p data-reveal="write" className="relative font-hand text-2xl text-campfire"><span className="write">Join the journey</span></p>
             <h2 id="subscribe-heading" data-reveal style={d(120)} className="relative mx-auto max-w-2xl font-display text-3xl font-extrabold tracking-tight sm:text-5xl">
               Never miss the next trip

@@ -1,3 +1,4 @@
+import { illustration } from "@/lib/illustrations";
 /**
  * A small illustration "pinned" on the map-paper background, gently floating.
  * Files live in /public/illustrations (swap for final art).
@@ -7,7 +8,7 @@ export function Doodle({ name, className = "", spin = false }: { name: string; c
   return (
     // eslint-disable-next-line @next/next/no-img-element -- decorative SVG
     <img
-      src={`/illustrations/${name}.svg`}
+      src={illustration(name)}
       alt=""
       aria-hidden
       data-reveal="zoom"

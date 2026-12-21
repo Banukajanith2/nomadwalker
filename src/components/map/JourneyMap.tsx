@@ -20,6 +20,7 @@ import { RevealOnView } from "@/components/ui/RevealOnView";
 import { formatDate } from "@/lib/films";
 import { MAP_H, MAP_W, TOWNS, hillsPath, islandPath, project, smoothOpenPath } from "@/lib/geo";
 import type { Film } from "@/lib/types";
+import { illustration } from "@/lib/illustrations";
 
 /** Decorative pieces in map units: [file, x, y, width, animation class]. */
 const DECOR: [string, number, number, number, string][] = [
@@ -101,7 +102,7 @@ export function JourneyMap({ films, heading }: { films: Film[]; heading?: React.
 
           {/* Decorations */}
           {DECOR.map(([file, x, y, w, anim], i) => (
-            <image key={i} href={`/illustrations/${file}.svg`} x={x} y={y} width={w} height={w} preserveAspectRatio="xMidYMid meet" className={anim} />
+            <image key={i} href={illustration(file)} x={x} y={y} width={w} height={w} preserveAspectRatio="xMidYMid meet" className={anim} />
           ))}
 
           {/* Compass: the needle swings into place when the map appears */}
@@ -173,7 +174,7 @@ export function JourneyMap({ films, heading }: { films: Film[]; heading?: React.
               >
                 <span className="grid size-9 shrink-0 place-items-center rounded-full bg-campfire font-extrabold text-night transition group-hover:rotate-12">{s.n}</span>
                 {/* eslint-disable-next-line @next/next/no-img-element -- small decorative SVG */}
-                <img src={`/illustrations/${s.film.map.landmark}.svg`} alt="" className="size-12 shrink-0 transition duration-300 group-hover:-translate-y-1 group-hover:scale-110" />
+                <img src={illustration(s.film.map.landmark)} alt="" className="size-12 shrink-0 transition duration-300 group-hover:-translate-y-1 group-hover:scale-110" />
                 <span className="min-w-0">
                   <span className="block text-xs font-bold uppercase tracking-wider text-white/70">
                     {s.film.location.name} · {formatDate(s.film.published)}

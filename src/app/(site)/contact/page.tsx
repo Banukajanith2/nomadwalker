@@ -65,7 +65,7 @@ export default function ContactPage() {
                   <div className="p-1.5">
                   <div className="relative flex aspect-[4/5] flex-col items-center justify-end overflow-hidden bg-linear-to-b from-[#8fd0ea] to-ocean pb-2">
                     {/* eslint-disable-next-line @next/next/no-img-element -- decorative */}
-                    <img src="/illustrations/tent.svg" alt="" className="w-[70%]" />
+                    <img src="/illustrations/icons/tent.svg" alt="" className="w-[70%]" />
                     <span className="mt-1 font-display text-[10px] font-extrabold tracking-[0.2em] text-white">SRI LANKA</span>
                   </div>
                   </div>
