@@ -112,13 +112,17 @@ export default function StorePage() {
           ))}
         </ul>
 
-        <div className="calm mx-auto mb-24 mt-24 max-w-xl text-center">
+        <div className="mb-24 mt-24 flex justify-center lg:items-center lg:justify-start lg:gap-32">
+        {/* eslint-disable-next-line @next/next/no-img-element -- decorative painting */}
+        <img src="/people/couple3.webp" alt="" aria-hidden data-reveal="pin" className="hidden h-[340px] w-auto max-w-none shrink-0 lg:block" />
+        <div className="calm w-full max-w-xl text-center">
           <p className="font-hand text-3xl text-campfire-deep">Want first pick?</p>
           <h2 className="mt-1 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">Get on the list</h2>
           <p className="mt-4 text-lg leading-relaxed text-ink/80">
             The first batches will be small. Leave your email and I&apos;ll tell you before anyone else when they&apos;re ready.
           </p>
           <WaitlistForm />
+        </div>
         </div>
       </section>
     </div>

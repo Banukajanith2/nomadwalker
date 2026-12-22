@@ -83,11 +83,15 @@ export default function AboutPage() {
           <p lang="si" className="mt-5 border-l-2 border-campfire/50 pl-4 text-muted">
             {site.taglineSi}
           </p>
-          <p className="mt-8 font-hand text-2xl leading-snug text-ink/80">
-            See you on the trail,
-            <br />
-            <span className="text-3xl text-ink">{site.name}</span>
-          </p>
+          <div className="relative mt-6 flex items-center justify-between gap-4 sm:mb-10">
+            <p className="font-hand text-2xl leading-snug text-ink/80">
+              See you on the trail,
+              <br />
+              <span className="text-3xl text-ink">{site.name}</span>
+            </p>
+            {/* eslint-disable-next-line @next/next/no-img-element -- decorative painting */}
+            <img src="/people/couple2.webp" alt="" className="hero-fade h-48 w-auto max-w-none shrink-0 [animation-delay:.5s] sm:absolute sm:-bottom-[7.5rem] sm:right-14 sm:h-64" />
+          </div>
         </div>
       </section>
 
@@ -116,17 +120,21 @@ export default function AboutPage() {
       {/* Why the hill country: sticky note beside a taped print           */}
       {/* ---------------------------------------------------------------- */}
       <section aria-labelledby="hills-heading" className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6">
-        <Doodle name="compass" className="-right-2 top-10 hidden w-20 lg:block" spin />
+        <Doodle name="compass" className="right-10 top-10 hidden w-20 lg:block" />
         <SectionHeading id="hills-heading" kicker="Where I end up most" title="Why the hill country" />
-        <div className="mt-10 grid items-center gap-12 md:grid-cols-2 md:gap-14">
-          <div className="sticky-note relative -rotate-[0.8deg] p-7 pt-9 sm:p-10 sm:pt-11" data-reveal>
+        <div className="mt-10 grid items-center gap-12 md:grid-cols-2 md:items-start md:gap-14">
+          <div>
+          <div className="sticky-note relative -rotate-[0.8deg] p-7 pt-9 sm:p-10 sm:pt-11 md:px-8 md:pb-7 md:pt-9" data-reveal>
             <span aria-hidden className="tape tape-leaf -top-3 left-1/2 -translate-x-1/2 -rotate-3" />
             <p className="font-hand text-3xl text-forest sm:text-4xl">What keeps me going back</p>
-            <ul className="mt-5 list-disc space-y-3 pl-6 text-lg marker:text-forest">
+            <ul className="mt-5 list-disc space-y-3 pl-6 text-lg marker:text-forest md:mt-4 md:space-y-2 md:text-base">
               {about.whyHills.map((line) => (
                 <li key={line}>{line}</li>
               ))}
             </ul>
+          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element -- decorative painting */}
+          <img src="/people/couple5.webp" alt="" aria-hidden data-reveal="pin" className="mx-auto mt-10 hidden h-[280px] w-auto max-w-none md:-mb-[92px] md:block" />
           </div>
           <figure data-reveal="right" className="relative rotate-[1.5deg] bg-white p-2.5 pb-12 shadow-[0_18px_40px_-18px_rgba(12,54,70,.55)] sm:p-3 sm:pb-14">
             <span aria-hidden className="tape tape-ocean -top-4 left-1/2 -translate-x-1/2 rotate-[8deg]" />
@@ -149,7 +157,7 @@ export default function AboutPage() {
       {/* ---------------------------------------------------------------- */}
       {/* How a trip goes: six stops on a dotted route                     */}
       {/* ---------------------------------------------------------------- */}
-      <section aria-labelledby="trip-heading" className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+      <section aria-labelledby="trip-heading" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:pt-[57px]">
         <SectionHeading id="trip-heading" kicker="Most of my films go like this" title="A typical trip" />
         <ol className="relative mt-12 flex flex-wrap justify-center gap-y-10">
           {/* The dotted trail joining the stops (one row on desktop). Flex-wrap + centring keeps an odd last stop centred on phones. */}
@@ -182,14 +190,16 @@ export default function AboutPage() {
       {/* Kit: a packing list on lined paper                               */}
       {/* ---------------------------------------------------------------- */}
       <section aria-labelledby="gear-heading" className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-        <div className="grid items-start gap-10 md:grid-cols-[2fr_3fr] md:gap-14">
+        <div className="grid items-start gap-10 md:grid-cols-[2fr_3fr] md:gap-14 lg:grid-cols-[2fr_1.2fr_2.6fr] lg:gap-8">
           <div>
             <SectionHeading id="gear-heading" kicker="In my pack" title="What I film with" />
             <p data-reveal className="calm mt-4 max-w-sm text-lg leading-relaxed text-muted">
               Everything is shot in 4K and colour graded by me. A full list of my camping gear is coming soon.
             </p>
           </div>
-          <div data-reveal="right" className="paper stitched relative min-w-0 rotate-[0.6deg] rounded-xl px-5 pb-6 pt-5">
+          {/* eslint-disable-next-line @next/next/no-img-element -- decorative painting */}
+          <img src="/people/hike4.webp" alt="" data-reveal="pin" className="-mt-2 h-52 w-auto max-w-none sm:h-60 md:col-start-1 md:row-start-2 lg:col-start-2 lg:row-start-1 lg:mx-auto lg:mt-0 lg:h-72 lg:self-center" />
+          <div data-reveal="right" className="paper stitched relative min-w-0 md:col-start-2 md:row-start-1 md:row-span-2 lg:col-start-3 lg:row-span-1 rotate-[0.6deg] rounded-xl px-5 pb-6 pt-5">
             <span aria-hidden className="tape tape-yellow -top-3 left-1/2 z-10 -translate-x-1/2 rotate-2" />
             <p className="pl-[2.6rem] font-hand text-2xl text-campfire-deep">packing list</p>
             <ul className="lined -mx-3 mt-2" style={{ "--line": "3.5rem" } as React.CSSProperties}>
@@ -216,7 +226,10 @@ export default function AboutPage() {
       {/* ---------------------------------------------------------------- */}
       {/* Sign-off                                                         */}
       {/* ---------------------------------------------------------------- */}
-      <section className="mx-auto max-w-6xl px-4 pb-24 pt-10 text-center sm:px-6">
+      <section className="mx-auto flex max-w-6xl flex-col items-center px-4 pb-24 pt-10 text-center sm:px-6 md:pt-[84px] lg:flex-row lg:items-start lg:justify-center lg:gap-20">
+        {/* eslint-disable-next-line @next/next/no-img-element -- decorative painting */}
+        <img src="/people/couple4.webp" alt="" data-reveal="pin" className="mb-6 h-48 w-auto max-w-none shrink-0 sm:h-56 lg:mb-0 lg:mt-4 lg:h-64" />
+        <div className="min-w-0">
         <SectionHeading kicker="Pack light" title="Come along on the next one" />
         <div data-reveal className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <SubscribeButton variant="ticket" className="px-1 text-base" />
@@ -230,6 +243,7 @@ export default function AboutPage() {
             Write to me
           </Link>
         </p>
+        </div>
       </section>
     </div>
   );

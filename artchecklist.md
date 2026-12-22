@@ -106,6 +106,8 @@ Small drawings "pinned" on the map-paper background between sections, floating g
 
 ## 4. The Nomad Walker character
 
+> **Delivered 2026-12-22 as watercolour paintings of me and my girlfriend (originals in assets/art/people/, web copies in public/people/): waving = couple2, walking = hike3, looking = hike2, filming = hike4, plus couple1, couple3, couple4, couple5, couple7, hike1 and bike1. Still missing: sitting by a campfire (for empty states).**
+
 The brand is **one wanderer**, so a recurring character gives the site personality. Folder: `public/illustrations/character/`. **Size:** 1000×1000 px PNG or SVG.
 
 | ✓ | File | Pose | Where it goes |

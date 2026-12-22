@@ -5,7 +5,7 @@ export function NotFoundContent() {
   return (
     <div className="calm mx-auto max-w-xl px-4 py-24 text-center">
       {/* eslint-disable-next-line @next/next/no-img-element -- decorative */}
-      <img src="/illustrations/compass.svg" alt="" className="mx-auto h-24 w-auto" />
+      <img src="/people/hike2.webp" alt="" className="mx-auto h-52 w-auto sm:h-60" />
       <p className="mt-6 font-hand text-2xl text-campfire-deep">Lost in the mist?</p>
       <h1 className="font-display text-5xl font-extrabold tracking-tight">Trail not found</h1>
       <p className="mt-4 text-lg text-muted">This page wandered off the map. Let&apos;s get you back on the route.</p>

@@ -105,11 +105,6 @@ export function JourneyMap({ films, heading }: { films: Film[]; heading?: React.
             <image key={i} href={illustration(file)} x={x} y={y} width={w} height={w} preserveAspectRatio="xMidYMid meet" className={anim} />
           ))}
 
-          {/* Compass: the needle swings into place when the map appears */}
-          <g transform="translate(496 12)">
-            <image href="/illustrations/compass.svg" width="92" height="92" className="map-compass" />
-          </g>
-
           {/* Handwritten sea labels */}
           <g className="font-hand" fill="#ffffff" opacity=".9">
             <text x="470" y="170" fontSize="28" textAnchor="middle">Bay of Bengal</text>

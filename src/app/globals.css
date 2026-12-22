@@ -347,6 +347,17 @@ body:has([data-admin]) {
 /* ------------------------------------------------------------------ */
 /* Misc                                                                */
 /* ------------------------------------------------------------------ */
+/* People paintings with no ground painted under them (only couple4 so far):
+   a soft shadow under their feet, so they stand on the page instead of
+   floating. The others already have painted ground; a shadow under that
+   made the ground itself look like it floats. Painted behind the transparent
+   picture (as its background), so it only shows around the feet. */
+img[src="/people/couple4.webp"] {
+  background: radial-gradient(closest-side, rgb(70 50 25 / 0.32), rgb(70 50 25 / 0.12) 60%, transparent) no-repeat;
+  background-size: 78% 7%;
+  background-position: 50% 100%;
+}
+
 /* Places strip: slow endless drift, pauses on hover/focus. */
 .marquee {
   animation: marquee var(--marquee-duration, 60s) linear infinite;
@@ -385,9 +396,9 @@ body:has([data-admin]) {
   animation: fade-up 0.7s var(--ease-out) both;
 }
 /* Scroll-drawn route behind the home page (ScrollRoute.tsx sets --progress). */
+/* Hidden until ScrollRoute sets the real dash (in px) from JS. */
 .scroll-route-mask {
-  stroke-dasharray: 1;
-  stroke-dashoffset: calc(1 - var(--progress, 0));
+  stroke-dasharray: 0 100000;
 }
 
 

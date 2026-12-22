@@ -47,11 +47,15 @@ export default function ContactPage() {
                 <path d="M5 12h14M13 6l6 6-6 6" />
               </svg>
             </a>
-            <p className="mt-10 font-hand text-2xl leading-snug text-ink/80 md:mt-auto md:pt-10">
-              See you on the trail,
-              <br />
-              <span className="text-3xl text-ink">{site.name}</span>
-            </p>
+            <div className="mt-10 flex items-end justify-between gap-4 md:mt-auto md:pt-10">
+              <p className="font-hand text-2xl leading-snug text-ink/80">
+                See you on the trail,
+                <br />
+                <span className="text-3xl text-ink">{site.name}</span>
+              </p>
+              {/* eslint-disable-next-line @next/next/no-img-element -- decorative painting */}
+              <img src="/people/couple6.webp" alt="" className="-mb-2 h-48 w-auto max-w-none shrink-0 sm:h-60" />
+            </div>
           </div>
 
           {/* Right: stamp, postmark and address */}

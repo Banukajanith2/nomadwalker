@@ -79,6 +79,8 @@ export function FilmGrid({ films, categories, regions }: Props) {
       ) : (
         <div className="sticky-note relative mx-auto mt-12 max-w-md -rotate-1 p-8 text-center">
           <span aria-hidden className="tape tape-leaf -top-3 left-1/2 -translate-x-1/2 -rotate-3" />
+          {/* eslint-disable-next-line @next/next/no-img-element -- decorative painting */}
+          <img src="/people/bike1.webp" alt="" className="mx-auto mb-3 h-32 w-auto" />
           <p className="font-hand text-3xl font-bold text-forest">No films here yet</p>
           <p className="mt-1 text-ink/75">Try another filter. New trips are on the way.</p>
           <button

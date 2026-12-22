@@ -27,13 +27,6 @@ export function SiteFooter() {
               <Image src={site.logo.fullTight} alt={`${site.name} logo`} width={120} height={116} className="h-16 w-auto" />
               <p className="mt-5 max-w-sm leading-relaxed text-white/75">{site.description}</p>
               <p lang="si" className="mt-2 text-white/60">{site.taglineSi}</p>
-              <div data-reveal="ride" className="mt-6">
-                {/* The span rides in; the image bobs (both use transform, so they need separate elements). */}
-                <span className="inline-block">
-                  {/* eslint-disable-next-line @next/next/no-img-element -- decorative SVG */}
-                  <img src="/illustrations/motorbike.svg" alt="" className="h-12 w-auto animate-bob opacity-80 brightness-0 invert" />
-                </span>
-              </div>
             </div>
 
             {/* Socials + email */}

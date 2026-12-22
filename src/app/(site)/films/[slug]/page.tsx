@@ -159,7 +159,7 @@ export default async function FilmPage({ params }: PageProps<"/films/[slug]">) {
             <span aria-hidden className="tape tape-leaf -top-3 left-1/2 -translate-x-1/2 -rotate-3" />
             <h3 className="flex items-center gap-3 font-hand text-4xl font-bold text-forest sm:text-5xl">
               {/* eslint-disable-next-line @next/next/no-img-element -- decorative */}
-              <img src="/illustrations/compass.svg" alt="" className="size-10 sm:size-12" />
+              <img src={illustration("compass")} alt="" className="size-10 sm:size-12" />
               Field notes
             </h3>
             {film.tips.length > 0 ? (

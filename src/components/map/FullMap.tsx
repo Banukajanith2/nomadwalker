@@ -668,8 +668,14 @@ function TripPanel({
 
       {/* Directions (kept mounted, so a planned route survives switching tabs) */}
       <div role="tabpanel" id="panel-route" aria-labelledby="panel-tab-route" hidden={tab !== "route"}>
-        <p className="font-hand text-xl leading-tight text-campfire-deep">{trip.placeFull}</p>
-        <h3 className="mt-1 font-display text-xl font-extrabold leading-tight">Getting to {trip.place}</h3>
+        <div className="flex items-end justify-between gap-3">
+          <div className="min-w-0">
+            <p className="font-hand text-xl leading-tight text-campfire-deep">{trip.placeFull}</p>
+            <h3 className="mt-1 font-display text-xl font-extrabold leading-tight">Getting to {trip.place}</h3>
+          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element -- decorative painting */}
+          <img src="/people/hike3.webp" alt="" className="h-24 w-auto shrink-0" />
+        </div>
         <label htmlFor="route-from" className="mt-3 block text-sm font-bold text-ink/80">
           Where are you starting from?
         </label>

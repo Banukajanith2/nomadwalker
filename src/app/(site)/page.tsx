@@ -35,12 +35,18 @@ export default function HomePage() {
     <>
       <Hero latest={all[0]} />
 
-      <div className="relative isolate overflow-hidden">
+      <div className="relative isolate overflow-x-clip">
         <ScrollRoute />
 
         {/* Featured film */}
-        <section aria-labelledby="featured-heading" className="relative mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-28">
-          <Doodle name="compass" className="-right-4 top-6 hidden w-20 lg:block" spin />
+        <section aria-labelledby="featured-heading" className="relative mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:pb-28 lg:pt-64">
+          <Doodle name="compass" className="right-8 top-6 hidden w-20 lg:block" />
+          <div aria-hidden data-reveal="ride" className="pointer-events-none absolute left-[13%] -top-2 hidden lg:block">
+            <span className="inline-block">
+              {/* eslint-disable-next-line @next/next/no-img-element -- decorative painting */}
+              <img src="/people/couple1.webp" alt="" className="h-56 w-auto max-w-none animate-bob" />
+            </span>
+          </div>
           <h2 id="featured-heading" className="sr-only">Featured film</h2>
           <FeaturedFilm film={featured} />
         </section>
@@ -50,12 +56,15 @@ export default function HomePage() {
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="relative">
               <SectionHeading id="latest-heading" kicker="Fresh from the trail" title="Latest films" titleSi="අලුත්ම ගමන්" />
-              {/* Palm sits to the right of the heading, clear of the text */}
-              <Doodle name="palm" className="left-full top-2 ml-4 hidden w-14 lg:block" />
+                          </div>
+                        <div className="relative">
+              {/* hike3 walks toward "All films", clear of the link */}
+              {/* eslint-disable-next-line @next/next/no-img-element -- decorative painting */}
+              <img src="/people/hike3.webp" alt="" aria-hidden data-reveal="zoom" className="pointer-events-none absolute -bottom-3 right-full mr-6 hidden h-52 w-auto max-w-none lg:block" />
+              <Link href="/films" data-reveal="left" className="group inline-flex items-center gap-2 font-bold text-ocean-deep hover:text-night">
+                All films <ArrowIcon className="size-5 transition group-hover:translate-x-1.5" />
+              </Link>
             </div>
-            <Link href="/films" data-reveal="left" className="group inline-flex items-center gap-2 font-bold text-ocean-deep hover:text-night">
-              All films <ArrowIcon className="size-5 transition group-hover:translate-x-1.5" />
-            </Link>
           </div>
           <ul className="mt-12 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
             {latest.map((film, i) => (
@@ -96,8 +105,7 @@ export default function HomePage() {
 
         {/* About teaser */}
         <section aria-labelledby="about-heading" className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 py-24 sm:px-6 md:grid-cols-[minmax(0,380px)_1fr] lg:gap-20">
-          <Doodle name="motorbike" className="bottom-6 right-6 hidden w-24 lg:block" />
-          <div data-reveal="pin" className="relative mx-auto w-full max-w-sm">
+                    <div data-reveal="pin" className="relative mx-auto w-full max-w-sm">
             <div className="relative rotate-2 bg-white p-3 pb-12 shadow-[0_20px_45px_-20px_rgba(12,54,70,.5)] transition duration-500 hover:rotate-0 hover:scale-[1.02]">
               <span aria-hidden className="absolute -top-3 left-8 h-6 w-24 -rotate-6 bg-sand/90 shadow-sm" />
               <div className="relative aspect-square overflow-hidden">
@@ -114,21 +122,28 @@ export default function HomePage() {
                 moments: cold mornings, campfire tea, the mist lifting off the peaks at sunrise. Other times it&apos;s down to Galle,
                 over to Trinco or wherever else the road goes.
               </p>
-              <p data-reveal style={d(250)}>
-                No rush, no shouting. Just long, colour-graded films that make you feel like you were there. Most trips my
-                girlfriend comes along and helps me film, and sometimes friends join too.
-              </p>
             </div>
-            <a
-              href={site.social.youtube}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-reveal
-              style={d(350)}
-              className="group mt-8 inline-flex items-center gap-2 font-bold text-ocean-deep hover:text-night"
-            >
-              Visit the channel <ArrowIcon className="size-5 transition group-hover:translate-x-1.5" />
-            </a>
+            {/* The second paragraph + link sit beside bike1 (standing by the bike), which has a column of its own; stacked on phones */}
+            <div className="mt-4 flex max-w-2xl flex-col gap-6 sm:flex-row sm:items-start lg:gap-8">
+              <div className="min-w-0 flex-1">
+                <p data-reveal style={d(250)} className="calm text-lg leading-relaxed">
+                  No rush, no shouting. Just long, colour-graded films that make you feel like you were there. Most trips my
+                  girlfriend comes along and helps me film, and sometimes friends join too.
+                </p>
+                <a
+                  href={site.social.youtube}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-reveal
+                  style={d(350)}
+                  className="group mt-8 inline-flex items-center gap-2 font-bold text-ocean-deep hover:text-night"
+                >
+                  Visit the channel <ArrowIcon className="size-5 transition group-hover:translate-x-1.5" />
+                </a>
+              </div>
+              {/* eslint-disable-next-line @next/next/no-img-element -- decorative painting */}
+              <img src="/people/bike1.webp" alt="" aria-hidden data-reveal="zoom" style={d(300)} className="pointer-events-none h-44 w-auto max-w-none shrink-0 self-center sm:mr-4 sm:h-52 sm:self-start lg:mr-8" />
+            </div>
           </div>
         </section>
 
@@ -140,7 +155,7 @@ export default function HomePage() {
             {/* eslint-disable-next-line @next/next/no-img-element -- decorative */}
             <img src={illustration("tent")} alt="" className="flicker absolute -bottom-2 -left-2 w-28 opacity-90 sm:w-36" />
             {/* eslint-disable-next-line @next/next/no-img-element -- decorative */}
-            <img src={illustration("peak")} alt="" className="absolute -bottom-2 -right-2 w-28 animate-bob opacity-90 sm:w-36" />
+            <img src="/people/hike1-sticker.webp" alt="" className="absolute -bottom-1 right-1 w-24 sm:right-3 sm:w-32" />
             <p data-reveal="write" className="relative font-hand text-2xl text-campfire"><span className="write">Join the journey</span></p>
             <h2 id="subscribe-heading" data-reveal style={d(120)} className="relative mx-auto max-w-2xl font-display text-3xl font-extrabold tracking-tight sm:text-5xl">
               Never miss the next trip
