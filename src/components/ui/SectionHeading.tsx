@@ -24,7 +24,7 @@ export function SectionHeading({ kicker, title, titleSi, light, id, className = 
         id={id}
         data-reveal
         style={{ "--d": "120ms" } as React.CSSProperties}
-        className={`font-display text-4xl font-extrabold tracking-tight sm:text-5xl ${light ? "text-white" : "text-ink"}`}
+        className={`font-display text-4xl font-extrabold tracking-tight sm:text-5xl ${light ? "text-white [text-shadow:0_2px_5px_rgba(12,54,70,.4)]" : "text-ink"}`}
       >
         {title}
       </h2>

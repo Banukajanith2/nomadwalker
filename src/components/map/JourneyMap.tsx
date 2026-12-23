@@ -165,16 +165,16 @@ export function JourneyMap({ films, heading }: { films: Film[]; heading?: React.
             <li key={s.film.slug} data-reveal="right" style={{ "--d": `${i * 90}ms` } as React.CSSProperties}>
               <Link
                 href={`/map?trip=${s.film.slug}`}
-                className="group flex items-center gap-4 rounded-2xl bg-white/10 p-3 pr-5 ring-1 ring-white/15 transition duration-300 hover:translate-x-1.5 hover:bg-white/20"
+                className="paper group flex items-center gap-4 rounded-xl p-3 pr-5 transition-[translate] duration-300 hover:translate-x-1.5"
               >
                 <span className="grid size-9 shrink-0 place-items-center rounded-full bg-campfire font-extrabold text-night transition group-hover:rotate-12">{s.n}</span>
                 {/* eslint-disable-next-line @next/next/no-img-element -- small decorative SVG */}
                 <img src={illustration(s.film.map.landmark)} alt="" className="size-12 shrink-0 transition duration-300 group-hover:-translate-y-1 group-hover:scale-110" />
                 <span className="min-w-0">
-                  <span className="block text-xs font-bold uppercase tracking-wider text-white/70">
+                  <span className="block text-[13px] font-bold uppercase tracking-wider text-muted">
                     {s.film.location.name} · {formatDate(s.film.published)}
                   </span>
-                  <span className="block font-display text-lg font-bold leading-snug text-white">{s.film.titleEn}</span>
+                  <span className="block font-display text-lg font-bold leading-snug text-ink">{s.film.titleEn}</span>
                 </span>
               </Link>
             </li>
