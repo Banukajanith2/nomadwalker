@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     type: "website",
     siteName: site.name,
     locale: "en_LK",
-    images: [{ url: "/photos/hero/highland-walker.png", width: 1672, height: 941 }],
+    images: [{ url: "/share/home.jpg", width: 1200, height: 630, alt: site.name }],
   },
   twitter: { card: "summary_large_image" },
   icons: { icon: "/brand/channel-dp-icon.png" },

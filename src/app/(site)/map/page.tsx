@@ -2,6 +2,7 @@
  * /map: every trip as a photo pin on a real map of Sri Lanka. Clicking a pin zooms in
  * on its area and opens the trip, with directions. See components/map/FullMap.tsx.
  */
+import { site } from "@/config/site";
 import type { Metadata } from "next";
 import { FullMap, type FullMapTrip } from "@/components/map/FullMap";
 import { REGION_LABELS, formatDate, getAllFilms } from "@/lib/films";
@@ -17,6 +18,13 @@ export const metadata: Metadata = {
   title: "The full map",
   description: "Every Nomad Walker trip on one map of Sri Lanka: open a place to see the film, where it is, and how to get there.",
   alternates: { canonical: "/map" },
+  // Repeats the root layout's shared fields: a page's openGraph replaces them
+  openGraph: {
+    type: "website",
+    siteName: site.name,
+    locale: "en_LK",
+    images: [{ url: "/share/map.jpg", width: 1200, height: 630, alt: "Every Nomad Walker trip on one map of Sri Lanka" }],
+  },
 };
 
 export default function MapPage() {
