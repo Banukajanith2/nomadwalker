@@ -1,17 +1,21 @@
 "use client";
 
 /**
- * One observer for the whole site: any element with a `data-reveal` attribute
- * gets data-shown="true" the first time it scrolls into view, and CSS in
- * globals.css animates it. Works with server components (no wrapper needed)
- * and picks up elements added later (route changes, film filters).
+ * One observer for the whole site, for every element with a `data-reveal` attribute.
+ *
+ * Content is visible by default (globals.css), so nothing is ever missing while a slow
+ * connection is still loading. Once the page has loaded, blocks that are still below
+ * the screen get data-shown="false" (hidden), then "true" when they scroll into view,
+ * which plays their entrance. Works with server components (no wrapper needed).
+ *
+ * Elements added later (route changes, film filters) are hidden before they are first
+ * painted, so they animate in even when they are already on screen.
  */
-import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
-export function ScrollReveal() {
-  const pathname = usePathname();
+const PENDING = "[data-reveal]:not([data-shown])";
 
+export function ScrollReveal() {
   useEffect(() => {
     const io = new IntersectionObserver(
       (entries) => {
@@ -24,17 +28,28 @@ export function ScrollReveal() {
       },
       { threshold: 0.12, rootMargin: "0px 0px -6% 0px" },
     );
-    const scan = () =>
-      document.querySelectorAll("[data-reveal]:not([data-shown])").forEach((el) => io.observe(el));
-    // Wait until the page has loaded and React is idle before marking anything:
-    // parts of the page can hydrate after this component, and React reports any
-    // data-shown it finds there as a hydration mismatch.
-    const mo = new MutationObserver(scan);
+    const hide = (el: Element) => {
+      el.setAttribute("data-shown", "false");
+      io.observe(el);
+    };
+
+    // First load: leave alone whatever the visitor can already see (or has scrolled past).
+    const firstPass = () => {
+      const below = [...document.querySelectorAll(PENDING)].map((el) => [el, el.getBoundingClientRect().top >= innerHeight] as const);
+      for (const [el, isBelow] of below) {
+        if (isBelow) hide(el);
+        else el.setAttribute("data-shown", "true");
+      }
+      mo.observe(document.body, { childList: true, subtree: true });
+    };
+    const mo = new MutationObserver(() => document.querySelectorAll(PENDING).forEach(hide));
+
+    // Wait until the page has loaded and React is idle before marking anything: parts of
+    // the page can hydrate after this component, and React reports any data-shown it
+    // finds there as a hydration mismatch.
     let idle = 0;
     const start = () => {
-      idle = window.requestIdleCallback
-        ? window.requestIdleCallback(() => (scan(), mo.observe(document.body, { childList: true, subtree: true })), { timeout: 600 })
-        : window.setTimeout(() => (scan(), mo.observe(document.body, { childList: true, subtree: true })), 200);
+      idle = window.requestIdleCallback ? window.requestIdleCallback(firstPass, { timeout: 600 }) : window.setTimeout(firstPass, 200);
     };
     if (document.readyState === "complete") start();
     else window.addEventListener("load", start, { once: true });
@@ -45,7 +60,7 @@ export function ScrollReveal() {
       io.disconnect();
       mo.disconnect();
     };
-  }, [pathname]);
+  }, []);
 
   return null;
 }

@@ -44,7 +44,7 @@ export default function HomePage() {
           <div aria-hidden data-reveal="ride" className="pointer-events-none absolute left-[13%] -top-2 hidden lg:block">
             <span className="inline-block">
               {/* eslint-disable-next-line @next/next/no-img-element -- decorative painting */}
-              <img src="/people/couple1.webp" alt="" className="h-56 w-auto max-w-none animate-bob" />
+              <img src="/people/couple1.webp" alt="" width={720} height={654} loading="lazy" className="h-56 w-auto max-w-none animate-bob" />
             </span>
           </div>
           <h2 id="featured-heading" className="sr-only">Featured film</h2>
@@ -60,7 +60,7 @@ export default function HomePage() {
                         <div className="relative">
               {/* hike3 walks toward "All films", clear of the link */}
               {/* eslint-disable-next-line @next/next/no-img-element -- decorative painting */}
-              <img src="/people/hike3.webp" alt="" aria-hidden data-reveal="zoom" className="pointer-events-none absolute -bottom-3 right-full mr-6 hidden h-52 w-auto max-w-none lg:block" />
+              <img src="/people/hike3.webp" alt="" width={510} height={720} loading="lazy" aria-hidden data-reveal="zoom" className="pointer-events-none absolute -bottom-3 right-full mr-6 hidden h-52 w-auto max-w-none lg:block" />
               <Link href="/films" data-reveal="left" className="group inline-flex items-center gap-2 font-bold text-ocean-deep hover:text-night">
                 All films <ArrowIcon className="size-5 transition group-hover:translate-x-1.5" />
               </Link>
@@ -142,7 +142,7 @@ export default function HomePage() {
                 </a>
               </div>
               {/* eslint-disable-next-line @next/next/no-img-element -- decorative painting */}
-              <img src="/people/bike1.webp" alt="" aria-hidden data-reveal="zoom" style={d(300)} className="pointer-events-none h-44 w-auto max-w-none shrink-0 self-center sm:mr-4 sm:h-52 sm:self-start lg:mr-8" />
+              <img src="/people/bike1.webp" alt="" width={720} height={621} loading="lazy" aria-hidden data-reveal="zoom" style={d(300)} className="pointer-events-none h-44 w-auto max-w-none shrink-0 self-center sm:mr-4 sm:h-52 sm:self-start lg:mr-8" />
             </div>
           </div>
         </section>
@@ -153,9 +153,9 @@ export default function HomePage() {
             {/* faint trails inside the card too */}
             <div aria-hidden className="absolute inset-0 bg-[url('/textures/trails.svg')] bg-size-[900px_auto] opacity-40 invert" />
             {/* eslint-disable-next-line @next/next/no-img-element -- decorative */}
-            <img src={illustration("tent")} alt="" className="flicker absolute -bottom-2 -left-2 w-28 opacity-90 sm:w-36" />
+            <img src={illustration("tent")} alt="" width={512} height={512} loading="lazy" className="flicker absolute -bottom-2 -left-2 w-28 opacity-90 sm:w-36" />
             {/* eslint-disable-next-line @next/next/no-img-element -- decorative */}
-            <img src="/people/hike1-sticker.webp" alt="" className="absolute -bottom-1 right-1 w-24 sm:right-3 sm:w-32" />
+            <img src="/people/hike1-sticker.webp" alt="" width={561} height={680} loading="lazy" className="absolute -bottom-1 right-1 w-24 sm:right-3 sm:w-32" />
             <p data-reveal="write" className="relative font-hand text-2xl text-campfire"><span className="write">Join the journey</span></p>
             <h2 id="subscribe-heading" data-reveal style={d(120)} className="relative mx-auto max-w-2xl font-display text-3xl font-extrabold tracking-tight sm:text-5xl">
               Never miss the next trip

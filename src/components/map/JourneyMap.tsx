@@ -169,7 +169,7 @@ export function JourneyMap({ films, heading }: { films: Film[]; heading?: React.
               >
                 <span className="grid size-9 shrink-0 place-items-center rounded-full bg-campfire font-extrabold text-night transition group-hover:rotate-12">{s.n}</span>
                 {/* eslint-disable-next-line @next/next/no-img-element -- small decorative SVG */}
-                <img src={illustration(s.film.map.landmark)} alt="" className="size-12 shrink-0 transition duration-300 group-hover:-translate-y-1 group-hover:scale-110" />
+                <img src={illustration(s.film.map.landmark)} alt="" loading="lazy" className="size-12 shrink-0 transition duration-300 group-hover:-translate-y-1 group-hover:scale-110" />
                 <span className="min-w-0">
                   <span className="block text-[13px] font-bold uppercase tracking-wider text-muted">
                     {s.film.location.name} · {formatDate(s.film.published)}

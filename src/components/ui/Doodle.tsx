@@ -10,6 +10,7 @@ export function Doodle({ name, className = "", spin = false }: { name: string; c
     <img
       src={illustration(name)}
       alt=""
+      loading="lazy"
       aria-hidden
       data-reveal="zoom"
       className={`pointer-events-none absolute -z-10 opacity-80 ${className}`}

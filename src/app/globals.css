@@ -134,52 +134,54 @@ body:has([data-admin]) {
 /* ------------------------------------------------------------------ */
 /* Scroll reveals                                                      */
 /* Add data-reveal="up|left|right|zoom|pin|ride" to any element.       */
-/* ScrollReveal.tsx sets data-shown="true" when it enters the screen.  */
+/* Everything is visible by default, so a slow connection never shows  */
+/* an empty page. ScrollReveal.tsx sets data-shown="false" (hidden) on */
+/* blocks still below the screen, then "true" when they scroll in.     */
 /* Optional stagger: style={{ "--d": "120ms" }}.                       */
 /* ------------------------------------------------------------------ */
 :root {
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
-[data-reveal] {
-  opacity: 0;
-  transform: translate3d(0, 32px, 0);
+/* The transition is only on "true": hiding is instant, revealing is animated. */
+[data-reveal][data-shown="true"] {
   transition:
     opacity 0.9s var(--ease-out),
     transform 1s var(--ease-out);
   transition-delay: var(--d, 0ms);
 }
-[data-reveal="left"] { transform: translate3d(-48px, 0, 0); }
-[data-reveal="right"] { transform: translate3d(48px, 0, 0); }
-[data-reveal="zoom"] { transform: scale(0.92); }
+[data-reveal][data-shown="false"] {
+  opacity: 0;
+  transform: translate3d(0, 32px, 0);
+}
+[data-reveal="left"][data-shown="false"] { transform: translate3d(-48px, 0, 0); }
+[data-reveal="right"][data-shown="false"] { transform: translate3d(48px, 0, 0); }
+[data-reveal="zoom"][data-shown="false"] { transform: scale(0.92); }
 /* Postcards dropped onto the map: fall in tilted, then settle with a little bounce. */
-[data-reveal="pin"] {
+[data-reveal="pin"][data-shown="false"] {
   transform: translate3d(0, -36px, 0) rotate(-7deg) scale(1.05);
+}
+[data-reveal="pin"][data-shown="true"] {
   transition-timing-function: ease-out, var(--ease-spring);
   transition-duration: 0.6s, 0.9s;
 }
 /* The footer motorbike rides in from the left. The observed wrapper stays in place
    (an element moved fully off-screen never counts as intersecting); only its child moves. */
-[data-reveal="ride"] {
+[data-reveal="ride"][data-shown="false"] {
   opacity: 1;
   transform: none;
 }
-[data-reveal="ride"] > * {
+[data-reveal="ride"][data-shown="false"] > * {
   transform: translate3d(-60vw, 0, 0);
-  transition: transform 2.2s var(--ease-out);
 }
 [data-reveal="ride"][data-shown="true"] > * {
-  transform: none;
-}
-[data-reveal][data-shown="true"] {
-  opacity: 1;
-  transform: none;
+  transition: transform 2.2s var(--ease-out);
 }
 
 /* Handwritten kicker lines "write" themselves left to right. */
 /* The observed element itself stays unmasked (a fully masked or clipped element never
    counts as "intersecting"); only the inner <span class="write"> is masked. */
-[data-reveal="write"] {
+[data-reveal="write"][data-shown="false"] {
   opacity: 1;
   transform: none;
 }
@@ -192,16 +194,18 @@ body:has([data-admin]) {
   mask-image: linear-gradient(90deg, #000 45%, transparent 55%);
   -webkit-mask-size: 250% 100%;
   mask-size: 250% 100%;
-  -webkit-mask-position: 100% 0;
-  mask-position: 100% 0;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  transition: mask-position 1.4s var(--ease-out), -webkit-mask-position 1.4s var(--ease-out);
-  transition-delay: var(--d, 0ms);
-}
-[data-reveal="write"][data-shown="true"] > .write {
   -webkit-mask-position: 0 0;
   mask-position: 0 0;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+[data-reveal="write"][data-shown="false"] > .write {
+  -webkit-mask-position: 100% 0;
+  mask-position: 100% 0;
+}
+[data-reveal="write"][data-shown="true"] > .write {
+  transition: mask-position 1.4s var(--ease-out), -webkit-mask-position 1.4s var(--ease-out);
+  transition-delay: var(--d, 0ms);
 }
 
 /* ------------------------------------------------------------------ */

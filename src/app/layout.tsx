@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     images: [{ url: "/photos/hero/highland-walker.png", width: 1672, height: 941 }],
   },
   twitter: { card: "summary_large_image" },
-  icons: { icon: "/brand/channel-dp.png" },
+  icons: { icon: "/brand/channel-dp-icon.png" },
 };
 
 export const viewport: Viewport = {
