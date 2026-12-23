@@ -25,9 +25,19 @@ export function TripMiniMap({ film, others }: { film: Film; others: Film[] }) {
   const colombo = project(COLOMBO.lat, COLOMBO.lon);
   // Keep the label inside the map: put it on the side with more room.
   const labelLeft = here.x > MAP_W * 0.45;
+  // A long name that would run off the card goes under the pin instead, nudged to stay inside.
+  const nameWidth = film.location.name.length * 32; // about 0.45em a letter at 72px
+  const fits = labelLeft ? here.x - 40 - nameWidth >= -20 : here.x + 40 + nameWidth <= MAP_W + 20;
+  const label = fits
+    ? { x: here.x + (labelLeft ? -40 : 40), y: here.y, anchor: labelLeft ? ("end" as const) : ("start" as const) }
+    : {
+        x: Math.min(Math.max(here.x, nameWidth / 2 - 10), MAP_W + 10 - nameWidth / 2),
+        y: here.y + 76,
+        anchor: "middle" as const,
+      };
 
   return (
-    <div data-reveal="pin" style={{ "--d": "150ms", "--tilt": "-1.2deg" } as React.CSSProperties} className="mt-12 pt-3">
+    <div data-reveal="pin" style={{ "--d": "150ms", "--tilt": "-1.2deg" } as React.CSSProperties} className="pt-3 lg:mt-12">
       <div className="print-tilt paper stitched relative flex items-center gap-5 rounded-2xl p-4 sm:gap-8 sm:p-6">
         <span aria-hidden className="tape tape-ocean -top-4 left-1/2 -translate-x-1/2 rotate-[8deg]" />
 
@@ -54,9 +64,9 @@ export function TripMiniMap({ film, others }: { film: Film; others: Film[] }) {
           {/* This trip: a ping, the pin and its label */}
           <circle cx={here.x} cy={here.y} r="26" fill="var(--color-campfire)" className="mini-ping" />
           <circle cx={here.x} cy={here.y} r="22" fill="var(--color-campfire)" stroke="#fff" strokeWidth="7" />
-          <g transform={`translate(${here.x + (labelLeft ? -40 : 40)} ${here.y})`}>
+          <g transform={`translate(${label.x} ${label.y})`}>
             <text
-              textAnchor={labelLeft ? "end" : "start"}
+              textAnchor={label.anchor}
               dominantBaseline="middle"
               className="font-hand"
               fontSize="72"

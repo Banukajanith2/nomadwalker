@@ -32,6 +32,7 @@ export const REGION_LABELS: Record<Region, string> = {
 
 export const LANDMARK_LABELS: Record<Landmark, string> = {
   peak: "Mountain peak",
+  sripada: "Sri Pada",
   tent: "Tent",
   waterfall: "Waterfall",
   tea: "Tea hills",

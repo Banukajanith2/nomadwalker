@@ -34,7 +34,7 @@ export type Region =
 
 
 /** The landmark illustration drawn on the map for a film. Files live in /public/illustrations. */
-export type Landmark = "peak" | "tent" | "waterfall" | "tea" | "lake" | "palm" | "wave" | "boat";
+export type Landmark = "peak" | "sripada" | "tent" | "waterfall" | "tea" | "lake" | "palm" | "wave" | "boat";
 
 export interface Chapter {
   /** Timestamp as shown on YouTube, e.g. "12:05" or "1:02:10". */

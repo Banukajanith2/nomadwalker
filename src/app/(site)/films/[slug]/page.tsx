@@ -21,7 +21,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { site } from "@/config/site";
 import { CATEGORY_LABELS, REGION_LABELS, formatDate, getAllFilms, getFilm, getRelatedFilms } from "@/lib/films";
 import { thumbnailUrl, toIsoDuration, watchUrl } from "@/lib/youtube";
-import { illustration } from "@/lib/illustrations";
+import { illustration, snugMargins } from "@/lib/illustrations";
 
 export function generateStaticParams() {
   return getAllFilms().map((f) => ({ slug: f.slug }));
@@ -121,9 +121,13 @@ export default async function FilmPage({ params }: PageProps<"/films/[slug]">) {
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
         <FilmWatch film={film} />
 
+        {/* Phones and tablets: the trip's painting opens the story (on desktop it's on the luggage tag) */}
+        {/* eslint-disable-next-line @next/next/no-img-element -- decorative */}
+        <img src={illustration(film.map.landmark)} alt="" width={512} height={512} loading="lazy" data-reveal="zoom" style={snugMargins(film.map.landmark, 256, 40, 14)} className="mx-auto aspect-square w-full max-w-64 lg:hidden" />
+
         {/* The story zig-zags with the two main photos:
             text | photo 1, then photo 2 | more text (on phones: text, photo, text, photo). */}
-        <div className="mt-[100px] grid items-start gap-x-14 gap-y-10 lg:grid-cols-[1fr_440px] xl:grid-cols-[1fr_480px]">
+        <div className="grid items-start lg:mt-[100px] gap-x-14 gap-y-10 lg:grid-cols-[1fr_440px] xl:grid-cols-[1fr_480px]">
           <div>
             <SectionHeading kicker="The story" title="About this trip" />
             <div data-reveal className="calm mt-5 max-w-2xl space-y-4 text-lg leading-relaxed">
@@ -151,9 +155,8 @@ export default async function FilmPage({ params }: PageProps<"/films/[slug]">) {
           <TripPrint film={film} index={1} tilt="-2.5deg" tapeSide="left" className="mx-auto w-full max-w-xl lg:mt-6" />
         </div>
 
-        {/* Field notes, with the trip's luggage tag beside them */}
-        <div className="mt-20 grid items-start gap-14 lg:grid-cols-[1fr_320px]">
-          <div>
+        {/* Field notes, then "you are here". Desktop only: the trip's luggage tag in its own column beside them. */}
+        <div className="mt-20 grid items-start gap-14 lg:grid-cols-[1fr_320px] lg:grid-rows-[auto_1fr] lg:gap-y-0">
           {/* Field notes on a taped sticky note */}
           <section data-reveal className="sticky-note relative -rotate-[0.6deg] p-7 pt-9 sm:p-10 sm:pt-11">
             <span aria-hidden className="tape tape-leaf -top-3 left-1/2 -translate-x-1/2 -rotate-3" />
@@ -171,12 +174,8 @@ export default async function FilmPage({ params }: PageProps<"/films/[slug]">) {
             )}
           </section>
 
-          {/* "You are here": where this trip is on the island */}
-          <TripMiniMap film={film} others={all.filter((f) => f.slug !== film.slug)} />
-          </div>
-
           {/* Location as a luggage tag tied on with twine */}
-          <aside data-reveal="right" aria-label="Trip details" className="relative h-fit pt-10 lg:mt-2">
+          <aside data-reveal="right" aria-label="Trip details" className="relative hidden h-fit pt-10 lg:col-start-2 lg:block lg:row-span-2 lg:row-start-1 lg:mt-2">
             <div className="paper stitched rotate-1 rounded-2xl px-6 pb-6 pt-9">
               <span aria-hidden className="absolute left-1/2 top-3.5 size-4 -translate-x-1/2 rounded-full bg-paper shadow-[inset_0_1px_2px_rgba(12,54,70,.35)] ring-2 ring-[#b98a4e]/60" />
               {/* Twine: two strands come up out of the punched hole and meet in a knot. Inside the
@@ -191,7 +190,7 @@ export default async function FilmPage({ params }: PageProps<"/films/[slug]">) {
                 <circle cx="30" cy="14" r="3.2" fill="currentColor" />
               </svg>
               {/* eslint-disable-next-line @next/next/no-img-element -- decorative */}
-              <img src={illustration(film.map.landmark)} alt="" className="mx-auto -mt-2 -mb-3 aspect-square w-full max-w-64" />
+              <img src={illustration(film.map.landmark)} alt="" loading="lazy" className="mx-auto -mt-2 -mb-3 aspect-square w-full max-w-64" />
               <dl className="mt-5 text-sm">
                 {[
                   ["Where", film.location.full],
@@ -222,6 +221,9 @@ export default async function FilmPage({ params }: PageProps<"/films/[slug]">) {
               </a>
             </div>
           </aside>
+
+          {/* "You are here": where this trip is on the island */}
+          <TripMiniMap film={film} others={all.filter((f) => f.slug !== film.slug)} />
         </div>
       </div>
 
