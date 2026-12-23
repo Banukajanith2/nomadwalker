@@ -9,6 +9,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { FilmCard } from "@/components/film/FilmCard";
+import { CardGrass } from "@/components/home/CardGrass";
 import { FeaturedFilm } from "@/components/home/FeaturedFilm";
 import { Hero } from "@/components/home/Hero";
 import { LocationStrip } from "@/components/home/LocationStrip";
@@ -21,7 +22,6 @@ import { ArrowIcon } from "@/components/ui/icons";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { site } from "@/config/site";
 import { getAllFilms, getFeaturedFilm, getJourneyOrder } from "@/lib/films";
-import { illustration } from "@/lib/illustrations";
 
 const TILTS = [-1.5, 1, -0.5];
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
@@ -150,12 +150,11 @@ export default function HomePage() {
         {/* Subscribe */}
         <section aria-labelledby="subscribe-heading" className="px-4 pb-24 sm:px-6">
           <div data-reveal="zoom" className="relative mx-auto max-w-5xl overflow-hidden rounded-3xl bg-forest px-6 py-14 text-center text-white sm:px-12">
-            {/* faint trails inside the card too */}
+            {/* a few tufts of grass, never behind the words, and faint trails */}
+            <CardGrass />
             <div aria-hidden className="absolute inset-0 bg-[url('/textures/trails.svg')] bg-size-[900px_auto] opacity-40 invert" />
             {/* eslint-disable-next-line @next/next/no-img-element -- decorative */}
-            <img src={illustration("tent")} alt="" width={512} height={512} loading="lazy" className="flicker absolute -bottom-2 -left-2 w-28 opacity-90 sm:w-36" />
-            {/* eslint-disable-next-line @next/next/no-img-element -- decorative */}
-            <img src="/people/hike1-sticker.webp" alt="" width={561} height={680} loading="lazy" className="absolute -bottom-1 right-1 w-24 sm:right-3 sm:w-32" />
+            <img src="/people/hike1-sticker.webp" alt="" width={561} height={680} loading="lazy" className="absolute bottom-1 left-1 w-24 -scale-x-100 sm:bottom-3 sm:left-3 sm:w-32 lg:w-44" />
             <p data-reveal="write" className="relative font-hand text-2xl text-campfire"><span className="write">Join the journey</span></p>
             <h2 id="subscribe-heading" data-reveal style={d(120)} className="relative mx-auto max-w-2xl font-display text-3xl font-extrabold tracking-tight sm:text-5xl">
               Never miss the next trip

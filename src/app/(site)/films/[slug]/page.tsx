@@ -40,6 +40,8 @@ export async function generateMetadata({ params }: PageProps<"/films/[slug]">): 
       type: "video.other",
       title,
       description: film.summary,
+      // The film's own YouTube thumbnail, so a shared link looks like a shared video
+      images: [{ url: thumbnailUrl(film.youtubeId), width: 1280, height: 720, alt: film.titleEn }],
       videos: [{ url: watchUrl(film.youtubeId) }],
     },
   };
