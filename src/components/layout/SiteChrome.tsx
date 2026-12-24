@@ -3,6 +3,7 @@
  * and the back-to-top button. Used by the (site) layout and the 404 page, but
  * not by the Keystatic admin at /keystatic.
  */
+import { MapPatches } from "@/components/layout/MapPatches";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { BackToTop } from "@/components/motion/BackToTop";
@@ -15,6 +16,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
     <>
       <ScrollReveal />
       <SmoothScroll />
+      <MapPatches />
       <a
         href="#main"
         className="sr-only z-60 rounded bg-campfire px-4 py-2 font-bold text-night focus:not-sr-only focus:fixed focus:left-4 focus:top-4"

@@ -38,7 +38,7 @@ const OCEAN = { back: "#8fd0ea", mid: "#5bb8de", front: "var(--color-ocean)" };
 
 export function ShoreWaves({ tones = OCEAN, sand = true, className = "h-28 sm:h-32" }: Props) {
   return (
-    <div aria-hidden className={`pointer-events-none relative -mb-px overflow-hidden ${className}`}>
+    <div aria-hidden data-no-scenery className={`pointer-events-none relative -mb-px overflow-hidden ${className}`}>
       {/* Wet sand darkening towards the water */}
       {sand && <div className="absolute inset-x-0 bottom-0 h-full bg-linear-to-b from-transparent via-[#efe0bd]/60 to-[#e6d3a8]" />}
 

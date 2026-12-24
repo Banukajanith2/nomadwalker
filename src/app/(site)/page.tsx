@@ -17,8 +17,8 @@ import { Hero } from "@/components/home/Hero";
 import { LocationStrip } from "@/components/home/LocationStrip";
 import { SubscribeButton } from "@/components/layout/SiteHeader";
 import { JourneyMap } from "@/components/map/JourneyMap";
+import { PlantedPatch, Scenery } from "@/components/motion/Scenery";
 import { ScrollRoute } from "@/components/motion/ScrollRoute";
-import { Doodle } from "@/components/ui/Doodle";
 import { ShoreWaves } from "@/components/home/ShoreWaves";
 import { ArrowIcon } from "@/components/ui/icons";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -39,10 +39,15 @@ export default function HomePage() {
 
       <div className="relative isolate overflow-x-clip">
         <ScrollRoute />
+        {/* Grass and rocks: placed by hand on laptops and up (the PlantedPatch lines below), automatic on phones and tablets.
+            "right-full" / "left-full" stand in the margin beside the content, so they need a wide screen (1440px, the `margins` breakpoint). */}
+        <Scenery />
 
         {/* Featured film */}
         <section aria-labelledby="featured-heading" className="relative mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:pb-28 lg:pt-64">
-          <Doodle name="compass" className="right-8 top-6 hidden w-20 lg:block" />
+          {/* The bike's row: grass behind it, rocks ahead, on the same ground as the wheels */}
+          <PlantedPatch name="grass-clover" className="right-[calc(87%+14px)] top-[127px] w-[clamp(92px,9vw,130px)]" />
+          <PlantedPatch name="rocks-stack" className="right-[calc(50%-43vw)] top-[95px] w-32" />
           <div data-reveal="ride" className="absolute left-[13%] -top-2 hidden lg:block">
             <LivingPainting scene="ride" className="w-[246px]">
               <HeadlightBeam />
@@ -54,6 +59,8 @@ export default function HomePage() {
 
         {/* Latest films */}
         <section aria-labelledby="latest-heading" className="relative mx-auto max-w-6xl px-4 pb-12 sm:px-6">
+          <PlantedPatch name="trail-sign" className="left-[355px] -top-[29px] w-[102px]" />
+          <PlantedPatch name="rocks-low" wide flip className="right-full top-[407px] mr-[30px] w-[155px]" />
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="relative">
               <SectionHeading id="latest-heading" kicker="Fresh from the trail" title="Latest films" titleSi="අලුත්ම ගමන්" />
@@ -81,7 +88,7 @@ export default function HomePage() {
         <ShoreWaves />
 
         {/* Journey map */}
-        <section id="map" aria-label="Journey map" className="relative scroll-mt-16 overflow-hidden bg-ocean ocean-bg pb-72 pt-20 sm:pb-76 lg:pt-24">
+        <section id="map" data-no-scenery aria-label="Journey map" className="relative scroll-mt-16 overflow-hidden bg-ocean ocean-bg pb-72 pt-20 sm:pb-76 lg:pt-24">
           {/* soft light moving through the water */}
           <div aria-hidden className="absolute inset-y-0 -left-1/2 w-[200%] animate-[drift_40s_ease-in-out_infinite_alternate] bg-[radial-gradient(closest-side,rgba(255,255,255,.2),transparent)] [mask-image:linear-gradient(to_bottom,transparent,#000_240px)]" />
           <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
@@ -101,12 +108,14 @@ export default function HomePage() {
         </section>
 
         {/* Places strip */}
-        <section aria-label="Places">
+        <section data-no-scenery aria-label="Places">
           <LocationStrip films={all} />
         </section>
 
         {/* About teaser */}
         <section aria-labelledby="about-heading" className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 py-24 sm:px-6 md:grid-cols-[minmax(0,380px)_1fr] lg:gap-20">
+          <PlantedPatch name="rocks-stack" wide className="right-full top-1 mr-6 w-[119px]" />
+          <PlantedPatch name="grass-clover" wide className="-right-24 top-[515px] w-[102px]" />
                     <div data-reveal="pin" className="relative mx-auto w-full max-w-sm">
             <div className="relative rotate-2 bg-white p-3 pb-12 shadow-[0_20px_45px_-20px_rgba(12,54,70,.5)] transition duration-500 hover:rotate-0 hover:scale-[1.02]">
               <span aria-hidden className="absolute -top-3 left-8 h-6 w-24 -rotate-6 bg-sand/90 shadow-sm" />
@@ -151,8 +160,10 @@ export default function HomePage() {
         </section>
 
         {/* Subscribe */}
-        <section aria-labelledby="subscribe-heading" className="px-4 pb-24 sm:px-6">
-          <div data-reveal="zoom" className="relative mx-auto max-w-5xl overflow-hidden rounded-3xl bg-forest px-6 py-14 text-center text-white sm:px-12">
+        <section aria-labelledby="subscribe-heading" className="relative px-4 pb-24 sm:px-6">
+          <PlantedPatch name="rocks-low" wide className="left-[1.7%] top-[236px] w-[150px]" />
+          <PlantedPatch name="grass-wild" className="-right-3 top-[312px] w-[127px]" />
+          <div data-no-scenery data-reveal="zoom" className="relative mx-auto max-w-5xl overflow-hidden rounded-3xl bg-forest px-6 py-14 text-center text-white sm:px-12">
             {/* a few tufts of grass, never behind the words, and faint trails */}
             <CardGrass />
             <div aria-hidden className="absolute inset-0 bg-[url('/textures/trails.svg')] bg-size-[900px_auto] opacity-40 invert" />

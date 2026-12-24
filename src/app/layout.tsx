@@ -42,7 +42,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${display.variable} ${body.variable} ${sinhala.variable} ${hand.variable} antialiased`}
     >
-      <body className="flex min-h-dvh flex-col">
+      <body className="relative isolate flex min-h-dvh flex-col">
         {/* Without JavaScript, show everything that would normally animate in. */}
         <noscript>
           <style>{`[data-reveal],.hero-letter,.hero-fade,.map-pop,.map-island{opacity:1!important;transform:none!important;scale:1!important;filter:none!important;clip-path:none!important}[data-reveal]>.write{mask:none!important;-webkit-mask:none!important}`}</style>

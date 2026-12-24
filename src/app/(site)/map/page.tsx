@@ -70,7 +70,7 @@ export default function MapPage() {
           zigzag at the folds. --map-foot = the paper margin plus the zigzag at the bottom:
           buttons, the panel and every fit stay above it.
           The wrapper holds the washi tape on both top corners. */}
-      <div className="map-frame relative mb-12 sm:mb-20">
+      <div data-no-scenery className="map-frame relative mb-12 sm:mb-20">
         <section
           aria-label="Map of every trip"
           className="map-card relative isolate h-[100svh] min-h-[560px] [--map-foot:18px] sm:[--map-foot:31px]"

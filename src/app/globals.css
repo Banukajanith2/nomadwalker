@@ -20,6 +20,8 @@
   --color-mist: #eaf4f7;
   --color-stamp: #a63d17; /* red ink of the date stamps on film cards */
 
+  --breakpoint-margins: 90rem; /* from here the page margins have room for drawings (Scenery.tsx) */
+
   --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
   --font-si: var(--font-sinhala), var(--font-nunito), sans-serif;
@@ -88,6 +90,15 @@ body,
   .map-bg {
     background-size: 1152px auto;
   }
+}
+/* One rock or tuft of grass from the painted map (components/layout/MapPatches.tsx). */
+.map-patch {
+  background-image: url("/textures/map-patches.webp");
+  opacity: 0.72;
+  animation: map-patch-in 0.7s ease-out both;
+}
+@keyframes map-patch-in {
+  from { opacity: 0; }
 }
 /* The Keystatic admin (/keystatic) brings its own light/dark theme. */
 body:has([data-admin]) {
@@ -158,6 +169,36 @@ body:has([data-admin]) {
 [data-reveal="left"][data-shown="false"] { transform: translate3d(-48px, 0, 0); }
 [data-reveal="right"][data-shown="false"] { transform: translate3d(48px, 0, 0); }
 [data-reveal="zoom"][data-shown="false"] { transform: scale(0.92); }
+/* Scenery on the paper (Scenery.tsx): grows up from the ground, then moves in the wind. */
+[data-reveal="grow"] { transform-origin: 50% 92%; }
+[data-reveal="grow"][data-shown="false"] { transform: scale(0.4, 0.15); }
+[data-reveal="grow"][data-shown="true"] { transition-timing-function: ease-out, var(--ease-spring); }
+/* Crisp and in full colour; only the ground at the very bottom fades into the paper. */
+.scenery-patch {
+  position: absolute;
+  inset: 0;
+  mask: linear-gradient(to bottom, #000 86%, rgb(0 0 0 / 0.35)) 50% 0 / 120% 100% no-repeat;
+}
+/* A faint stain of paint on the paper, under the patch. */
+.scenery-wash {
+  position: absolute;
+  inset: 68% -8% -8%;
+  background: radial-gradient(closest-side, rgb(150 146 92 / 0.24), transparent);
+}
+.scenery-sway {
+  transform-origin: 50% var(--root);
+  animation: scenery-sway var(--pace) ease-in-out var(--gust) infinite;
+}
+@keyframes scenery-sway {
+  0%, 100% { transform: skewX(calc(var(--sway) * 0.25)); }
+  22% { transform: skewX(calc(var(--sway) * -1)); }
+  38% { transform: skewX(calc(var(--sway) * -0.45)); }
+  54% { transform: skewX(calc(var(--sway) * -0.85)); }
+  78% { transform: skewX(calc(var(--sway) * 0.05)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scenery-sway { animation: none; }
+}
 /* Postcards dropped onto the map: fall in tilted, then settle with a little bounce. */
 [data-reveal="pin"][data-shown="false"] {
   transform: translate3d(0, -36px, 0) rotate(-7deg) scale(1.05);
