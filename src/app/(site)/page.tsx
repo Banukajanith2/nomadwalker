@@ -12,6 +12,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { FilmCard } from "@/components/film/FilmCard";
 import { CardGrass } from "@/components/home/CardGrass";
+import { FacebookNote } from "@/components/home/FacebookNote";
 import { FeaturedFilm } from "@/components/home/FeaturedFilm";
 import { Hero } from "@/components/home/Hero";
 import { LocationStrip } from "@/components/home/LocationStrip";
@@ -179,6 +180,7 @@ export default function HomePage() {
               <SubscribeButton className="glow-pulse px-7 py-3.5 text-base" />
             </div>
           </div>
+          <FacebookNote />
         </section>
       </div>
     </>

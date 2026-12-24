@@ -14,6 +14,7 @@ import { PhotoLightbox } from "@/components/film/PhotoLightbox";
 import { TripMiniMap } from "@/components/film/TripMiniMap";
 import { PhotoDiary, TripPrint, viewerPhotos } from "@/components/film/TripPhotos";
 import { ClockIcon, PinIcon } from "@/components/ui/icons";
+import { FacebookShare } from "@/components/ui/FacebookShare";
 import { ShareButton } from "@/components/ui/ShareButton";
 import { BackLink } from "@/components/ui/BackLink";
 import { LivingPainting } from "@/components/scenes/LivingPainting";
@@ -120,7 +121,10 @@ export default async function FilmPage({ params }: PageProps<"/films/[slug]">) {
             <li className="flex items-center gap-1.5"><ClockIcon className="size-4 text-campfire-deep" />{film.duration}</li>
             <li>{formatDate(film.published)}</li>
           </ul>
-          <ShareButton title={film.titleEn} text={`${film.titleEn} by ${site.name}`} className="mt-6" />
+          <div className="mt-6 flex flex-wrap gap-3">
+            <ShareButton title={film.titleEn} text={`${film.titleEn} by ${site.name}`} />
+            <FacebookShare path={`/films/${film.slug}`} />
+          </div>
           </div>
           {/* Passport stamp for the day this entry was filmed */}
           {stamp("film", `hidden w-40 shrink-0 md:block lg:w-48 ${living ? "lg:hidden" : ""}`)}

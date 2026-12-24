@@ -59,6 +59,12 @@ export default config({
             "On: \"Store\" appears in the menu, the store pages go in the sitemap and Google may show them. Off: the store still works at /store, but it's hidden. Goes live about 1–2 minutes after saving.",
           defaultValue: false,
         }),
+        facebookCommunity: fields.integer({
+          label: "Facebook community",
+          description: "How many people are with you on Facebook. Shown on the home and About pages. It doesn't update by itself: type the new number when the page grows. 0 hides it.",
+          defaultValue: 0,
+          validation: { min: 0 },
+        }),
       },
     }),
   },

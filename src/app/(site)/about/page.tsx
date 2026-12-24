@@ -15,7 +15,9 @@ import { Doodle } from "@/components/ui/Doodle";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { site } from "@/config/site";
 import { about } from "@/data/about";
+import { getSettings } from "@/data/settings";
 import { getAllFilms, getUsedRegions } from "@/lib/films";
+import { shortCount } from "@/lib/labels";
 import { toSeconds } from "@/lib/youtube";
 
 export const metadata: Metadata = {
@@ -34,6 +36,10 @@ export default function AboutPage() {
     { value: String(new Set(films.map((f) => f.location.name)).size), label: "places filmed" },
     { value: String(getUsedRegions().length), label: "regions explored" },
   ];
+  const community = getSettings().facebookCommunity;
+  if (community) {
+    stats.push({ value: shortCount(community), label: "Facebook community" });
+  }
 
   return (
     <div className="relative">
@@ -101,13 +107,13 @@ export default function AboutPage() {
       {/* The numbers, as ticket stubs                                     */}
       {/* ---------------------------------------------------------------- */}
       <section aria-label="The journal so far" className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-        <ul className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+        <ul className={`grid grid-cols-2 gap-4 sm:gap-6 ${stats.length > 4 ? "lg:grid-cols-5" : "lg:grid-cols-4"}`}>
           {stats.map((s, i) => (
             <li
               key={s.label}
               data-reveal="pin"
-              style={{ "--d": `${i * 90}ms`, rotate: `${[-1.5, 1, -0.8, 1.6][i]}deg` } as React.CSSProperties}
-              className="paper stitched flex flex-col items-center rounded-xl px-4 py-6 text-center"
+              style={{ "--d": `${i * 90}ms`, rotate: `${[-1.5, 1, -0.8, 1.6, -1][i]}deg` } as React.CSSProperties}
+              className="paper stitched flex flex-col items-center rounded-xl px-4 py-6 text-center max-lg:last:odd:col-span-2"
             >
               <span className="font-display text-5xl font-extrabold tracking-tight text-campfire-deep sm:text-6xl">{s.value}</span>
               <span className="mt-2 w-full border-t-2 border-dashed border-ink/15 pt-2 font-hand text-2xl text-ink/75">
