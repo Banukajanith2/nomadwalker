@@ -46,6 +46,13 @@
   }
 }
 
+/* static: read by the opening's paint (watercolour.ts), not by any class, so Tailwind must keep them */
+@theme static {
+  --color-parchment: #d3a566; /* old-map paint of the home page's opening: land */
+  --color-old-sea: #9fb39a; /* its faded sea */
+  --color-sepia: #7d5230; /* its brown ink */
+}
+
 /* No `scroll-behavior: smooth` here: Lenis (SmoothScroll.tsx) handles smooth scrolling. */
 
 body {
@@ -1177,3 +1184,28 @@ html[data-header="hidden"] .bag-narrow {
 @media (prefers-reduced-motion: reduce) {
   .bag-tag { animation: none; }
 }
+
+/* ------------------------------------------------------------------ */
+/* Opening: a visit to the home page starts with the map being painted  */
+/* (components/opening/). data-opening on <html>: "map" while the page   */
+/* waits, "page" while it comes in.                                      */
+/* ------------------------------------------------------------------ */
+.opening { display: none; }
+html[data-opening] .opening {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: -5; /* over the page background, under the content */
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background: var(--color-paper); /* blank paper until the first drop */
+  transition: opacity 0.5s;
+}
+html[data-opening] .opening[data-painting] { background: none; }
+html[data-opening] .opening[data-done] { opacity: 0; }
+/* Not quite 0: the browser then draws the page ahead of time, so it comes in without a hiccup. */
+html[data-opening="map"] :is(header, main, footer) { opacity: 0.001; pointer-events: none; }
+html[data-opening="map"] :is(header, main, main *) { animation-play-state: paused !important; }
+html[data-opening="page"] body > header { animation: opening-header 0.9s var(--ease-out) both; }
+@keyframes opening-header { from { translate: 0 -130%; } }

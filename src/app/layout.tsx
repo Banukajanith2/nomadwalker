@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Caveat, Noto_Sans_Sinhala, Nunito_Sans } from "next/font/google";
+import { openingScript } from "@/components/opening/openingScript";
 import { site } from "@/config/site";
 import "./globals.css";
 
@@ -40,9 +41,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      suppressHydrationWarning // openingScript sets data-opening before React starts
       className={`${display.variable} ${body.variable} ${sinhala.variable} ${hand.variable} antialiased`}
     >
       <body className="relative isolate flex min-h-dvh flex-col">
+        <script dangerouslySetInnerHTML={{ __html: openingScript }} />
         {/* Without JavaScript, show everything that would normally animate in. */}
         <noscript>
           <style>{`[data-reveal],.hero-letter,.hero-fade,.map-pop,.map-island{opacity:1!important;transform:none!important;scale:1!important;filter:none!important;clip-path:none!important}[data-reveal]>.write{mask:none!important;-webkit-mask:none!important}`}</style>

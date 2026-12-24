@@ -60,10 +60,22 @@ export function ScrollReveal() {
         cancel = () => window.clearTimeout(id);
       }
     };
-    if (document.readyState === "complete") start();
-    else window.addEventListener("load", start, { once: true });
+    // The home page's opening (components/opening) keeps the browser busy, so wait for that as well.
+    const html = document.documentElement;
+    const opening = new MutationObserver(() => {
+      if (html.dataset.opening) return;
+      opening.disconnect();
+      start();
+    });
+    const loaded = () => {
+      if (html.dataset.opening) opening.observe(html, { attributeFilter: ["data-opening"] });
+      else start();
+    };
+    if (document.readyState === "complete") loaded();
+    else window.addEventListener("load", loaded, { once: true });
     return () => {
-      window.removeEventListener("load", start);
+      window.removeEventListener("load", loaded);
+      opening.disconnect();
       cancel();
       io.disconnect();
       mo.disconnect();
