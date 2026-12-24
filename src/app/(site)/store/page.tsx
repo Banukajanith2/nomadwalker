@@ -9,6 +9,7 @@
  * - Three sticky-note promises and a waitlist sign-off.
  * The waitlist signs up to Kit (WaitlistForm); orders go out by email (BagDrawer).
  */
+import { LivingPainting } from "@/components/scenes/LivingPainting";
 import type { Metadata } from "next";
 import { Clothesline } from "@/components/store/Clothesline";
 import { MapPosterMaker } from "@/components/store/MapPosterMaker";
@@ -113,8 +114,9 @@ export default function StorePage() {
         </ul>
 
         <div className="mb-24 mt-24 flex justify-center lg:items-center lg:justify-start lg:gap-32">
-        {/* eslint-disable-next-line @next/next/no-img-element -- decorative painting */}
-        <img src="/people/couple3.webp" alt="" aria-hidden data-reveal="pin" className="hidden h-[340px] w-auto max-w-none shrink-0 lg:block" />
+        <div data-reveal="pin" className="hidden w-[255px] shrink-0 lg:block">
+          <LivingPainting scene="heart" />
+        </div>
         <div className="calm w-full max-w-xl text-center">
           <p className="font-hand text-3xl text-campfire-deep">Want first pick?</p>
           <h2 className="mt-1 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">Get on the list</h2>

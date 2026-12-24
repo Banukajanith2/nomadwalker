@@ -44,6 +44,8 @@ export interface SceneParts {
   layers: (Mesh | Points)[];
   step?(dt: number): void;
   onPoint?(x: number, y: number, pressed: boolean): void;
+  /** True once nothing will move any more, so the drawing can stop. */
+  finished?(): boolean;
 }
 
 export const NOISE = /* glsl */ `
@@ -161,7 +163,7 @@ export async function openStage(
   const loader = new TextureLoader();
   let textures: Texture[];
   try {
-    textures = await Promise.all(files.map((f) => loader.loadAsync(`/scenes/${f}`)));
+    textures = await Promise.all(files.map((f) => loader.loadAsync(f.startsWith("/") ? f : `/scenes/${f}`)));
   } catch (error) {
     renderer.dispose();
     renderer.forceContextLoss();
@@ -242,10 +244,15 @@ export async function openStage(
   }
   const draw = () => renderer.render(scene, camera);
   function resize() {
-    const size = host.clientWidth;
-    if (!size) return;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.setSize(size, size, false);
+    const { clientWidth: width, clientHeight: height } = host;
+    if (!width || !height) return;
+    // Shrinking the painting inside WebGL makes it soft. So draw close to the painting's own
+    // size, and let the browser shrink the finished picture, as it does with a normal image.
+    const screen = window.devicePixelRatio;
+    const own = (textures[0].image as HTMLImageElement).naturalHeight / (host.parentElement?.clientHeight || height); // the canvas can be larger than the painting
+    const most = window.matchMedia("(pointer: coarse)").matches ? 2.5 : Math.min(3, Math.max(2, screen * 2)); // phones: save power
+    renderer.setPixelRatio(Math.max(Math.min(screen, 2), Math.min(own, most)));
+    renderer.setSize(width, height, false);
     scale.value = canvas.width;
     draw();
   }
@@ -259,6 +266,7 @@ export async function openStage(
     step(Math.min((now - before) / 1000, 0.05));
     before = now;
     draw();
+    if (parts.finished?.()) cancelAnimationFrame(frame);
   }
   const lost = () => {
     cancelAnimationFrame(frame);

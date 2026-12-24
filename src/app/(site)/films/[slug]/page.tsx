@@ -137,10 +137,10 @@ export default async function FilmPage({ params }: PageProps<"/films/[slug]">) {
 
         {/* Phones and tablets: the trip's painting opens the story (on desktop it's on the luggage tag) */}
         {living ? (
-          <LivingPainting scene={living} style={snugMargins(film.map.landmark, 256, 40, 14)} className="mx-auto w-full max-w-64 lg:hidden" />
+          <LivingPainting scene={living} style={snugMargins(film.map.landmark, 256, 56, 14)} className="mx-auto w-full max-w-64 lg:hidden" />
         ) : (
           // eslint-disable-next-line @next/next/no-img-element -- decorative
-          <img src={illustration(film.map.landmark)} alt="" width={512} height={512} loading="lazy" data-reveal="zoom" style={snugMargins(film.map.landmark, 256, 40, 14)} className="mx-auto aspect-square w-full max-w-64 lg:hidden" />
+          <img src={illustration(film.map.landmark)} alt="" width={512} height={512} loading="lazy" data-reveal="zoom" style={snugMargins(film.map.landmark, 256, 56, 14)} className="mx-auto aspect-square w-full max-w-64 lg:hidden" />
         )}
 
         {/* The story zig-zags with the two main photos:

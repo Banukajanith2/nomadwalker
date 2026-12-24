@@ -2,6 +2,7 @@
  * Contact page, styled as a postcard: a handwritten note on the left, and on the
  * right a perforated postage stamp, a postmark and the "address" (the email link).
  */
+import { LivingPainting } from "@/components/scenes/LivingPainting";
 import type { Metadata } from "next";
 import { PassportStamp } from "@/components/ui/PassportStamp";
 import { site } from "@/config/site";
@@ -53,8 +54,9 @@ export default function ContactPage() {
                 <br />
                 <span className="text-3xl text-ink">{site.name}</span>
               </p>
-              {/* eslint-disable-next-line @next/next/no-img-element -- decorative painting */}
-              <img src="/people/couple6.webp" alt="" className="-mb-2 h-48 w-auto max-w-none shrink-0 sm:h-60" />
+              <div className="-mb-2 w-[131px] shrink-0 sm:w-[164px]">
+                <LivingPainting scene="cheer" />
+              </div>
             </div>
           </div>
 

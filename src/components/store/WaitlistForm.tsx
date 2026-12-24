@@ -6,6 +6,7 @@
  * no API key). Kit then emails them a confirm link. If Kit can't be reached,
  * an "email me instead" link is offered.
  */
+import { LivingPainting } from "@/components/scenes/LivingPainting";
 import { useState } from "react";
 import { site } from "@/config/site";
 import { store } from "@/data/products";
@@ -41,8 +42,7 @@ export function WaitlistForm() {
     return (
       <div role="status" className="paper stitched relative mx-auto mt-7 max-w-md rounded-md px-6 py-6 text-center">
         <span aria-hidden className="tape tape-dots -top-3 left-1/2 w-20 -translate-x-1/2 rotate-[8deg]" />
-        {/* eslint-disable-next-line @next/next/no-img-element -- decorative painting */}
-        <img src="/people/couple7.webp" alt="" className="mx-auto mb-2 h-40 w-auto" />
+        <LivingPainting scene="confetti" className="mx-auto mb-2 w-[113px]" />
         <p className="font-hand text-3xl text-campfire-deep">You&apos;re on the list!</p>
         <p className="mt-1.5 leading-relaxed text-ink/80">Check your inbox and tap the confirm link, so I can tell you when the shop opens.</p>
       </div>

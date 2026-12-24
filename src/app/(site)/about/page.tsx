@@ -6,6 +6,7 @@
  *
  * Words live in src/data/about.ts; the numbers come from the films data.
  */
+import { LivingPainting } from "@/components/scenes/LivingPainting";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -89,8 +90,9 @@ export default function AboutPage() {
               <br />
               <span className="text-3xl text-ink">{site.name}</span>
             </p>
-            {/* eslint-disable-next-line @next/next/no-img-element -- decorative painting */}
-            <img src="/people/couple2.webp" alt="" className="hero-fade h-48 w-auto max-w-none shrink-0 [animation-delay:.5s] sm:absolute sm:-bottom-[7.5rem] sm:right-14 sm:h-64" />
+            <div className="hero-fade w-[137px] shrink-0 [animation-delay:.5s] sm:absolute sm:-bottom-[7.5rem] sm:right-14 sm:w-[183px]">
+              <LivingPainting scene="arms" />
+            </div>
           </div>
         </div>
       </section>
@@ -133,8 +135,9 @@ export default function AboutPage() {
               ))}
             </ul>
           </div>
-          {/* eslint-disable-next-line @next/next/no-img-element -- decorative painting */}
-          <img src="/people/couple5.webp" alt="" aria-hidden data-reveal="pin" className="mx-auto mt-10 hidden h-[280px] w-auto max-w-none md:-mb-[92px] md:block" />
+          <div data-reveal="pin" className="mx-auto mt-10 hidden w-[199px] md:-mb-[92px] md:block">
+            <LivingPainting scene="shoulders" />
+          </div>
           </div>
           <figure data-reveal="right" className="relative rotate-[1.5deg] bg-white p-2.5 pb-12 shadow-[0_18px_40px_-18px_rgba(12,54,70,.55)] sm:p-3 sm:pb-14">
             <span aria-hidden className="tape tape-ocean -top-4 left-1/2 -translate-x-1/2 rotate-[8deg]" />
@@ -197,8 +200,9 @@ export default function AboutPage() {
               Everything is shot in 4K and colour graded by me. A full list of my camping gear is coming soon.
             </p>
           </div>
-          {/* eslint-disable-next-line @next/next/no-img-element -- decorative painting */}
-          <img src="/people/hike4.webp" alt="" data-reveal="pin" className="-mt-2 h-52 w-auto max-w-none sm:h-60 md:col-start-1 md:row-start-2 lg:col-start-2 lg:row-start-1 lg:mx-auto lg:mt-0 lg:h-72 lg:self-center" />
+          <div data-reveal="pin" className="-mt-2 w-[132px] sm:w-[153px] md:col-start-1 md:row-start-2 lg:col-start-2 lg:row-start-1 lg:mx-auto lg:mt-0 lg:w-[183px] lg:self-center">
+            <LivingPainting scene="camera" />
+          </div>
           <div data-reveal="right" className="paper stitched relative min-w-0 md:col-start-2 md:row-start-1 md:row-span-2 lg:col-start-3 lg:row-span-1 rotate-[0.6deg] rounded-xl px-5 pb-6 pt-5">
             <span aria-hidden className="tape tape-yellow -top-3 left-1/2 z-10 -translate-x-1/2 rotate-2" />
             <p className="pl-[2.6rem] font-hand text-2xl text-campfire-deep">packing list</p>
@@ -227,8 +231,11 @@ export default function AboutPage() {
       {/* Sign-off                                                         */}
       {/* ---------------------------------------------------------------- */}
       <section className="mx-auto flex max-w-6xl flex-col items-center px-4 pb-24 pt-10 text-center sm:px-6 md:pt-[84px] lg:flex-row lg:items-start lg:justify-center lg:gap-20">
-        {/* eslint-disable-next-line @next/next/no-img-element -- decorative painting */}
-        <img src="/people/couple4.webp" alt="" data-reveal="pin" className="mb-6 h-48 w-auto max-w-none shrink-0 sm:h-56 lg:mb-0 lg:mt-4 lg:h-64" />
+        <div data-reveal="pin" className="mb-6 w-[151px] shrink-0 sm:w-[176px] lg:mb-0 lg:mt-4 lg:w-[201px]">
+          <LivingPainting scene="piggyback">
+            <span aria-hidden className="foot-shadow" />
+          </LivingPainting>
+        </div>
         <div className="min-w-0">
         <SectionHeading kicker="Pack light" title="Come along on the next one" />
         <div data-reveal className="mt-8 flex flex-wrap items-center justify-center gap-3">

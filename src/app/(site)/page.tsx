@@ -6,6 +6,8 @@
  * route (ScrollRoute) that draws itself as you scroll. Blocks animate in via
  * data-reveal (see ScrollReveal + globals.css).
  */
+import { HeadlightBeam } from "@/components/home/HeadlightBeam";
+import { LivingPainting } from "@/components/scenes/LivingPainting";
 import Image from "next/image";
 import Link from "next/link";
 import { FilmCard } from "@/components/film/FilmCard";
@@ -41,11 +43,10 @@ export default function HomePage() {
         {/* Featured film */}
         <section aria-labelledby="featured-heading" className="relative mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:pb-28 lg:pt-64">
           <Doodle name="compass" className="right-8 top-6 hidden w-20 lg:block" />
-          <div aria-hidden data-reveal="ride" className="pointer-events-none absolute left-[13%] -top-2 hidden lg:block">
-            <span className="inline-block">
-              {/* eslint-disable-next-line @next/next/no-img-element -- decorative painting */}
-              <img src="/people/couple1.webp" alt="" width={720} height={654} loading="lazy" className="h-56 w-auto max-w-none animate-bob" />
-            </span>
+          <div data-reveal="ride" className="absolute left-[13%] -top-2 hidden lg:block">
+            <LivingPainting scene="ride" className="w-[246px]">
+              <HeadlightBeam />
+            </LivingPainting>
           </div>
           <h2 id="featured-heading" className="sr-only">Featured film</h2>
           <FeaturedFilm film={featured} />
@@ -59,8 +60,9 @@ export default function HomePage() {
                           </div>
                         <div className="relative">
               {/* hike3 walks toward "All films", clear of the link */}
-              {/* eslint-disable-next-line @next/next/no-img-element -- decorative painting */}
-              <img src="/people/hike3.webp" alt="" width={510} height={720} loading="lazy" aria-hidden data-reveal="zoom" className="pointer-events-none absolute -bottom-3 right-full mr-6 hidden h-52 w-auto max-w-none lg:block" />
+              <div data-reveal="zoom" className="absolute -bottom-3 right-full mr-6 hidden w-[147px] lg:block">
+                <LivingPainting scene="walk" />
+              </div>
               <Link href="/films" data-reveal="left" className="group inline-flex items-center gap-2 font-bold text-ocean-deep hover:text-night">
                 All films <ArrowIcon className="size-5 transition group-hover:translate-x-1.5" />
               </Link>
@@ -141,8 +143,9 @@ export default function HomePage() {
                   Visit the channel <ArrowIcon className="size-5 transition group-hover:translate-x-1.5" />
                 </a>
               </div>
-              {/* eslint-disable-next-line @next/next/no-img-element -- decorative painting */}
-              <img src="/people/bike1.webp" alt="" width={720} height={621} loading="lazy" aria-hidden data-reveal="zoom" style={d(300)} className="pointer-events-none h-44 w-auto max-w-none shrink-0 self-center sm:mr-4 sm:h-52 sm:self-start lg:mr-8" />
+              <div data-reveal="zoom" style={d(300)} className="pointer-events-none w-[204px] shrink-0 self-center sm:mr-4 sm:w-[241px] sm:self-start lg:mr-8">
+                <LivingPainting scene="hello" />
+              </div>
             </div>
           </div>
         </section>
@@ -153,8 +156,9 @@ export default function HomePage() {
             {/* a few tufts of grass, never behind the words, and faint trails */}
             <CardGrass />
             <div aria-hidden className="absolute inset-0 bg-[url('/textures/trails.svg')] bg-size-[900px_auto] opacity-40 invert" />
-            {/* eslint-disable-next-line @next/next/no-img-element -- decorative */}
-            <img src="/people/hike1-sticker.webp" alt="" width={561} height={680} loading="lazy" className="absolute bottom-1 left-1 w-24 -scale-x-100 sm:bottom-3 sm:left-3 sm:w-32 lg:w-44" />
+            <div className="absolute bottom-1 left-1 w-24 -scale-x-100 sm:bottom-3 sm:left-3 sm:w-32 lg:w-44">
+              <LivingPainting scene="rock" />
+            </div>
             <p data-reveal="write" className="relative font-hand text-2xl text-campfire"><span className="write">Join the journey</span></p>
             <h2 id="subscribe-heading" data-reveal style={d(120)} className="relative mx-auto max-w-2xl font-display text-3xl font-extrabold tracking-tight sm:text-5xl">
               Never miss the next trip

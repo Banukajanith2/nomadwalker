@@ -1,36 +1,55 @@
 "use client";
 
 /**
- * A trip's painting that comes to life (Three.js).
+ * A painting that comes to life (Three.js): the trips' places, and the people.
  *
  * The still painting is always there first. The scene is fetched once the page has
  * finished loading and the painting is near the screen, then takes over from it. It
- * stops off screen, in a hidden tab, or with the pause button. With reduced motion, or
+ * stops off screen and in a hidden tab (no pause button: the owner doesn't want one). With reduced motion, or
  * no usable WebGL, the still painting simply stays.
  */
 import { useEffect, useRef, useState } from "react";
-import type { SceneName } from "@/lib/scenes";
+import { PEOPLE_SCENES, type PeopleScene, type SceneName } from "@/lib/scenes";
 import type { CreateScene, SceneHandle } from "./stage";
 
 /** The code that animates each painting, fetched only when it's needed. */
-const SCENES: Record<SceneName, () => Promise<{ createScene: CreateScene }>> = {
+const SCENES: Record<SceneName | PeopleScene, () => Promise<{ createScene: CreateScene }>> = {
   waterfall: () => import("./waterfallScene"),
   sripada: () => import("./sripadaScene"),
   lake: () => import("./lakeScene"),
   tent: () => import("./tentScene"),
   tea: () => import("./teaScene"),
+  ride: () => import("./rideScene"),
+  camera: () => import("./cameraScene"),
+  walk: () => import("./walkScene"),
+  arms: () => import("./peopleScenes").then((m) => ({ createScene: m.arms })),
+  shoulders: () => import("./peopleScenes").then((m) => ({ createScene: m.shoulders })),
+  piggyback: () => import("./peopleScenes").then((m) => ({ createScene: m.piggyback })),
+  hello: () => import("./peopleScenes").then((m) => ({ createScene: m.hello })),
+  rock: () => import("./peopleScenes").then((m) => ({ createScene: m.rock })),
+  cheer: () => import("./peopleScenes").then((m) => ({ createScene: m.cheer })),
+  heart: () => import("./peopleScenes").then((m) => ({ createScene: m.heart })),
+  confetti: () => import("./peopleScenes").then((m) => ({ createScene: m.confetti })),
 };
 
-export function LivingPainting({ scene, className = "", style }: { scene: SceneName; className?: string; style?: React.CSSProperties }) {
+interface Props {
+  scene: SceneName | PeopleScene;
+  /** Set a width here; the height follows the picture's shape. */
+  className?: string;
+  style?: React.CSSProperties;
+  /** Anything that belongs behind the picture. */
+  children?: React.ReactNode;
+}
+
+export function LivingPainting({ scene, className = "", style, children }: Props) {
+  const picture = scene in PEOPLE_SCENES ? PEOPLE_SCENES[scene as PeopleScene] : { src: `/scenes/${scene}/painting.webp`, width: 840, height: 840 };
   const hostRef = useRef<HTMLDivElement>(null);
   const handleRef = useRef<SceneHandle | null>(null);
   const visibleRef = useRef(false);
-  const pausedRef = useRef(false);
   const [live, setLive] = useState(false);
-  const [paused, setPaused] = useState(false);
 
   function sync() {
-    if (visibleRef.current && !document.hidden && !pausedRef.current) handleRef.current?.play();
+    if (visibleRef.current && !document.hidden) handleRef.current?.play();
     else handleRef.current?.pause();
   }
 
@@ -82,28 +101,11 @@ export function LivingPainting({ scene, className = "", style }: { scene: SceneN
   }, [scene]);
 
   return (
-    <div className={`relative aspect-square ${className}`} style={style}>
+    <div className={`relative ${className}`} style={{ aspectRatio: `${picture.width} / ${picture.height}`, ...style }}>
+      {children}
       {/* eslint-disable-next-line @next/next/no-img-element -- also the scene's texture, so it must be the same file */}
-      <img src={`/scenes/${scene}/painting.webp`} alt="" width={840} height={840} loading="lazy" className={`size-full transition-opacity duration-500 ${live ? "opacity-0 delay-300" : ""}`} />
+      <img src={picture.src} alt="" width={picture.width} height={picture.height} loading="lazy" className={`relative size-full transition-opacity duration-500 ${live ? "opacity-0 delay-300" : ""}`} />
       <div ref={hostRef} aria-hidden className={`absolute inset-0 transition-opacity duration-500 ${live ? "" : "pointer-events-none opacity-0"}`} />
-      {live && (
-        <button
-          type="button"
-          onClick={() => {
-            pausedRef.current = !paused;
-            setPaused(!paused);
-            sync();
-          }}
-          aria-label={paused ? "Play the painting's animation" : "Pause the painting's animation"}
-          className="group absolute bottom-0 right-0 grid lg:left-0 lg:right-auto size-11 place-items-center"
-        >
-          <span className="grid size-7 place-items-center rounded-full bg-paper/85 text-ink/70 shadow-sm ring-1 ring-ink/15 transition group-hover:bg-paper group-hover:text-ink">
-            <svg aria-hidden viewBox="0 0 12 12" className="size-3" fill="currentColor">
-              {paused ? <path d="M3 1.5v9l7.5-4.5z" /> : <path d="M2.5 1.5h2.5v9H2.5zM7 1.5h2.5v9H7z" />}
-            </svg>
-          </span>
-        </button>
-      )}
     </div>
   );
 }
