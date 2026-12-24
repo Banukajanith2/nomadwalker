@@ -13,7 +13,7 @@ import type { Product, ProductColour } from "@/lib/types";
 const PRINT_AT: Record<Product["kind"], string> = {
   tee: "50% 44%",
   hoodie: "50% 56%",
-  cap: "50% 50%",
+  cap: "50% 43%",
   tote: "50% 64%",
   stickers: "40% 45%",
   postcards: "50% 42%",

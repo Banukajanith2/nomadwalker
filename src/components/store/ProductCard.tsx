@@ -4,6 +4,8 @@
  * One product on /store: a paper card with the drawing on a tinted backdrop,
  * a kraft hang tag with the price, colour swatches that recolour the drawing,
  * sizes, Quick view, and Add to bag (or Choose size, which opens the quick view).
+ * The whole card opens the product's page: the name's link is stretched over it, and the
+ * buttons sit above that link (`z-[2]`), so any new control in here needs it too.
  */
 import Link from "next/link";
 import { useState } from "react";
@@ -51,7 +53,7 @@ export function ProductCard({ product, stills, tint, tilt, delay }: Props) {
         <button
           type="button"
           onClick={() => ui.quickView(product.slug)}
-          className="absolute inset-x-0 bottom-3 mx-auto flex w-max items-center gap-1.5 rounded-full bg-white/90 px-4 py-1.5 text-sm font-extrabold text-ink shadow-md transition hover:bg-white [@media(hover:hover)]:translate-y-2 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:translate-y-0 [@media(hover:hover)]:group-hover:opacity-100 focus-visible:translate-y-0 focus-visible:opacity-100"
+          className="absolute inset-x-0 bottom-3 z-[2] mx-auto flex w-max items-center gap-1.5 rounded-full bg-white/90 px-4 py-1.5 text-sm font-extrabold text-ink shadow-md transition hover:bg-white [@media(hover:hover)]:translate-y-2 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:translate-y-0 [@media(hover:hover)]:group-hover:opacity-100 focus-visible:translate-y-0 focus-visible:opacity-100"
         >
           <svg viewBox="0 0 24 24" aria-hidden className="size-4" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
             <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" />
@@ -67,7 +69,7 @@ export function ProductCard({ product, stills, tint, tilt, delay }: Props) {
       </div>
 
       {/* Kraft hang tag on its string, swings on hover */}
-      <div className="hang-swing absolute -right-2 top-10 z-10 sm:-right-3">
+      <div className="hang-swing pointer-events-none absolute -right-2 top-10 z-10 sm:-right-3">
         <svg aria-hidden viewBox="0 0 40 40" className="absolute -top-8 left-1/2 w-10 -translate-x-1/2 overflow-visible">
           <path d="M20 40 C 14 22, 30 14, 8 -6" fill="none" stroke="#8a6a44" strokeWidth="1.6" strokeLinecap="round" />
         </svg>
@@ -90,7 +92,7 @@ export function ProductCard({ product, stills, tint, tilt, delay }: Props) {
 
       <div className="flex flex-1 flex-col px-1.5 pb-1 pt-4">
         <h3 className="font-display text-2xl font-extrabold tracking-tight">
-          <Link href={`/store/${product.slug}`} className="transition hover:text-campfire-deep">
+          <Link href={`/store/${product.slug}`} className="transition after:absolute after:inset-0 after:z-[1] after:rounded-md hover:text-campfire-deep">
             {product.name}
           </Link>
         </h3>
@@ -106,7 +108,7 @@ export function ProductCard({ product, stills, tint, tilt, delay }: Props) {
 
         {product.colours.length > 0 && (
           <div className="mt-4 flex items-center gap-3">
-            <div role="radiogroup" aria-label={`${product.name} colour`} className="flex gap-2">
+            <div role="radiogroup" aria-label={`${product.name} colour`} className="relative z-[2] flex gap-2">
               {product.colours.map((c) => {
                 const on = c.name === colour?.name;
                 return (
@@ -149,7 +151,7 @@ export function ProductCard({ product, stills, tint, tilt, delay }: Props) {
                   ? ui.quickView(product.slug) // pick a size first
                   : bag.add({ slug: product.slug, name: product.name, kind: product.kind, colour, priceLKR: product.priceLKR! })
               }
-              className="ticket inline-flex items-center gap-2 bg-campfire px-6 py-2.5 font-display font-bold text-night transition hover:bg-[#ff9d3d]"
+              className="ticket relative z-[2] inline-flex items-center gap-2 bg-campfire px-6 py-2.5 font-display font-bold text-night transition hover:bg-[#ff9d3d]"
             >
               <BagIcon className="size-5" />
               {product.sizes ? "Choose size" : "Add to bag"}
@@ -159,7 +161,7 @@ export function ProductCard({ product, stills, tint, tilt, delay }: Props) {
           ) : (
             <a
               href={notify}
-              className="group/n inline-flex items-center gap-2 font-display font-bold text-campfire-deep transition hover:text-ink"
+              className="group/n relative z-[2] inline-flex items-center gap-2 font-display font-bold text-campfire-deep transition hover:text-ink"
             >
               <svg viewBox="0 0 24 24" aria-hidden className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M4 6h16v12H4z" />

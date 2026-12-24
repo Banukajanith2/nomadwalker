@@ -108,16 +108,22 @@ export function MerchArt({ kind, colour = "#efe4cc", stills = [], className = ""
 
       {kind === "cap" && (
         <g>
-          <path d="M42 126 C38 62 162 62 158 126 Z" fill={c} stroke={LINE} strokeWidth="1.2" />
-          <path d="M100 66 L100 126 M100 66 C78 72 64 98 62 126 M100 66 C122 72 136 98 138 126" fill="none" stroke={SHADE} strokeWidth="2" />
-          {/* light from the top left */}
-          <path d="M42 126 C40 90 62 70 90 66 C70 80 60 100 62 126 Z" fill="rgba(255,255,255,.12)" />
-          <circle cx="100" cy="66" r="5" fill={c} stroke={LINE} strokeWidth="1.2" />
-          {/* brim */}
-          <path d="M30 124 Q100 110 170 124 Q176 150 100 156 Q24 150 30 124 Z" fill={c} stroke={LINE} strokeWidth="1.2" />
-          <path d="M30 124 Q100 110 170 124 Q176 150 100 156 Q24 150 30 124 Z" fill="rgba(0,0,0,.18)" />
-          <path d="M42 132 Q100 120 158 132" fill="none" stroke="rgba(255,255,255,.4)" strokeWidth="1.2" strokeDasharray="3 3" />
-          <Badge x={100} y={100} r={15} />
+          {/* seen from the front, like the other pieces: crown, side panels, seams, button */}
+          <path d="M47 126 C43 82 60 50 100 49 C140 50 157 82 153 126 Z" fill={c} stroke={LINE} strokeWidth="1.2" />
+          <path d="M47 126 C43 82 60 50 100 49 C76 60 66 88 67 116 Z" fill={SHADE} />
+          <path d="M153 126 C157 82 140 50 100 49 C124 60 134 88 133 116 Z" fill={SHADE} />
+          <path d="M100 49 C76 60 66 88 67 116 M100 49 C124 60 134 88 133 116 M100 49 L100 70" fill="none" stroke={SHADE} strokeWidth="1.6" />
+          <circle cx="62" cy="80" r="1.8" fill="rgba(0,0,0,.3)" />
+          <circle cx="138" cy="80" r="1.8" fill="rgba(0,0,0,.3)" />
+          <ellipse cx="100" cy="48.5" rx="6.5" ry="3.4" fill={c} stroke={LINE} strokeWidth="1.2" />
+          {/* curved peak: a sliver of its dark underside, then the top */}
+          <path d="M50 144 C64 135 80 131 100 131 C120 131 136 135 150 144 C137 139.5 120 137.5 100 137.5 C80 137.5 63 139.5 50 144 Z" fill={c} />
+          <path d="M50 144 C64 135 80 131 100 131 C120 131 136 135 150 144 C137 139.5 120 137.5 100 137.5 C80 137.5 63 139.5 50 144 Z" fill="rgba(0,0,0,.42)" />
+          <path d="M46 123 C62 113 80 109 100 109 C120 109 138 113 154 123 C162 131 167 143 166 150 C165 155 160 154 155 150 C139 139 120 134 100 134 C80 134 61 139 45 150 C40 154 35 155 34 150 C33 143 38 131 46 123 Z" fill={c} stroke={LINE} strokeWidth="1.2" strokeLinejoin="round" />
+          <path d="M46 123 C62 113 80 109 100 109 C120 109 138 113 154 123 C162 131 167 143 166 150 C165 155 160 154 155 150 C139 139 120 134 100 134 C80 134 61 139 45 150 C40 154 35 155 34 150 C33 143 38 131 46 123 Z" fill="rgba(255,255,255,.08)" />
+          <path d="M46 123 C62 113 80 109 100 109 C120 109 138 113 154 123 L157 127 C140 117 120 113.5 100 113.5 C80 113.5 60 117 43 127 Z" fill="rgba(0,0,0,.18)" />
+          <path d="M41 138 C60 125 80 121 100 121 C120 121 140 125 159 138 M39 144 C59 131 80 127 100 127 C120 127 141 131 161 144" fill="none" stroke="rgba(255,255,255,.35)" strokeWidth="1" strokeDasharray="3 2.6" />
+          <Badge x={100} y={86} r={17} />
         </g>
       )}
 

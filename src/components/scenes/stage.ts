@@ -10,7 +10,7 @@
  * normal page download.
  */
 import {
-  BufferAttribute, BufferGeometry, Camera, CustomBlending, Mesh, OneFactor, OneMinusSrcAlphaFactor, PlaneGeometry,
+  BufferAttribute, BufferGeometry, Camera, CanvasTexture, CustomBlending, Mesh, OneFactor, OneMinusSrcAlphaFactor, PlaneGeometry,
   Points, Scene, ShaderMaterial, TextureLoader, Vector2, Vector4, WebGLRenderer, type IUniform, type Texture,
 } from "three";
 
@@ -35,6 +35,8 @@ export interface Stage {
   sheet(fragment: string, uniforms?: Record<string, IUniform>): Mesh;
   /** A sheet that places itself with its own vertex shader. */
   piece(vertex: string, fragment: string, uniforms?: Record<string, IUniform>): Mesh;
+  /** A shape of your own, for anything that isn't a flat sheet (cloth). */
+  shape(geometry: BufferGeometry, vertex: string, fragment: string, uniforms?: Record<string, IUniform>): Mesh;
   /** `count` dots, each with four random numbers in `aSeed`. */
   dots(count: number, vertex: string, fragment: string, uniforms?: Record<string, IUniform>): Points;
 }
@@ -154,22 +156,27 @@ const SHEET_VERTEX = /* glsl */ `
 export async function openStage(
   host: HTMLElement,
   onLost: () => void,
-  files: string[],
+  files: (string | HTMLCanvasElement)[],
   build: (stage: Stage, pictures: IUniform<Texture>[]) => SceneParts,
+  /** Smooths the edges of shapes. Flat paintings don't need it. */
+  antialias = false,
 ): Promise<SceneHandle> {
   // Refuses slow software drawing: those visitors keep the still painting.
-  const renderer = new WebGLRenderer({ alpha: true, antialias: false, depth: false, stencil: false, failIfMajorPerformanceCaveat: true });
+  const renderer = new WebGLRenderer({ alpha: true, antialias, depth: false, stencil: false, failIfMajorPerformanceCaveat: true });
   const canvas = renderer.domElement;
   const loader = new TextureLoader();
   let textures: Texture[];
   try {
-    textures = await Promise.all(files.map((f) => loader.loadAsync(f.startsWith("/") ? f : `/scenes/${f}`)));
+    textures = await Promise.all(files.map((f) => (typeof f !== "string" ? new CanvasTexture(f) : loader.loadAsync(f.startsWith("/") ? f : `/scenes/${f}`))));
   } catch (error) {
     renderer.dispose();
     renderer.forceContextLoss();
     throw error;
   }
-  textures.forEach((t, i) => (t.premultiplyAlpha = files[i].endsWith(".webp"))); // masks have no transparency
+  textures.forEach((t, i) => {
+    const file = files[i];
+    t.premultiplyAlpha = typeof file !== "string" || file.endsWith(".webp"); // masks have no transparency
+  });
 
   const time = { value: 0 };
   const scroll = { value: 0 };
@@ -197,6 +204,10 @@ export async function openStage(
       time, scroll, touch, wipe, scale,
       sheet: (fragment, uniforms) => new Mesh(plane(), material(SHEET_VERTEX, fragment, uniforms)),
       piece: (vertex, fragment, uniforms) => new Mesh(plane(), material(vertex, fragment, uniforms)),
+      shape(geometry, vertex, fragment, uniforms) {
+        shapes.push(geometry);
+        return new Mesh(geometry, material(vertex, fragment, uniforms));
+      },
       dots(count, vertex, fragment, uniforms) {
         const g = new BufferGeometry();
         g.setAttribute("position", new BufferAttribute(new Float32Array(count * 3), 3));
@@ -249,7 +260,8 @@ export async function openStage(
     // Shrinking the painting inside WebGL makes it soft. So draw close to the painting's own
     // size, and let the browser shrink the finished picture, as it does with a normal image.
     const screen = window.devicePixelRatio;
-    const own = (textures[0].image as HTMLImageElement).naturalHeight / (host.parentElement?.clientHeight || height); // the canvas can be larger than the painting
+    const first = textures[0].image as HTMLImageElement | HTMLCanvasElement;
+    const own = first instanceof HTMLCanvasElement ? 2 : first.naturalHeight / (host.parentElement?.clientHeight || height); // the canvas can be larger than the painting
     const most = window.matchMedia("(pointer: coarse)").matches ? 2.5 : Math.min(3, Math.max(2, screen * 2)); // phones: save power
     renderer.setPixelRatio(Math.max(Math.min(screen, 2), Math.min(own, most)));
     renderer.setSize(width, height, false);

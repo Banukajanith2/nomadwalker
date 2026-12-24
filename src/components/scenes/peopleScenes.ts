@@ -165,9 +165,9 @@ export const cheer: CreateScene = (host, onLost) => {
 /** Store: making a heart. The grass moves, and small hearts float up from their hands. */
 export const heart: CreateScene = (host, onLost) => {
   const place = makeRoom(host, { up: 0.3 });
-  return openStage(host, onLost, ["/people/couple3.webp", "heart/mask.png"], (stage, [uPaint, uMask]) => {
+  return openStage(host, onLost, ["/people/couple3-heart.webp", "heart/mask.png"], (stage, [uPaint, uMask]) => {
     const hearts = [0, 1].map(() =>
-      flyer(stage, place, 540 / 720, 1, /* glsl */ `
+      flyer(stage, place, 576 / 720, 1, /* glsl */ `
         void main() {
           vec2 p = vec2(abs(vAt.x), vAt.y + 0.12) * 1.15;
           // Distance to a heart: two round tops and a point.
@@ -194,7 +194,7 @@ export const heart: CreateScene = (host, onLost) => {
         hearts.forEach((h, i) => {
           const t = Math.max(0, Math.min(1, (clock - i * 0.9) / RISE));
           const way = i ? -1 : 1;
-          h.fly(0.512 + way * (Math.sin(t * 6) * 0.035 + t * 0.04), 0.94 + t * 0.3, way * Math.sin(t * 6) * 0.22, (i ? 0.062 : 0.08) * (0.5 + Math.min(1, t * 4) * 0.5), fade(t, 5));
+          h.fly(0.494 + way * (Math.sin(t * 6) * 0.035 + t * 0.04), 0.94 + t * 0.3, way * Math.sin(t * 6) * 0.22, (i ? 0.062 : 0.08) * (0.5 + Math.min(1, t * 4) * 0.5), fade(t, 5));
         });
       },
     };

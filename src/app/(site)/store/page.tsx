@@ -114,7 +114,7 @@ export default function StorePage() {
         </ul>
 
         <div className="mb-24 mt-24 flex justify-center lg:items-center lg:justify-start lg:gap-32">
-        <div data-reveal="pin" className="hidden w-[255px] shrink-0 lg:block">
+        <div data-reveal="pin" className="hidden w-[272px] shrink-0 lg:block">
           <LivingPainting scene="heart" />
         </div>
         <div className="calm w-full max-w-xl text-center">
