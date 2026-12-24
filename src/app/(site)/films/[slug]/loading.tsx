@@ -26,8 +26,9 @@ export default function FilmLoading() {
           </div>
           <span className="skel mt-6 block h-10 w-28 rounded-full" />
         </div>
-        {/* where the passport stamp goes */}
-        <span className="hidden size-40 shrink-0 rotate-12 rounded-full border-4 border-dashed border-campfire-deep/20 md:block lg:size-48" />
+        {/* where the passport stamp goes (tablets), or the living painting (desktop) */}
+        <span className="hidden size-40 shrink-0 rotate-12 rounded-full border-4 border-dashed border-campfire-deep/20 md:block lg:hidden" />
+        <span className="skel hidden size-[400px] shrink-0 rounded-[3rem] lg:block" />
       </div>
 
       <div aria-hidden className="mx-auto max-w-6xl px-4 py-12 sm:px-6">

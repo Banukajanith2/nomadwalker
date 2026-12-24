@@ -8,14 +8,28 @@
  *   playing (via the YouTube iframe postMessage API, no extra script).
  */
 import Image from "next/image";
-import { useRef, useState, ViewTransition } from "react";
+import { useLayoutEffect, useRef, useState, ViewTransition } from "react";
 import { PlayIcon } from "@/components/ui/icons";
 import type { Film } from "@/lib/types";
 import { embedUrl, thumbnailUrl, toSeconds } from "@/lib/youtube";
 
-export function FilmWatch({ film }: { film: Film }) {
+/** `stamp`: an optional passport stamp for the corner of the chapters card. */
+export function FilmWatch({ film, stamp }: { film: Film; stamp?: React.ReactNode }) {
   const [start, setStart] = useState<number | null>(null);
   const iframeRef = useRef<HTMLIFrameElement>(null);
+
+  // Next keeps a page you leave hidden in memory (so Back is instant), and a hidden
+  // YouTube player would go on playing sound. Cleanup runs when the page is hidden:
+  // take the player away, and the poster is back when the visitor returns.
+  useLayoutEffect(() => {
+    if (start === null) return;
+    const frame = iframeRef.current;
+    return () => {
+      // Silent at once, even mid-load. replace(), because setting src would add a step to the Back button.
+      frame?.contentWindow?.location.replace("about:blank");
+      setStart(null);
+    };
+  }, [start]);
 
   function playAt(seconds: number) {
     const frame = iframeRef.current;
@@ -79,6 +93,7 @@ export function FilmWatch({ film }: { film: Film }) {
       {/* Chapters on a lined notebook page. On desktop the video sets the row height
           (h-0 + min-h-full stops the list from stretching it) and the list scrolls inside. */}
       <aside aria-labelledby="chapters-heading" className="paper stitched flex rotate-[0.6deg] flex-col rounded-xl px-5 pb-5 pt-5 lg:h-0 lg:min-h-full">
+        {stamp}
         <p className="pl-[2.6rem] font-hand text-xl leading-none text-campfire-deep">skip ahead</p>
         <h2 id="chapters-heading" className="pl-[2.6rem] font-display text-2xl font-extrabold tracking-tight">
           Chapters

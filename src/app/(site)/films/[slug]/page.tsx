@@ -16,12 +16,14 @@ import { PhotoDiary, TripPrint, viewerPhotos } from "@/components/film/TripPhoto
 import { ClockIcon, PinIcon } from "@/components/ui/icons";
 import { ShareButton } from "@/components/ui/ShareButton";
 import { BackLink } from "@/components/ui/BackLink";
+import { LivingPainting } from "@/components/scenes/LivingPainting";
 import { PassportStamp } from "@/components/ui/PassportStamp";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { site } from "@/config/site";
 import { CATEGORY_LABELS, REGION_LABELS, formatDate, getAllFilms, getFilm, getRelatedFilms } from "@/lib/films";
 import { thumbnailUrl, toIsoDuration, watchUrl } from "@/lib/youtube";
 import { illustration, snugMargins } from "@/lib/illustrations";
+import { sceneFor } from "@/lib/scenes";
 
 export function generateStaticParams() {
   return getAllFilms().map((f) => ({ slug: f.slug }));
@@ -60,6 +62,18 @@ export default async function FilmPage({ params }: PageProps<"/films/[slug]">) {
   // Journal entry number: the oldest film is entry 01 (same numbering as the home page stamp).
   const all = getAllFilms();
   const entry = all.length - all.findIndex((f) => f.slug === film.slug);
+
+  // The trip's painting brought to life, if there is a scene for it.
+  const living = sceneFor(film.map.landmark);
+  const stamp = (id: string, className: string) => (
+    <PassportStamp
+      id={id}
+      ring={`${film.location.name.toUpperCase()} · ${formatDate(film.published).toUpperCase()} ·`}
+      label={`ENTRY ${String(entry).padStart(2, "0")}`}
+      rough={0.6}
+      className={`stamp-thump rotate-12 text-campfire-deep/80 ${className}`}
+    />
+  );
 
   // VideoObject structured data, which helps the film show up in Google video results.
   const jsonLd = {
@@ -109,23 +123,25 @@ export default async function FilmPage({ params }: PageProps<"/films/[slug]">) {
           <ShareButton title={film.titleEn} text={`${film.titleEn} by ${site.name}`} className="mt-6" />
           </div>
           {/* Passport stamp for the day this entry was filmed */}
-          <PassportStamp
-            id="film"
-            ring={`${film.location.name.toUpperCase()} · ${formatDate(film.published).toUpperCase()} ·`}
-            label={`ENTRY ${String(entry).padStart(2, "0")}`}
-            rough={0.6}
-            className="stamp-thump hidden w-40 shrink-0 rotate-12 text-campfire-deep/80 md:block lg:w-48"
-          />
+          {stamp("film", `hidden w-40 shrink-0 md:block lg:w-48 ${living ? "lg:hidden" : ""}`)}
+          {/* Desktop: the living painting takes the stamp's place; the stamp goes on the chapters card */}
+          {living && (
+            <LivingPainting scene={living} className="hidden w-[400px] shrink-0 lg:block" />
+          )}
         </div>
       </header>
 
       <PhotoLightbox photos={viewerPhotos(film)} title={film.titleEn}>
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-        <FilmWatch film={film} />
+        <FilmWatch film={film} stamp={living && stamp("chapters", "pointer-events-none absolute -right-4 -top-6 z-10 hidden w-32 lg:block")} />
 
         {/* Phones and tablets: the trip's painting opens the story (on desktop it's on the luggage tag) */}
-        {/* eslint-disable-next-line @next/next/no-img-element -- decorative */}
-        <img src={illustration(film.map.landmark)} alt="" width={512} height={512} loading="lazy" data-reveal="zoom" style={snugMargins(film.map.landmark, 256, 40, 14)} className="mx-auto aspect-square w-full max-w-64 lg:hidden" />
+        {living ? (
+          <LivingPainting scene={living} style={snugMargins(film.map.landmark, 256, 40, 14)} className="mx-auto w-full max-w-64 lg:hidden" />
+        ) : (
+          // eslint-disable-next-line @next/next/no-img-element -- decorative
+          <img src={illustration(film.map.landmark)} alt="" width={512} height={512} loading="lazy" data-reveal="zoom" style={snugMargins(film.map.landmark, 256, 40, 14)} className="mx-auto aspect-square w-full max-w-64 lg:hidden" />
+        )}
 
         {/* The story zig-zags with the two main photos:
             text | photo 1, then photo 2 | more text (on phones: text, photo, text, photo). */}
@@ -191,9 +207,12 @@ export default async function FilmPage({ params }: PageProps<"/films/[slug]">) {
                 </g>
                 <circle cx="30" cy="14" r="3.2" fill="currentColor" />
               </svg>
-              {/* eslint-disable-next-line @next/next/no-img-element -- decorative */}
-              <img src={illustration(film.map.landmark)} alt="" loading="lazy" className="mx-auto -mt-2 -mb-3 aspect-square w-full max-w-64" />
-              <dl className="mt-5 text-sm">
+              {/* A living painting is already at the top of the page, so the tag doesn't repeat it */}
+              {!living && (
+                // eslint-disable-next-line @next/next/no-img-element -- decorative
+                <img src={illustration(film.map.landmark)} alt="" loading="lazy" className="mx-auto -mt-2 -mb-3 aspect-square w-full max-w-64" />
+              )}
+              <dl className={`text-sm ${living ? "mt-1" : "mt-5"}`}>
                 {[
                   ["Where", film.location.full],
                   ["Region", REGION_LABELS[film.location.region]],

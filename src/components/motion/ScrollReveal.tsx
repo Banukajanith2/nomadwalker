@@ -47,16 +47,24 @@ export function ScrollReveal() {
     // Wait until the page has loaded and React is idle before marking anything: parts of
     // the page can hydrate after this component, and React reports any data-shown it
     // finds there as a hydration mismatch.
-    let idle = 0;
+    // Each kind of wait is cancelled by its own function: idle jobs and timers are numbered
+    // separately, so clearTimeout() with an idle id once cancelled the timer React uses to
+    // show the page, and it stayed on the loading screen.
+    let cancel = () => {};
     const start = () => {
-      idle = window.requestIdleCallback ? window.requestIdleCallback(firstPass, { timeout: 600 }) : window.setTimeout(firstPass, 200);
+      if (window.requestIdleCallback) {
+        const id = window.requestIdleCallback(firstPass, { timeout: 600 });
+        cancel = () => window.cancelIdleCallback(id);
+      } else {
+        const id = window.setTimeout(firstPass, 200);
+        cancel = () => window.clearTimeout(id);
+      }
     };
     if (document.readyState === "complete") start();
     else window.addEventListener("load", start, { once: true });
     return () => {
       window.removeEventListener("load", start);
-      if (window.cancelIdleCallback) window.cancelIdleCallback(idle);
-      window.clearTimeout(idle);
+      cancel();
       io.disconnect();
       mo.disconnect();
     };
