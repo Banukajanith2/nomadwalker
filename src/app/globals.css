@@ -18,6 +18,7 @@
   --color-campfire: #f28c28; /* the single warm accent: CTAs, pins */
   --color-campfire-deep: #c9650f;
   --color-mist: #eaf4f7;
+  --color-stamp: #a63d17; /* red ink of the date stamps on film cards */
 
   --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
@@ -711,6 +712,108 @@ path.draw-in {
     linear-gradient(#000 0 0) content-box;
 }
 
+/* The film polaroids (FilmCard.tsx).
+   The border takes the standout colour of the trip's own thumbnail (--hue, found by
+   scripts/build-thumbnail-hues.mjs) as a pastel. Softness for every card is set here. */
+:root {
+  --frame-lightness: 0.73;
+  --frame-chroma: 0.06;
+}
+.pola { border: 10px solid var(--color-sand); background: linear-gradient(170deg, #fffefa 0%, #fffdf5 60%, #f8f2e2 100%); }
+.pola[style*="--hue"] { border-color: oklch(var(--frame-lightness) var(--frame-chroma) var(--hue)); }
+.pola-photo::after { /* the photo sits slightly below the frame */
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 1px 4px rgb(12 54 70 / 0.45), inset 0 0 0 1px rgb(12 54 70 / 0.12);
+  pointer-events: none;
+}
+/* Develops from pale to full colour: on load, or when a card further down scrolls into view. */
+.pola-develop { animation: pola-develop 2.6s cubic-bezier(0.4, 0, 0.3, 1) backwards; }
+[data-reveal][data-shown="false"] .pola-develop { animation: none; filter: sepia(0.5) saturate(0.15) contrast(0.4) brightness(1.35); }
+[data-reveal][data-shown="true"] .pola-develop { animation-delay: calc(var(--d, 0s) + 0.3s); }
+@keyframes pola-develop {
+  from { filter: sepia(0.5) saturate(0.15) contrast(0.4) brightness(1.35); }
+  50% { filter: sepia(0.35) saturate(0.5) contrast(0.7) brightness(1.15); }
+  to { filter: sepia(0) saturate(1) contrast(1) brightness(1); }
+}
+.pola-stamp { color: var(--color-stamp); border-color: currentColor; opacity: 0.85; mix-blend-mode: multiply; }
+@media (prefers-reduced-motion: reduce) {
+  .pola-develop { animation: none !important; filter: none !important; }
+}
+
+/* The contact postcard: arrives closed (photo side up, in the middle of its space), then the
+   flap swings open towards you at the fold. Side by side it opens like a book; stacked on
+   phones it opens upwards. It ends at transform: none, so the text is perfectly sharp. */
+.postcard {
+  --shut: rotateX(-177deg);
+  --middle: 0 -50%;
+  --half: 1 0.5;
+  position: relative;
+  display: grid;
+  grid-auto-rows: 1fr; /* equal halves, so the photo covers the lower one exactly */
+  perspective: 5000px; /* a flat swing, so it stays clear of the title on phones */
+  animation: postcard-slide 1.4s var(--fold) var(--open) both;
+  --fold: cubic-bezier(0.45, 0.05, 0.25, 1);
+  --open: 1.1s;
+}
+.postcard .paper { box-shadow: none; } /* one shadow for the whole card, not one per half */
+.postcard-shadow {
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  box-shadow: 0 10px 30px -14px rgba(12, 54, 70, 0.45), 0 2px 6px -2px rgba(12, 54, 70, 0.15);
+  transform-origin: 100% 100%;
+  animation: postcard-shadow 1.4s var(--fold) var(--open) both;
+}
+.postcard-flap {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  transform-style: preserve-3d;
+  transform-origin: 50% 100%;
+  animation: postcard-open 1.4s var(--fold) var(--open) both;
+}
+.postcard-face,
+.postcard-front { backface-visibility: hidden; }
+.postcard-front {
+  position: absolute;
+  inset: 0;
+  transform: rotateX(180deg);
+  pointer-events: none;
+}
+.postcard-base { position: relative; }
+/* The light changing as it opens: the message starts in shade, and the flap shades the base. */
+.postcard-face::after,
+.postcard-base::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #0c3646;
+  pointer-events: none;
+  animation: postcard-shade 1.4s var(--fold) var(--open) both;
+}
+.postcard-base::after { top: -2px; } /* over the dashed fold line too */
+@media (min-width: 768px) {
+  .postcard {
+    --shut: rotateY(177deg);
+    --middle: -25% 0;
+    --half: 0.5 1;
+    perspective: 2600px;
+    grid-template-columns: 1fr 1fr;
+  }
+  .postcard-flap { transform-origin: 100% 50%; }
+  .postcard-front { transform: rotateY(180deg); }
+  .postcard-base::after { top: 0; left: -2px; }
+}
+@keyframes postcard-slide { from { translate: var(--middle); } to { translate: none; } }
+/* waits until the flap is past upright, so no empty outline shows ahead of the paper */
+@keyframes postcard-shadow { from, 42% { scale: var(--half); animation-timing-function: ease-out; } to { scale: 1; } }
+@keyframes postcard-open { from { transform: var(--shut); } to { transform: none; } }
+@keyframes postcard-shade { from { opacity: 0.45; } to { opacity: 0; } }
+
 /* ------------------------------------------------------------------ */
 /* Trip photos (TripPhotos.tsx, PhotoLightbox.tsx)                    */
 /* ------------------------------------------------------------------ */
@@ -834,13 +937,31 @@ path.draw-in {
     from { opacity: 0; translate: 32px 0; }
   }
 }
+/* The folded paper map (MapFold.tsx). Until it's open there is no card behind it and no
+   tape on the corners; the tapes are pressed on once it lies flat. */
+.map-frame { --folds: 4; --zig: 8px; --rim: 10px; } /* --zig: how deep the zigzag stays once open; --rim: the paper margin around the map */
+@media (min-width: 768px) { .map-frame { --folds: 6; --zig: 13px; --rim: 18px; } }
+.map-rim { background: #fff4dc; }
+.map-fold { perspective: 1500px; transform-style: preserve-3d; } /* preserve-3d: folds hide each other by depth */
+.map-fold > * { animation: lb-fade 0.9s ease-out both; } /* the paper fades in while it starts to open */
+.map-appear { animation: lb-fade 0.7s ease-out both; }
+.map-shadow { filter: drop-shadow(0 1px 8px rgb(12 54 70 / 0.35)); }
+.map-frame:has([data-folded]) .map-tape { opacity: 0; }
+.map-frame:not(:has([data-folded])) .map-tape { animation: tape-press 0.45s cubic-bezier(0.3, 1.3, 0.5, 1) 0.2s backwards; }
+.map-frame:not(:has([data-folded])) .map-tape ~ .map-tape { animation-delay: 0.6s; } /* left, then right, then the pins */
+@keyframes tape-press { from { opacity: 0; scale: 1.35; translate: 0 -26px; } 45% { opacity: 1; } }
+.map-wait { animation: lb-fade 0.5s 2s both; } /* only on a slow connection, over the half-open paper */
+.map-creases {
+  /* one tile = two folds; FullMap.tsx sets its size and position so it moves with the map */
+  background: linear-gradient(90deg, rgb(12 54 70 / 0.01) 50%, rgb(12 54 70 / 0.1) 50%) repeat-x; /* as MapFold leaves them */
+}
 /* MapLibre controls in the site's colours */
 .maplibregl-ctrl-group { border-radius: 12px !important; box-shadow: 0 6px 16px -6px rgb(12 54 70 / 0.5) !important; }
 .maplibregl-ctrl-attrib { font-size: 11px; }
 /* "Use Ctrl + scroll to zoom" note (cooperative gestures) in the site's look */
 .maplibregl-cooperative-gesture-screen { background: rgb(12 54 70 / 0.55) !important; font-family: var(--font-sans); font-weight: 800; font-size: 1.1rem !important; }
-/* keep the controls above the footer waves that overlap the map (/map) */
-.maplibregl-map .maplibregl-ctrl-bottom-left { bottom: var(--map-foot, 0px); }
+/* keep the controls inside the map's paper margin (/map) */
+.maplibregl-map .maplibregl-ctrl-bottom-left { bottom: var(--map-foot, 0px); left: var(--rim, 0px); }
 @media (prefers-reduced-motion: reduce) {
   .pin-drop, .panel-in { animation: none; }
 }

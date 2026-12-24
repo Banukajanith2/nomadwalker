@@ -16,12 +16,15 @@
  *    Lanka gazetteer, /api/places) or use the phone's location, and the driving route
  *    is drawn on the map with its distance and time (/api/route, OpenRouteService).
  *    "Open in Google Maps" always works, even without a starting point.
+ *  - It arrives as a folded paper zigzag and is pulled open once loaded (MapFold.tsx). A link to
+ *    one trip skips that and goes straight to the place.
  */
 import "maplibre-gl/dist/maplibre-gl.css";
 import type { GeoJSONSource, Map as MLMap, StyleSpecification } from "maplibre-gl";
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { MapFold } from "@/components/map/MapFold";
 import { ROUTE, STYLE_URL, recolour } from "@/components/map/mapStyle";
 
 export interface FullMapTrip {
@@ -65,14 +68,21 @@ const boundsOf = (pts: { lat: number; lon: number }[]): [LngLat, LngLat] => [
 ];
 
 /**
- * How much of the map's bottom the footer waves cover, in px (the page sets --map-foot
- * on the section). Controls, the panel and every fit stay above it.
+ * How much of the map's bottom the paper margin and its zigzag take, in px (the page sets
+ * --map-foot on the section). Controls, the panel and every fit stay above it.
  */
 const footPx = (el: HTMLElement | null) => {
   const v = el ? getComputedStyle(el).getPropertyValue("--map-foot").trim() : "";
   const n = parseFloat(v) || 0;
   return v.endsWith("rem") ? n * parseFloat(getComputedStyle(document.documentElement).fontSize) : n;
 };
+
+/** A clip-path whose top edge runs through these points, and whose bottom edge mirrors it. */
+const zigzag = (points: [number, number][]) =>
+  `polygon(${[
+    ...points.map(([x, y]) => `${x.toFixed(1)}px ${y.toFixed(1)}px`),
+    ...[...points].reverse().map(([x, y]) => `${x.toFixed(1)}px calc(100% - ${y.toFixed(1)}px)`),
+  ].join(", ")})`;
 
 const ISLAND: [LngLat, LngLat] = [
   [79.6, 5.9],
@@ -84,9 +94,16 @@ export function FullMap({ trips }: { trips: FullMapTrip[] }) {
   const boxRef = useRef<HTMLDivElement>(null);
   const layerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MLMap | null>(null);
+  const creasesRef = useRef<HTMLDivElement>(null);
+  const sheetRef = useRef<HTMLDivElement>(null); // the map's paper, cut to a zigzag along the top and bottom
+  const shadowRef = useRef<HTMLDivElement>(null);
+  const printRef = useRef<HTMLDivElement>(null); // the map itself, printed inside the paper margin
+  const foldRef = useRef<{ west: number; east: number } | null>(null); // two folds of the paper, as longitudes
 
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [sheet, setSheet] = useState<HTMLCanvasElement | null>(null); // the loaded map as a picture, for the folds
+  const [open, setOpen] = useState(false); // unfolded: the live map, pins and buttons take over
   const [groups, setGroups] = useState<Group[]>([]);
   const [selected, setSelected] = useState<string | null>(null);
   const [intro, setIntro] = useState(true);
@@ -115,7 +132,7 @@ export function FullMap({ trips }: { trips: FullMapTrip[] }) {
     setGroups(out.map((g) => ({ key: g.members.map((m) => m.slug).join("|"), lat: g.lat, lon: g.lon, members: g.members })));
   }, [trips]);
 
-  /** Move every pin to its spot for the current view. */
+  /** Move every pin, and the paper's fold lines, to their spots for the current view. */
   const place = useCallback(() => {
     const map = mapRef.current;
     if (!map) return;
@@ -123,6 +140,42 @@ export function FullMap({ trips }: { trips: FullMapTrip[] }) {
       const p = map.project([Number(el.dataset.lon), Number(el.dataset.lat)]);
       el.style.transform = `translate3d(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px, 0)`;
     });
+    // The folds belong to the paper: fixed to the map where they were when it opened, so
+    // they move with it and spread apart when zooming in.
+    const creases = creasesRef.current;
+    if (!creases) return;
+    if (!foldRef.current) {
+      const pair = (creases.clientWidth * 2) / (Number(getComputedStyle(creases).getPropertyValue("--folds")) || 6);
+      foldRef.current = { west: map.unproject([0, 0]).lng, east: map.unproject([pair, 0]).lng };
+    }
+    const lat = map.getCenter().lat;
+    const x = map.project([foldRef.current.west, lat]).x;
+    const pair = map.project([foldRef.current.east, lat]).x - x;
+    creases.style.backgroundPositionX = `${x.toFixed(1)}px`;
+    creases.style.backgroundSize = `${pair.toFixed(1)}px 100%`;
+    // The top and bottom edges follow the same folds: out at one line, --zig in at the next.
+    const width = creases.clientWidth;
+    const zig = parseFloat(getComputedStyle(creases).getPropertyValue("--zig")) || 0;
+    const half = pair / 2;
+    const edge: [number, number][] = [];
+    for (let k = Math.floor(-x / half); ; k++) {
+      edge.push([x + k * half, k % 2 ? zig : 0]);
+      if (x + k * half >= width) break;
+    }
+    const cut = zigzag(edge);
+    if (sheetRef.current) sheetRef.current.style.clipPath = cut;
+    if (shadowRef.current) shadowRef.current.style.clipPath = cut;
+    // The margin (--rim) runs along both zigzags and down both sides.
+    const rim = parseFloat(getComputedStyle(creases).getPropertyValue("--rim")) || 0;
+    const top = (at: number) => {
+      const f = (at - x) / half;
+      const k = Math.floor(f);
+      return rim + zig * (k % 2 ? 1 - (f - k) : f - k);
+    };
+    const inner = [rim];
+    for (let k = Math.ceil((rim - x) / half); x + k * half < width - rim; k++) inner.push(x + k * half);
+    inner.push(width - rim);
+    if (printRef.current) printRef.current.style.clipPath = zigzag(inner.map((at) => [at, top(at)]));
   }, []);
 
   /** The overview: every trip in view. */
@@ -272,10 +325,39 @@ export function FullMap({ trips }: { trips: FullMapTrip[] }) {
           mapMountedBefore = true;
           if (reloadedHere) {
             if (slug) window.history.replaceState(null, "", "/map");
-          } else if (slug && trips.some((t) => t.slug === slug)) setTimeout(() => select(slug), 400);
+          } else if (slug && trips.some((t) => t.slug === slug)) {
+            setOpen(true);
+            setTimeout(() => select(slug), 400);
+            return;
+          }
+          if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            setOpen(true);
+            return;
+          }
+          // Take the picture once every tile and name is drawn (or after 2.5 s on a slow
+          // connection). It has to be copied during a render: WebGL clears its canvas after.
+          let taken = false;
+          const take = () => {
+            if (taken || !alive) return;
+            taken = true;
+            m.once("render", () => {
+              const from = m.getCanvas();
+              const copy = document.createElement("canvas");
+              copy.width = from.width;
+              copy.height = from.height;
+              copy.getContext("2d")!.drawImage(from, 0, 0);
+              setSheet(copy);
+            });
+            m.triggerRepaint();
+          };
+          m.once("idle", take);
+          setTimeout(take, 2500);
         });
       } catch {
-        if (alive) setFailed(true);
+        if (alive) {
+          setFailed(true);
+          setOpen(true);
+        }
       }
     })();
     return () => {
@@ -289,10 +371,10 @@ export function FullMap({ trips }: { trips: FullMapTrip[] }) {
 
   // Pins drop in one by one the first time only.
   useEffect(() => {
-    if (!ready) return;
-    const t = setTimeout(() => setIntro(false), 1600);
+    if (!open) return;
+    const t = setTimeout(() => setIntro(false), 2700);
     return () => clearTimeout(t);
-  }, [ready]);
+  }, [open]);
 
   // Put pins in place after each render (new groups).
   useLayoutEffect(() => {
@@ -338,24 +420,36 @@ export function FullMap({ trips }: { trips: FullMapTrip[] }) {
   };
 
   return (
-    <div ref={rootRef} className="relative size-full overflow-hidden bg-island">
+    <div ref={rootRef} className={`relative size-full ${open && !sheet ? "map-appear" : ""}`}>
+      {/* The paper's shadow: its own piece, since the cut edge would clip a box-shadow */}
+      {open && (
+        <div aria-hidden className="map-shadow pointer-events-none absolute inset-0">
+          <div ref={shadowRef} className="map-rim size-full" />
+        </div>
+      )}
+      <div ref={sheetRef} className={`absolute inset-0 overflow-hidden ${failed ? "bg-island" : open ? "map-rim" : ""}`}>
       {/* The container's className must never change after MapLibre adds its own classes
-          (a React re-render would wipe them), so the fade-in is on a wrapper. size-full as
+          (a React re-render would wipe them), so showing it is on a wrapper. size-full as
           well: MapLibre's CSS makes the container position: relative. */}
-      <div className={`absolute inset-0 transition-opacity duration-700 ${ready ? "opacity-100" : "opacity-0"}`}>
+      <div ref={printRef} inert={!open} className={`absolute inset-0 ${ready && open ? "" : "opacity-0"}`}>
         <div ref={boxRef} className="absolute inset-0 size-full" />
       </div>
+
+      {/* The folds stay faintly visible on the open map, like on real paper */}
+      {ready && open && <div ref={creasesRef} aria-hidden className="map-creases pointer-events-none absolute inset-0" />}
+      {!open && <MapFold sheet={sheet} onOpen={() => setOpen(true)} />}
 
       {/* Photo pins */}
       <div ref={layerRef} className="pointer-events-none absolute inset-0">
         {ready &&
+          open &&
           groups.map((g, i) => {
             const top = g.members.find((m) => m.slug === selected) ?? g.members[0];
             const n = g.members.length;
             const on = n === 1 && top.slug === selected;
             return (
               <div key={g.key} data-lon={g.lon} data-lat={g.lat} className={`absolute left-0 top-0 ${on ? "z-30" : "z-10 hover:z-20 focus-within:z-20"}`}>
-                <div className={intro ? "pin-drop" : "pin-shadow"} style={intro ? { animationDelay: `${Math.min(i * 90, 900)}ms` } : undefined}>
+                <div className={intro ? "pin-drop" : "pin-shadow"} style={intro ? { animationDelay: `${1000 + Math.min(i * 90, 900)}ms` /* after the tapes */ } : undefined}>
                   <button
                     type="button"
                     data-group={g.key}
@@ -372,8 +466,11 @@ export function FullMap({ trips }: { trips: FullMapTrip[] }) {
           })}
       </div>
 
-      {!ready && (
-        <p className="absolute inset-0 grid place-items-center font-hand text-3xl text-white/90">{failed ? "The map couldn't load. Try again in a moment." : "Unfolding the map…"}</p>
+      {failed && <p className="absolute inset-0 grid place-items-center font-hand text-3xl text-white/90">The map couldn&apos;t load. Try again in a moment.</p>}
+      {!open && !sheet && (
+        <p role="status" className="map-wait absolute inset-x-0 top-24 z-20 text-center font-hand text-3xl text-white/90">
+          Unfolding the map…
+        </p>
       )}
 
       {/* Back to the overview (the page title sits above the map, on the paper) */}
@@ -381,14 +478,14 @@ export function FullMap({ trips }: { trips: FullMapTrip[] }) {
         <button
           type="button"
           onClick={() => select(null)}
-          className="pile-swap absolute left-[4.75rem] top-4 z-20 rounded-full bg-paper px-4 py-2 text-sm font-extrabold text-ink shadow-[0_8px_20px_-8px_rgba(12,54,70,.6)] ring-1 ring-ink/10 transition hover:-translate-y-0.5sm:left-[6.25rem] sm:top-8 max-lg:hidden"
+          className="pile-swap absolute left-[4.75rem] top-4 z-20 rounded-full bg-paper px-4 py-2 text-sm font-extrabold text-ink shadow-[0_8px_20px_-8px_rgba(12,54,70,.6)] ring-1 ring-ink/10 transition hover:-translate-y-0.5 sm:left-[6.75rem] sm:top-12 max-lg:hidden"
         >
           ← Show all trips
         </button>
       )}
 
       {/* Zoom buttons: top-left corner of the map, the first part of it on screen */}
-      <div className="absolute left-4 top-4 z-20 flex flex-col overflow-hidden rounded-xl bg-paper shadow-[0_8px_20px_-8px_rgba(12,54,70,.6)] ring-1 ring-ink/10 sm:left-8 sm:top-8">
+      <div className={`${open ? "pile-swap" : "invisible"} absolute left-5 top-7 z-20 flex flex-col overflow-hidden rounded-xl bg-paper shadow-[0_8px_20px_-8px_rgba(12,54,70,.6)] ring-1 ring-ink/10 sm:left-10 sm:top-12`}>
         <button type="button" aria-label="Zoom in" onClick={() => mapRef.current?.zoomIn()} className="grid size-11 place-items-center text-2xl font-bold text-ink transition hover:bg-campfire/20">
           +
         </button>
@@ -399,6 +496,7 @@ export function FullMap({ trips }: { trips: FullMapTrip[] }) {
       </div>
 
       {trip && <TripPanel key={trip.slug} trip={trip} onClose={() => select(null)} onRoute={showRoute} onClearRoute={clearRoute} />}
+      </div>
     </div>
   );
 }

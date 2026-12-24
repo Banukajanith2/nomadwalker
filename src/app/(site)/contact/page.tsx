@@ -1,7 +1,10 @@
 /**
  * Contact page, styled as a postcard: a handwritten note on the left, and on the
  * right a perforated postage stamp, a postmark and the "address" (the email link).
+ * It arrives closed, photo side up, and opens once at its middle fold (.postcard in
+ * globals.css; CSS only, so it needs no script).
  */
+import Image from "next/image";
 import { LivingPainting } from "@/components/scenes/LivingPainting";
 import type { Metadata } from "next";
 import { PassportStamp } from "@/components/ui/PassportStamp";
@@ -32,11 +35,23 @@ export default function ContactPage() {
 
       {/* The postcard */}
       <div className="diary-drop relative mx-auto mt-12 max-w-4xl [--r:-1deg]">
-        <span aria-hidden className="tape tape-kraft -top-3 left-10 z-10 -rotate-6" />
-        <span aria-hidden className="tape tape-ocean -top-3 right-10 z-10 rotate-6" />
-        <div className="paper grid rounded-md p-6 sm:p-10 md:grid-cols-2 md:gap-0">
-          {/* Left: the message */}
-          <div className="flex flex-col md:pr-10">
+        {/* The tapes stick once the card lies open */}
+        <span aria-hidden className="tape tape-kraft tape-stick -top-3 left-10 z-10 -rotate-6 [--d:2.3s]" />
+        <span aria-hidden className="tape tape-ocean tape-stick -top-3 right-10 z-10 rotate-6 [--d:2.45s]" />
+        <div className="postcard">
+          <div aria-hidden className="postcard-shadow" />
+          {/* Left (top on phones): the half that swings open. Message inside, photo outside. */}
+          <div className="postcard-flap">
+          <div aria-hidden className="postcard-front rounded-md bg-white p-3">
+            <div className="relative size-full overflow-hidden bg-ocean">
+              <Image src="/photos/hero/highland-walker.png" alt="" fill preload sizes="(min-width: 768px) 800px, 720px" className="object-cover object-[69%_50%]" />
+              <p className="absolute inset-x-0 top-[9%] text-center text-[#fff4dc] [text-shadow:0_2px_10px_rgba(12,54,70,.65)]">
+                <span className="block font-hand text-3xl">Greetings from</span>
+                <span className="block font-display text-5xl font-extrabold tracking-tight sm:text-6xl">Sri Lanka</span>
+              </p>
+            </div>
+          </div>
+          <div className="postcard-face paper flex flex-col rounded-t-md p-6 pb-10 sm:p-10 md:rounded-l-md md:rounded-tr-none">
             <p className="font-hand text-3xl text-campfire-deep">Hi there,</p>
             <p className="mt-3 text-lg leading-relaxed text-ink/85">
               For brand partnerships, gear collaborations, location features or just to say hi, drop me an email.
@@ -59,15 +74,16 @@ export default function ContactPage() {
               </div>
             </div>
           </div>
+          </div>
 
           {/* Right: stamp, postmark and address */}
-          <div className="relative mt-10 border-t-2 border-dashed border-ink/15 pt-8 md:mt-0 md:border-l-2 md:border-t-0 md:pl-10 md:pt-0">
+          <div className="postcard-base paper flex flex-col rounded-b-md border-t-2 border-dashed border-ink/15 p-6 pt-8 sm:p-10 md:rounded-r-md md:rounded-bl-none md:border-l-2 md:border-t-0">
             <div className="flex justify-end">
               <div className="relative">
                 {/* Perforated postage stamp. The shadow is a drop-shadow on a wrapper
                     so it follows the perforations (a box-shadow would be masked away). */}
                 <div className="rotate-3 drop-shadow-[0_3px_5px_rgba(12,54,70,.35)]">
-                <div className="postage w-30 bg-white sm:w-34">
+                <div className="postage w-42 bg-white md:w-34">
                   <div className="p-1.5">
                   <div className="relative flex aspect-[4/5] flex-col items-center justify-end overflow-hidden bg-linear-to-b from-[#8fd0ea] to-ocean pb-2">
                     {/* eslint-disable-next-line @next/next/no-img-element -- decorative */}
@@ -83,13 +99,13 @@ export default function ContactPage() {
                   ring="NOMAD WALKER · POST · SRI LANKA ·"
                   label="HELLO!"
                   rough={0.7}
-                  className="absolute -bottom-10 -left-24 w-28 -rotate-12 text-night/60"
+                  className="stamp-thump absolute -bottom-8 -left-28 w-36 -rotate-12 md:-bottom-10 md:-left-24 md:w-28 text-night/60 [--d:2.5s]"
                 />
               </div>
             </div>
 
             {/* Address lines */}
-            <dl className="mt-10 space-y-1">
+            <dl className="mt-auto space-y-1 pt-10 md:mt-0">
               <div className="flex items-baseline gap-3 border-b-2 border-dotted border-ink/20 pb-2">
                 <dt className="font-hand text-2xl text-campfire-deep">To:</dt>
                 <dd className="min-w-0">

@@ -65,21 +65,22 @@ export default function MapPage() {
         </div>
       </header>
 
-      {/* One big card with rounded top corners. It reaches down under the footer waves
-          (--map-foot = their height), so the bottom has no hard edge; isolate: the waves
-          paint over the whole map, panel included. Height: a full screen below the header.
-          The wrapper holds the washi tape on both top corners (the card itself clips). */}
-      <div className="relative -mb-16 sm:-mb-20">
+      {/* One big sheet of paper, exactly one screen tall (owner), with the page showing under
+          it before the footer waves. FullMap cuts its top and bottom edge to a small
+          zigzag at the folds. --map-foot = the paper margin plus the zigzag at the bottom:
+          buttons, the panel and every fit stay above it.
+          The wrapper holds the washi tape on both top corners. */}
+      <div className="map-frame relative mb-12 sm:mb-20">
         <section
           aria-label="Map of every trip"
-          className="relative isolate h-[calc(100svh-5.25rem+4rem)] min-h-[560px] overflow-hidden rounded-t-[20px] shadow-[0_-14px_30px_-20px_rgba(12,54,70,.6)] [--map-foot:4rem] sm:h-[calc(100svh-5.25rem+5rem)] sm:rounded-t-[32px] sm:[--map-foot:5rem]"
+          className="map-card relative isolate h-[100svh] min-h-[560px] [--map-foot:18px] sm:[--map-foot:31px]"
         >
           <FullMap trips={trips} />
         </section>
         {/* eslint-disable-next-line @next/next/no-img-element -- decorative washi tape */}
-        <img src="/items/tape1.webp" alt="" aria-hidden className="pointer-events-none absolute -left-6 -top-5 z-10 w-28 -rotate-[20deg] drop-shadow-sm sm:-left-12 sm:-top-7 sm:w-48" />
+        <img src="/items/tape1.webp" alt="" aria-hidden className="map-tape pointer-events-none absolute -left-6 -top-5 z-10 w-28 -rotate-[20deg] drop-shadow-sm sm:-left-12 sm:-top-7 sm:w-48" />
         {/* eslint-disable-next-line @next/next/no-img-element -- decorative washi tape */}
-        <img src="/items/tape3.webp" alt="" aria-hidden className="pointer-events-none absolute -right-6 -top-5 z-10 w-28 rotate-[20deg] drop-shadow-sm sm:-right-12 sm:-top-7 sm:w-48" />
+        <img src="/items/tape3.webp" alt="" aria-hidden className="map-tape pointer-events-none absolute -right-6 -top-5 z-10 w-28 rotate-[20deg] drop-shadow-sm sm:-right-12 sm:-top-7 sm:w-48" />
       </div>
     </>
   );

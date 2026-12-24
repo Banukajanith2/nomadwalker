@@ -1,10 +1,14 @@
 "use client";
 
 /**
- * A film as a "postcard" pinned to the page.
+ * A film as a polaroid: the photo on top, and the title on the white part
+ * below it, with the place and an inked date stamp.
+ *
+ * It develops like a real polaroid (pale to full colour) when it comes into view
+ * (.pola-* in globals.css).
  *
  * Hover behaviour:
- *  - Always: the card lifts and straightens, and the photo stack behind it fans out.
+ *  - Always: the card lifts and straightens, the photo stack behind it fans out.
  *  - Desktop (real mouse) + film has `previewVideo`: a short muted clip plays.
  *    The clip is only downloaded on first hover, so phones never load it.
  *
@@ -13,7 +17,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, ViewTransition } from "react";
-import { CATEGORY_LABELS } from "@/lib/labels";
+import { CATEGORY_LABELS, formatDate } from "@/lib/labels";
 import type { Film } from "@/lib/types";
 import { thumbnailUrl } from "@/lib/youtube";
 import { PinIcon } from "@/components/ui/icons";
@@ -86,7 +90,7 @@ export function FilmCard({ film, tilt = 0, eager = false, as: Heading = "h3" }: 
 
   return (
     <article
-      className="group relative [perspective:900px]"
+      className="group relative h-full [perspective:900px]"
       style={{ "--tilt": `${tilt}deg` } as React.CSSProperties}
       onMouseEnter={startPreview}
       onMouseMove={onMove}
@@ -111,10 +115,11 @@ export function FilmCard({ film, tilt = 0, eager = false, as: Heading = "h3" }: 
         ))}
       </div>
 
-      {/* The postcard */}
+      {/* The polaroid */}
       <Link
         href={`/films/${film.slug}`}
-        className="relative block rotate-(--tilt) rounded-sm bg-white p-2.5 pb-4 shadow-[0_10px_30px_-12px_rgba(12,54,70,.45)] transition-[rotate,translate,box-shadow,transform] duration-500 ease-out [transform:rotateX(var(--rx,0deg))_rotateY(var(--ry,0deg))] [transform-style:preserve-3d] group-hover:-translate-y-2 group-hover:rotate-0 group-hover:shadow-[0_28px_45px_-18px_rgba(12,54,70,.6)] motion-reduce:transform-none"
+        style={film.hue === undefined ? undefined : ({ "--hue": film.hue } as React.CSSProperties)}
+        className="pola relative flex h-full rotate-(--tilt) flex-col rounded-[3px] p-2.5 pb-3.5 shadow-[0_10px_30px_-12px_rgba(12,54,70,.45)] transition-[rotate,translate,box-shadow,transform] duration-500 ease-out [transform:rotateX(var(--rx,0deg))_rotateY(var(--ry,0deg))] [transform-style:preserve-3d] group-hover:-translate-y-2 group-hover:rotate-0 group-hover:shadow-[0_28px_45px_-18px_rgba(12,54,70,.6)] motion-reduce:transform-none"
       >
         {/* Glare that follows the cursor */}
         <span
@@ -122,10 +127,10 @@ export function FilmCard({ film, tilt = 0, eager = false, as: Heading = "h3" }: 
           className="pointer-events-none absolute inset-0 z-10 rounded-sm opacity-0 transition-opacity duration-500 group-hover:opacity-100"
           style={{ background: "radial-gradient(circle at var(--gx,50%) var(--gy,50%), rgba(255,255,255,.35), transparent 55%)" }}
         />
-        <div className="relative aspect-video overflow-hidden rounded-xs bg-mist">
+        <div className="pola-photo relative aspect-video overflow-hidden rounded-[2px] bg-mist">
           {/* Morphs into the film page header when the card is clicked (View Transitions). */}
           <ViewTransition name={`film-${film.slug}`} share="morph" default="none">
-            <div className="absolute inset-0">
+            <div className="pola-develop absolute inset-0">
               <Image
                 src={thumbnailUrl(film.youtubeId)}
                 alt=""
@@ -152,24 +157,32 @@ export function FilmCard({ film, tilt = 0, eager = false, as: Heading = "h3" }: 
           </span>
         </div>
 
-        <div className="px-1.5 pt-3">
-          <p className="flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-campfire-deep">
-            <PinIcon className="size-3.5" />
-            {film.location.name}
-          </p>
-          <Heading className="mt-1 font-display text-lg font-bold leading-snug text-ink">{film.titleEn}</Heading>
+        <div className="flex grow flex-col px-1.5 pt-4">
+          <Heading className="font-display text-lg font-bold leading-snug text-ink">{film.titleEn}</Heading>
           {film.titleSi && (
-            <p lang="si" className="mt-0.5 text-sm text-muted">
+            <p lang="si" className="mt-1.5 text-sm leading-relaxed text-muted">
               {film.titleSi}
             </p>
           )}
-          <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Categories">
-            {film.categories.map((c) => (
-              <li key={c} className="rounded-full bg-mist px-2.5 py-0.5 text-xs font-semibold text-ocean-deep">
-                {CATEGORY_LABELS[c]}
-              </li>
-            ))}
-          </ul>
+          <div className="mt-auto flex items-end justify-between gap-2 pt-4">
+            <div className="min-w-0">
+              <p className="flex items-center gap-1 text-sm font-bold text-ink">
+                <PinIcon className="size-4 shrink-0 text-campfire-deep" />
+                {film.location.name}
+              </p>
+              <ul className="mt-0.5 flex flex-wrap gap-x-1.5 font-hand text-lg leading-tight text-ocean-deep" aria-label="Categories">
+                {film.categories.map((c, i) => (
+                  <li key={c}>
+                    {CATEGORY_LABELS[c].toLowerCase()}
+                    {i < film.categories.length - 1 && <span aria-hidden> ·</span>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <time dateTime={film.published} className="pola-stamp shrink-0 -rotate-6 rounded-[4px] border-2 px-2 py-1 font-display text-xs font-extrabold uppercase tracking-wider">
+              {formatDate(film.published)}
+            </time>
+          </div>
         </div>
       </Link>
     </article>

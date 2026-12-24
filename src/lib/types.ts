@@ -76,6 +76,8 @@ export interface Film {
   duration: string;
   location: FilmLocation;
   categories: Category[];
+  /** Hue (0-360) of the thumbnail's standout colour, for the card border (scripts/build-thumbnail-hues.mjs). */
+  hue?: number;
   /** One or two sentences, first person, used on cards and in SEO descriptions. */
   summary: string;
   /** "About this trip" on the film page: a few short first-person paragraphs. */

@@ -11,6 +11,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { imageSize } from "@/lib/imageSize";
+import thumbnailHues from "@/data/thumbnail-hues.json";
 import type { Category, Chapter, Film, Landmark, Region, TripPhoto } from "@/lib/types";
 
 const TRIPS_DIR = path.join(process.cwd(), "content", "trips");
@@ -76,9 +77,11 @@ function toMainPhoto(slug: string, p: PhotoEntry): TripPhoto | null {
 function toFilm(slug: string, t: TripEntry): Film {
   const photos = toPhotos(t.photos);
   const mainPhotos: Film["mainPhotos"] = [toMainPhoto(slug, t.mainPhoto1), toMainPhoto(slug, t.mainPhoto2)];
+  const youtubeId = parseYoutubeId(t.youtube);
   return {
     slug,
-    youtubeId: parseYoutubeId(t.youtube),
+    youtubeId,
+    hue: (thumbnailHues as Record<string, number | null>)[youtubeId] ?? undefined,
     titleEn: t.title,
     titleSi: t.titleSi || undefined,
     published: t.published,
